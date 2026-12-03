@@ -141,7 +141,15 @@ img{max-width:100%}
 /* hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:0 40px;align-items:end;padding-block:24px 0}
 .hero > *{min-width:0}
-.hero-text{padding-bottom:56px}
+.hero-text{position:relative;isolation:isolate;padding-bottom:56px}
+.hero-bg-art{position:absolute;right:-28px;top:8px;width:min(420px,68vw);height:auto;color:var(--accent);opacity:.08;pointer-events:none;z-index:-1;user-select:none}
+.hero-bg-art svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){
+  .hero-bg-art{right:-16px;top:0;width:min(280px,72vw);opacity:.07}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg-art{opacity:.07}
+}
 .hero h1{font-size:clamp(28px, 4.2vw, 46px)}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%)}
 .lead{font-size:18px;color:var(--muted);max-width:50ch;margin-top:18px}
@@ -958,6 +966,17 @@ textarea.ob-input{min-height:130px;resize:vertical}
 
     <div class="hero-text">
       <div data-mode="site" class="swap">
+        <div class="hero-bg-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke-width="4.5">
+            <path d="M28 244H332" stroke-dasharray="10 10"/>
+            <path d="M54 214L132 152L188 178L302 54"/>
+            <path d="M242 54H302V114"/>
+            <path d="M54 244V198M132 244V136M188 244V162M264 244V96" stroke-width="3" opacity=".55"/>
+            <circle cx="132" cy="152" r="7"/>
+            <circle cx="188" cy="178" r="7"/>
+            <circle cx="302" cy="54" r="8"/>
+          </svg>
+        </div>
         <h1>Сайт, CRM і Telegram-бот, які <em>забирають рутину</em> з вашого бізнесу</h1>
         <p class="lead">Я продакт-менеджер і розробник. Розбираюсь, як у вас ідуть заявки, і збираю систему саме під ваші процеси. З ШІ це швидше й дешевше, ніж у студії.</p>
         <div class="cta-row">
@@ -968,6 +987,17 @@ textarea.ob-input{min-height:130px;resize:vertical}
       </div>
 
       <div data-mode="ads" class="swap" hidden>
+        <div class="hero-bg-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke-width="4.5">
+            <path d="M44 176L128 134L194 156L312 52"/>
+            <path d="M254 52H312V110"/>
+            <path d="M312 146A104 104 0 0 1 208 250" stroke-dasharray="10 10"/>
+            <path d="M312 182A68 68 0 0 1 244 250"/>
+            <rect x="44" y="206" width="44" height="32" rx="8" stroke-width="3.5"/>
+            <rect x="104" y="182" width="44" height="56" rx="8" stroke-width="3.5"/>
+            <rect x="164" y="152" width="44" height="86" rx="8" stroke-width="3.5"/>
+          </svg>
+        </div>
         <h1>Реклама в Instagram і Facebook, яка <em>приводить заявки</em> у ваш бізнес</h1>
         <p class="lead">Налаштовую таргет під ваше місто і клієнта, роблю креативи, запускаю і показую, скільки прийшло заявок і за якою ціною. Кожна заявка одразу у вашому Telegram.</p>
         <div class="cta-row">
@@ -978,6 +1008,16 @@ textarea.ob-input{min-height:130px;resize:vertical}
       </div>
 
       <div data-mode="ai" class="swap" hidden>
+        <div class="hero-bg-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" stroke-width="4.5">
+            <path d="M208 42C258 46 296 84 300 134C266 154 228 164 192 162L180 108C178 72 188 52 208 42Z"/>
+            <path d="M188 124L132 108L108 136L164 156"/>
+            <path d="M204 162L220 218L192 242L172 186"/>
+            <circle cx="242" cy="98" r="16"/>
+            <path d="M156 176C132 184 114 202 106 226C130 218 148 200 156 176Z"/>
+            <path d="M56 236L92 200M52 186L76 162M112 244L136 220" stroke-dasharray="8 8" stroke-width="3.5"/>
+          </svg>
+        </div>
         <h1>Ви плануєте, а рутину <em>цілодобово</em> виконує ШІ</h1>
         <p class="lead">Впроваджую ШІ-помічника у ваш Telegram, Instagram або сайт. Він консультує клієнтів, оформлює замовлення й передає їх у CRM за секунди, навіть о другій ночі. А ви займаєтесь тим, що справді розвиває бізнес.</p>
         <div class="cta-row">
