@@ -160,7 +160,8 @@ section{padding-block:56px;position:relative}
 .mq-row{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite}
 .mq-row.rev{animation-direction:reverse;animation-duration:54s;margin-top:12px}
 .marquee:hover .mq-row{animation-play-state:paused}
-.mq-row span{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.mq-row > span{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:none;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap}
+.mq-row > span > span,.mq-row > span > b{all:unset;display:inline;font-weight:600;font-size:inherit;line-height:inherit;color:inherit}
 .mq-row svg{width:17px;height:17px;flex:none;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .rm .mq-row{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
@@ -1625,7 +1626,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       var all = RM ? list : list.concat(list);
       all.forEach(function(item, i){
         var s = el('span');
-        s.innerHTML = item[0] + '<span>' + item[1] + '</span>';
+        s.innerHTML = item[0] + '<b>' + esc(item[1]) + '</b>';
         if (!RM && i >= list.length) s.setAttribute('aria-hidden', 'true');
         row.appendChild(s);
       });
