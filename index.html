@@ -141,14 +141,14 @@ img{max-width:100%}
 /* hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:0 40px;align-items:end;padding-block:24px 0}
 .hero > *{min-width:0}
-.hero-text{position:relative;isolation:isolate;padding-bottom:56px}
-.hero-bg-art{position:absolute;right:-28px;top:8px;width:min(420px,68vw);height:auto;color:var(--accent);opacity:.08;pointer-events:none;z-index:-1;user-select:none}
-.hero-bg-art svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.hero-text{padding-bottom:56px}
+.hero-stage-art{position:absolute;right:-6%;top:2%;width:min(470px,46vw);height:auto;color:var(--accent);opacity:.16;pointer-events:none;z-index:0;user-select:none;transform:translate3d(calc(var(--pmx,0) * 14px),calc(var(--pmy,0) * 14px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hero-stage-art svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:900px){
-  .hero-bg-art{right:-16px;top:0;width:min(280px,72vw);opacity:.07}
+  .hero-stage-art{right:50%;top:-12px;width:min(340px,82vw);opacity:.13;transform:translate3d(calc(50% + var(--pmx,0) * 10px),calc(var(--pmy,0) * 10px),0)}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-bg-art{opacity:.07}
+  .hero-stage-art{transform:none;transition:none}
 }
 .hero h1{font-size:clamp(28px, 4.2vw, 46px)}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%)}
@@ -980,17 +980,6 @@ textarea.ob-input{min-height:130px;resize:vertical}
 
     <div class="hero-text">
       <div data-mode="site" class="swap">
-        <div class="hero-bg-art" aria-hidden="true">
-          <svg viewBox="0 0 360 280" stroke-width="4.5">
-            <path d="M28 244H332" stroke-dasharray="10 10"/>
-            <path d="M54 214L132 152L188 178L302 54"/>
-            <path d="M242 54H302V114"/>
-            <path d="M54 244V198M132 244V136M188 244V162M264 244V96" stroke-width="3" opacity=".55"/>
-            <circle cx="132" cy="152" r="7"/>
-            <circle cx="188" cy="178" r="7"/>
-            <circle cx="302" cy="54" r="8"/>
-          </svg>
-        </div>
         <h1>Сайт, CRM і Telegram-бот, які <em>забирають рутину</em> з вашого бізнесу</h1>
         <p class="lead">Я продакт-менеджер і розробник. Розбираюсь, як у вас ідуть заявки, і збираю систему саме під ваші процеси. З ШІ це швидше й дешевше, ніж у студії.</p>
         <div class="cta-row">
@@ -1001,17 +990,6 @@ textarea.ob-input{min-height:130px;resize:vertical}
       </div>
 
       <div data-mode="ads" class="swap" hidden>
-        <div class="hero-bg-art" aria-hidden="true">
-          <svg viewBox="0 0 360 280" stroke-width="4.5">
-            <path d="M44 176L128 134L194 156L312 52"/>
-            <path d="M254 52H312V110"/>
-            <path d="M312 146A104 104 0 0 1 208 250" stroke-dasharray="10 10"/>
-            <path d="M312 182A68 68 0 0 1 244 250"/>
-            <rect x="44" y="206" width="44" height="32" rx="8" stroke-width="3.5"/>
-            <rect x="104" y="182" width="44" height="56" rx="8" stroke-width="3.5"/>
-            <rect x="164" y="152" width="44" height="86" rx="8" stroke-width="3.5"/>
-          </svg>
-        </div>
         <h1>Реклама в Instagram і Facebook, яка <em>приводить заявки</em> у ваш бізнес</h1>
         <p class="lead">Налаштовую таргет під ваше місто і клієнта, роблю креативи, запускаю і показую, скільки прийшло заявок і за якою ціною. Кожна заявка одразу у вашому Telegram.</p>
         <div class="cta-row">
@@ -1022,16 +1000,6 @@ textarea.ob-input{min-height:130px;resize:vertical}
       </div>
 
       <div data-mode="ai" class="swap" hidden>
-        <div class="hero-bg-art" aria-hidden="true">
-          <svg viewBox="0 0 360 280" stroke-width="4.5">
-            <path d="M208 42C258 46 296 84 300 134C266 154 228 164 192 162L180 108C178 72 188 52 208 42Z"/>
-            <path d="M188 124L132 108L108 136L164 156"/>
-            <path d="M204 162L220 218L192 242L172 186"/>
-            <circle cx="242" cy="98" r="16"/>
-            <path d="M156 176C132 184 114 202 106 226C130 218 148 200 156 176Z"/>
-            <path d="M56 236L92 200M52 186L76 162M112 244L136 220" stroke-dasharray="8 8" stroke-width="3.5"/>
-          </svg>
-        </div>
         <h1>Ви плануєте, а рутину <em>цілодобово</em> виконує ШІ</h1>
         <p class="lead">Впроваджую ШІ-помічника у ваш Telegram, Instagram або сайт. Він консультує клієнтів, оформлює замовлення й передає їх у CRM за секунди, навіть о другій ночі. А ви займаєтесь тим, що справді розвиває бізнес.</p>
         <div class="cta-row">
@@ -1043,6 +1011,42 @@ textarea.ob-input{min-height:130px;resize:vertical}
     </div>
 
     <div class="portrait">
+      <div data-mode="site" class="hero-stage-art swap" aria-hidden="true">
+        <svg viewBox="0 0 420 340" stroke-width="4.2">
+          <rect x="44" y="42" width="332" height="216" rx="22"/>
+          <path d="M44 92H376"/>
+          <circle cx="78" cy="67" r="5"/>
+          <circle cx="98" cy="67" r="5"/>
+          <circle cx="118" cy="67" r="5"/>
+          <path d="M84 214L168 148L228 176L334 78"/>
+          <path d="M278 78H334V134"/>
+          <path d="M132 288H288M210 258V288" stroke-width="3.5"/>
+          <circle cx="168" cy="148" r="6"/>
+          <circle cx="228" cy="176" r="6"/>
+          <circle cx="334" cy="78" r="7"/>
+        </svg>
+      </div>
+      <div data-mode="ads" class="hero-stage-art swap" aria-hidden="true" hidden>
+        <svg viewBox="0 0 420 340" stroke-width="4.2">
+          <path d="M62 214L154 162L224 186L348 72"/>
+          <path d="M292 72H348V128"/>
+          <path d="M348 168A126 126 0 0 1 222 294" stroke-dasharray="10 10"/>
+          <path d="M348 208A86 86 0 0 1 262 294"/>
+          <rect x="62" y="246" width="54" height="40" rx="10" stroke-width="3.5"/>
+          <rect x="130" y="218" width="54" height="68" rx="10" stroke-width="3.5"/>
+          <rect x="198" y="184" width="54" height="102" rx="10" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div data-mode="ai" class="hero-stage-art swap" aria-hidden="true" hidden>
+        <svg viewBox="0 0 420 340" stroke-width="4.2">
+          <path d="M242 46C302 52 346 96 352 156C312 180 268 192 224 188L210 124C208 82 220 58 242 46Z"/>
+          <path d="M218 144L152 124L124 158L190 182"/>
+          <path d="M238 188L258 254L224 282L200 216"/>
+          <circle cx="284" cy="114" r="18"/>
+          <path d="M180 204C152 214 130 236 120 264C148 254 170 232 180 204Z"/>
+          <path d="M66 276L108 234M62 218L90 190M132 284L160 256" stroke-dasharray="8 8" stroke-width="3.5"/>
+        </svg>
+      </div>
       <div class="arch"></div>
       <img src="img/portrait.png" width="960" height="792" alt="Євген Чернов">
       <div data-mode="site" class="swap">
@@ -2741,7 +2745,8 @@ html{overflow-x:hidden}
 .fx-marquee{position:relative;margin:28px -16px 0;padding:16px 0;border-top:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)}
 .fx-mq{display:flex;gap:10px;width:max-content;animation:fxMq 50s linear infinite}
 .fx-marquee:hover .fx-mq{animation-play-state:paused}
-.fx-mq span{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14.5px;white-space:nowrap}
+.fx-mq span{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14.5px;white-space:nowrap}
+.fx-mq svg{width:17px;height:17px;flex:none;display:block}
 @keyframes fxMq{to{transform:translateX(-50%)}}
 .fx-on .fx{opacity:0;transform:translate3d(0,26px,0);transition:opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fxd, 0s)}
 .fx-on .fx.fx-l{transform:translate3d(-34px,0,0)} .fx-on .fx.fx-r{transform:translate3d(34px,0,0)} .fx-on .fx.fx-s{transform:scale(.95)}
@@ -2783,9 +2788,35 @@ html{overflow-x:hidden}
     bg.innerHTML = '<div class="fx-dots"></div><div class="fx-blob b1" data-fxs="-.1" data-fxd="16"></div><div class="fx-blob b2" data-fxs=".07" data-fxd="-12"></div>';
     hero.insertBefore(bg, hero.firstChild);
     var mq = document.createElement('div'); mq.className = 'fx-marquee'; mq.setAttribute('aria-label', 'Інструменти і платформи');
-    var T = ['📱 Telegram-боти', '🧩 Mini App', '📊 CRM', '🛒 Інтернет-магазини', '📣 Meta Ads', '📸 Instagram', '🔎 Google', '✦ Claude', '✦ Gemini', '⚙️ Apps Script', '🤖 ШІ-помічники', '📈 Microsoft Clarity', '🍎 App Store', '▶️ Google Play'];
+    var I = {
+      tg: '<svg viewBox="0 0 24 24" fill="none" stroke="#229ED9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+      mini: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
+      crm: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>',
+      shop: '<svg viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.2 11h11.3l2.5-8H6.2"/></svg>',
+      meta: '<svg viewBox="0 0 24 24" fill="none" stroke="#0668E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5c-2.2 0-3.5-2-3.5-4.5 0-2.8 1.7-5 3.8-5 1.8 0 3.1 1.6 4.2 3.8 1.1-2.2 2.4-3.8 4.2-3.8 2.1 0 3.8 2.2 3.8 5 0 2.5-1.3 4.5-3.5 4.5-1.6 0-2.9-1.3-4.2-3.3-1.3 2-2.6 3.3-4.4 3.3z"/></svg>',
+      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>',
+      g: '<svg viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 12h-8"/></svg>',
+      claude: '<svg viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>',
+      gem: '<svg viewBox="0 0 24 24" fill="none" stroke="#4E75F6" stroke-width="2" stroke-linejoin="round"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>',
+      apps: '<svg viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="4"/><path d="M9 12h.01M15 12h.01M12 2v4"/></svg>',
+      cl: '<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V12M10 18V8M16 18v-5M22 18V6"/></svg>',
+      ios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c1.8-2 4.6-2 6 0-1.2 1.8-1.2 4.2 0 6-1.4 2-4.2 2-6 0-1.8 2-4.6 2-6 0-1.2-1.8-1.2-4.2 0-6 1.4-2 4.2-2 6 0z"/><path d="M12 6c0-2 1-3.5 2.5-4"/></svg>',
+      gp: '<svg viewBox="0 0 24 24" fill="none" stroke="#01875F" stroke-width="2" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>'
+    };
+    var T = [
+      [I.tg, 'Telegram-боти'], [I.mini, 'Mini App'], [I.crm, 'CRM'], [I.shop, 'Інтернет-магазини'],
+      [I.meta, 'Meta Ads'], [I.ig, 'Instagram'], [I.g, 'Google'], [I.claude, 'Claude'],
+      [I.gem, 'Gemini'], [I.apps, 'Apps Script'], [I.ai, 'ШІ-помічники'], [I.cl, 'Microsoft Clarity'],
+      [I.ios, 'App Store'], [I.gp, 'Google Play']
+    ];
     var row = document.createElement('div'); row.className = 'fx-mq';
-    (RM ? T : T.concat(T)).forEach(function(t, i){ var s = document.createElement('span'); s.textContent = t; if (i >= T.length) s.setAttribute('aria-hidden', 'true'); row.appendChild(s); });
+    (RM ? T : T.concat(T)).forEach(function(item, i){
+      var s = document.createElement('span');
+      s.innerHTML = item[0] + '<span>' + item[1] + '</span>';
+      if (i >= T.length) s.setAttribute('aria-hidden', 'true');
+      row.appendChild(s);
+    });
     mq.appendChild(row); hero.parentNode.insertBefore(mq, hero.nextSibling);
   }
   var tick = false, mx = 0, my = 0;
@@ -2856,12 +2887,13 @@ html{overflow-x:hidden}
   });
   if (!FINE) return;
   /* глибина героя від курсора */
-  var chips = $q('.portrait .chip'), img = document.querySelector('.portrait > img'), arch = document.querySelector('.portrait .arch');
+  var chips = $q('.portrait .chip'), img = document.querySelector('.portrait > img'), arch = document.querySelector('.portrait .arch'), portraitBox = document.querySelector('.portrait');
   addEventListener('pointermove', function(e){
     mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
     chips.forEach(function(c, i){ var d = i % 2 ? -22 : 26; c.style.translate = (mx * d) + 'px ' + (my * d) + 'px'; });
     if (img) img.style.translate = (mx * -8) + 'px ' + (my * -5) + 'px';
     if (arch) arch.style.translate = (mx * 10) + 'px ' + (my * 6) + 'px';
+    if (portraitBox){ portraitBox.style.setProperty('--pmx', mx.toFixed(3)); portraitBox.style.setProperty('--pmy', my.toFixed(3)); }
     if (!tick){ tick = true; requestAnimationFrame(onScroll); }
   }, {passive: true});
   /* 3D-нахил скриншотів кейсів */
