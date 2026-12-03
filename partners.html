@@ -852,6 +852,31 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 .po-st.ok{background:var(--ok-soft)}
 .po-st.bad{background:var(--bad-soft)}
 .ref-ban{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);font-size:14.5px;line-height:1.45;margin-bottom:12px}
+
+/* вікно ШІ-калькулятора цін у кабінеті партнера */
+.pcalc-win{position:fixed;right:20px;bottom:20px;z-index:55;width:min(410px, calc(100vw - 24px));max-height:min(82vh, 690px);display:grid;grid-template-rows:auto minmax(0, 1fr);background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 28px 70px -24px var(--shadow);overflow:hidden}
+.pcalc-win.mini{max-height:none;grid-template-rows:auto}
+.pcalc-win.mini .pcalc-body{display:none}
+.pcalc-h{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--ink);color:var(--bg)}
+.pcalc-h b{font-family:var(--f-display);font-size:13.5px;margin-right:auto}
+.pcalc-hb{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;display:grid;place-items:center;cursor:pointer;font-size:15px;line-height:1}
+.pcalc-hb:hover{background:rgba(255,255,255,.18)}
+.pcalc-body{overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.pcalc-cheat{background:var(--sunken);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:5px;font-size:12.5px;line-height:1.4}
+.pcalc-cheat-t{font-weight:700;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pcalc-cheat ul{margin:0;padding-left:16px;display:grid;gap:3px;color:var(--muted)}
+.pcalc-cheat li b{color:var(--ink);font-weight:600}
+.pcalc-ta{width:100%;min-height:92px;max-height:200px;resize:vertical;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;line-height:1.45}
+.pcalc-ta:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pcalc-act{display:flex;gap:8px;align-items:center}
+.pcalc-act .btn{flex:1;padding:11px 16px;font-size:14.5px}
+.pcalc-res{background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 28%, var(--line));border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:14px;line-height:1.5}
+.pcalc-res-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pcalc-res-top span{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.pcalc-res-txt{white-space:pre-line;color:var(--ink)}
+@media (max-width:620px){
+  .pcalc-win{right:12px;bottom:12px;width:calc(100vw - 24px)}
+}
 </style>
 </head>
 <body>
@@ -1101,7 +1126,40 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         <h1 id="cName">Кабінет партнера</h1>
         <span class="rate-chip" id="cRate" title="Ваша ставка винагороди"></span>
         <span class="badge" id="cStatus"></span>
+        <button class="btn small" type="button" id="pcalcOpenBtn">🧮 Калькулятор</button>
         <button class="bell" type="button" id="bell" aria-label="Сповіщення"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" hidden>0</b></button>
+      </div>
+      <div class="pcalc-win" id="pcalcWin" role="dialog" aria-label="ШІ-калькулятор цін" hidden>
+        <div class="pcalc-h">
+          <b>🧮 ШІ-калькулятор цін</b>
+          <button class="pcalc-hb" type="button" id="pcalcMinBtn" title="Згорнути/розгорнути" aria-label="Згорнути">—</button>
+          <button class="pcalc-hb" type="button" id="pcalcCloseBtn" title="Закрити" aria-label="Закрити">×</button>
+        </div>
+        <div class="pcalc-body">
+          <div class="pcalc-cheat">
+            <span class="pcalc-cheat-t">Шпаргалка вилок цін</span>
+            <ul>
+              <li><b>Лендінг:</b> 79–199$ (3–5 днів)</li>
+              <li><b>Сайт / магазин:</b> 139–449$ (1–3 тиж.)</li>
+              <li><b>CRM / автоматизація:</b> 218–599$ (1–3 тиж.)</li>
+              <li><b>Мобільний застосунок:</b> 500–999$ (під ключ)</li>
+              <li><b>Реклама:</b> Старт 229$/міс, Під ключ 379$/міс (+ бюджет Meta окремо)</li>
+              <li><b>ШІ-помічник:</b> Консультант 149–349$, ШІ в процеси 299–699$ (+ супровід 49$/міс, ШІ за фактом)</li>
+              <li><b>Повний комплект:</b> 1 249$ (замість 2 246$)</li>
+            </ul>
+          </div>
+          <textarea class="pcalc-ta" id="pcalcInput" maxlength="2000" placeholder="Опишіть запит клієнта або вставте ТЗ: що потрібно, обсяг, інтеграції, терміни…"></textarea>
+          <div class="pcalc-act">
+            <button class="btn primary" type="button" id="pcalcRunBtn">Підрахувати</button>
+          </div>
+          <div class="pcalc-res" id="pcalcRes" hidden>
+            <div class="pcalc-res-top">
+              <span>Рекомендація ШІ</span>
+              <button class="btn tiny" type="button" id="pcalcCopyBtn">Копіювати</button>
+            </div>
+            <div class="pcalc-res-txt" id="pcalcOut"></div>
+          </div>
+        </div>
       </div>
       <p class="warn" id="cNote" hidden></p>
       <button class="news" type="button" id="cNews" hidden></button>
@@ -2898,6 +2956,92 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     $('scInstallNote').textContent = 'Натисніть ' + (mac ? '⌘ + D' : 'Ctrl + D') + ' — сторінка збережеться в закладках. Адресу закладки скопійовано: на цьому пристрої вона відкриє кабінет одразу. Секретного ключа в ній немає.';
   });
   if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+
+  /* ================= ШІ-КАЛЬКУЛЯТОР ЦІН У КАБІНЕТІ ================= */
+  (function(){
+    var win = $('pcalcWin'), openBtn = $('pcalcOpenBtn'), minBtn = $('pcalcMinBtn'),
+        closeBtn = $('pcalcCloseBtn'), inp = $('pcalcInput'), runBtn = $('pcalcRunBtn'),
+        resBox = $('pcalcRes'), outEl = $('pcalcOut'), copyBtn = $('pcalcCopyBtn');
+    if (!win || !openBtn) return;
+
+    var PRICE_GUIDE = [
+      'Лендінг: 79–199$ (3–5 днів)',
+      'Сайт або магазин: 139–449$ (1–3 тижні)',
+      'CRM і автоматизація: 218–599$ (1–3 тижні)',
+      'Мобільний застосунок: 500–999$ (під ключ)',
+      'Реклама Старт: 229$/міс; Реклама Під ключ: 379$/міс (бюджет Meta сплачує клієнт окремо)',
+      'ШІ-помічник Консультант: 149–349$; ШІ в процеси: 299–699$ (супровід 49$/міс за бажанням, оплата сервісу ШІ — за фактом)',
+      'Повний комплект (лендінг + сайт/магазин + CRM + застосунок): 1 249$ (замість 2 246$)',
+      'Партнерська ставка: 25% від суми угоди за роботу агентства'
+    ].join('\n');
+
+    function setOpen(on){
+      win.hidden = !on;
+      if (on){ win.classList.remove('mini'); minBtn.textContent = '—'; setTimeout(function(){ inp.focus(); }, 40); }
+    }
+    openBtn.addEventListener('click', function(){ setOpen(win.hidden); });
+    closeBtn.addEventListener('click', function(){ win.hidden = true; });
+    minBtn.addEventListener('click', function(){
+      var m = win.classList.toggle('mini');
+      minBtn.textContent = m ? '□' : '—';
+    });
+
+    function localEstimate(raw){
+      var t = raw.toLowerCase();
+      var picks = [], minS = 0, maxS = 0, monthly = false;
+      if (/лендінг|лендинг|односторін|landing/.test(t)){ picks.push('Лендінг (79–199$)'); minS += 79; maxS += 199; }
+      if (/магазин|каталог|кошик|товар|сайт/.test(t) && !picks.length){ picks.push('Сайт або магазин (139–449$)'); minS += 139; maxS += 449; }
+      if (/crm|срм|воронка|канбан|автоматизац|таблиц/.test(t)){ picks.push('CRM і автоматизація (218–599$)'); minS += 218; maxS += 599; }
+      if (/застосун|додаток|ios|android|app/.test(t)){ picks.push('Мобільний застосунок (500–999$)'); minS += 500; maxS += 999; }
+      if (/реклам|таргет|facebook|instagram|meta/.test(t)){ picks.push('Реклама (229$ або 379$/міс)'); minS += 229; maxS += 379; monthly = true; }
+      if (/ші|іі|ai|бот|помічник|консультант/.test(t)){ picks.push('ШІ-помічник (149–699$)'); minS += 149; maxS += 699; }
+      if (!picks.length) return 'Рекомендована ціна: орієнтовно від 149$ до 449$ (або 79–199$ за простий лендінг).\nЧому так: у запиті мало деталей щодо обсягу і функцій, тому варто почати з нижньої-середньої вилки прайсу та уточнити задачі на безкоштовному аудиті.';
+      var mid = Math.round((minS + maxS) / 2);
+      var rangeTxt = minS === maxS ? minS + '$' : minS + '–' + maxS + '$';
+      return 'Рекомендована ціна: ' + rangeTxt + (monthly ? ' / міс' : '') + ' (орієнтир ~' + mid + '$).\nЧому так: враховано напрямки (' + picks.join(', ') + ') за прайсом агентства; точна сума залежить від обсягу функцій, інтеграцій та бази знань.';
+    }
+
+    runBtn.addEventListener('click', function(){
+      var text = inp.value.trim();
+      if (!text){ toast('Введіть опис запиту або ТЗ клієнта'); inp.focus(); return; }
+      runBtn.disabled = true; runBtn.textContent = 'Рахую…';
+      resBox.hidden = false;
+      outEl.textContent = 'Аналізую ТЗ за прайсом…';
+
+      var prompt = [
+        'Ти оцінюєш вартість послуг для партнера агентства Chernov Agency на основі цього прайсу:',
+        PRICE_GUIDE,
+        '',
+        'Запит / ТЗ від клієнта або менеджера:',
+        text,
+        '',
+        'Відповідай коротко й по суті українською мовою у такому форматі:',
+        'Рекомендована ціна: [конкретна сума або вузька вилка в $]',
+        'Чому така ціна: [1–3 короткі речення з прив\'язкою до прайсу, складності, інтеграцій або обсягу робіт]'
+      ].join('\n');
+
+      var curKey = key || ls(KEY_LS) || '';
+      if (!curKey){
+        outEl.textContent = localEstimate(text);
+        runBtn.disabled = false; runBtn.textContent = 'Підрахувати';
+        return;
+      }
+
+      apiCall({type: 'partner_ai', key: curKey, text: prompt, chat: 'price_calc'}, function(j){
+        runBtn.disabled = false; runBtn.textContent = 'Підрахувати';
+        if (j && j.ok && j.reply){
+          outEl.textContent = j.reply.replace(/^:::doc[^\n]*\n?/gm, '').replace(/^:::$/gm, '').trim();
+        } else {
+          outEl.textContent = localEstimate(text);
+        }
+      });
+    });
+
+    copyBtn.addEventListener('click', function(){
+      if (!outEl.textContent.trim()) return;
+      copy(outEl.textContent.trim(), 'Розрахунок скопійовано');
+    });
+  })();
 
   /* ================= СТАРТ ================= */
   if (qq) qrLogin(qq);
