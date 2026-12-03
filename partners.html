@@ -160,8 +160,8 @@ section{padding-block:56px;position:relative}
 .mq-row{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite}
 .mq-row.rev{animation-direction:reverse;animation-duration:54s;margin-top:12px}
 .marquee:hover .mq-row{animation-play-state:paused}
-.mq-row span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
-.mq-row span i{font-style:normal}
+.mq-row span{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.mq-row svg{width:17px;height:17px;flex:none;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .rm .mq-row{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
 
@@ -1589,11 +1589,47 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     document.addEventListener('visibilitychange', function(){ if (document.hidden) clearInterval(timer); else if (!RM){ clearInterval(timer); timer = setInterval(next, 5200); } });
   })();
 
-  /* бігучий рядок ніш */
+  /* бігучий рядок ніш з кастомними іконками */
   (function(){
-    var A = ['💇 Салони краси', '🦷 Стоматології', '☕ Кав\'ярні', '🛒 Інтернет-магазини', '🚗 Автосервіси', '🎓 Курси і школи', '🏠 Нерухомість', '🛠 Ремонт', '🩺 Клініки'];
-    var B = ['🚚 Доставка', '⚖️ Юристи', '📊 Бухгалтерія', '💪 Фітнес', '🌸 Квіти', '🧹 Клінінг', '🪑 Меблі на замовлення', '📸 Фотографи', '🧘 Експерти і коучі'];
-    function fill(row, list){ var all = RM ? list : list.concat(list); all.forEach(function(t){ var s = el('span'); s.textContent = t; row.appendChild(s); }); if (!RM) [].slice.call(row.children).slice(list.length).forEach(function(n){ n.setAttribute('aria-hidden', 'true'); }); }
+    var IC = {
+      scissors: '<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>',
+      tooth: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.2-6 5.5 0 2.5 1 4.5 1.8 7.5.6 2.2 1.1 5 2.4 5 1 0 1.4-2.5 1.8-4.5.4 2 .8 4.5 1.8 4.5 1.3 0 1.8-2.8 2.4-5 .8-3 1.8-5 1.8-7.5C18 5.2 15.5 3 12 3z"/></svg>',
+      coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="#EB6834" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v2M10 2v2M14 2v2"/></svg>',
+      shop: '<svg viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.2 11h11.3l2.5-8H6.2"/></svg>',
+      car: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>',
+      grad: '<svg viewBox="0 0 24 24" fill="none" stroke="#6250D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>',
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+      wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="#EB6834" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+      truck: '<svg viewBox="0 0 24 24" fill="none" stroke="#229ED9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h1a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-2.4-3A1 1 0 0 0 17.6 9H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+      scale: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+      chart: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>',
+      pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+      flower: '<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3c0 1.66-1.34 3-3 3s-3-1.34-3-3a3 3 0 0 1 3-3zm0 12a3 3 0 0 1 3 3c0 1.66-1.34 3-3 3s-3-1.34-3-3a3 3 0 0 1 3-3zm9-3a3 3 0 0 1-3 3c-1.66 0-3-1.34-3-3s1.34-3 3-3a3 3 0 0 1 3 3zm-12 0a3 3 0 0 1-3 3c-1.66 0-3-1.34-3-3s1.34-3 3-3a3 3 0 0 1 3 3z"/></svg>',
+      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="#6250D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>',
+      sofa: '<svg viewBox="0 0 24 24" fill="none" stroke="#EB6834" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3h10v-3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/></svg>',
+      cam: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="none" stroke="#D99B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>'
+    };
+    var A = [
+      [IC.scissors, 'Салони краси'], [IC.tooth, 'Стоматології'], [IC.coffee, 'Кав\'ярні'],
+      [IC.shop, 'Інтернет-магазини'], [IC.car, 'Автосервіси'], [IC.grad, 'Курси і школи'],
+      [IC.home, 'Нерухомість'], [IC.wrench, 'Ремонт'], [IC.heart, 'Клініки']
+    ];
+    var B = [
+      [IC.truck, 'Доставка'], [IC.scale, 'Юристи'], [IC.chart, 'Бухгалтерія'],
+      [IC.pulse, 'Фітнес'], [IC.flower, 'Квіти'], [IC.spark, 'Клінінг'],
+      [IC.sofa, 'Меблі на замовлення'], [IC.cam, 'Фотографи'], [IC.star, 'Експерти і коучі']
+    ];
+    function fill(row, list){
+      var all = RM ? list : list.concat(list);
+      all.forEach(function(item, i){
+        var s = el('span');
+        s.innerHTML = item[0] + '<span>' + item[1] + '</span>';
+        if (!RM && i >= list.length) s.setAttribute('aria-hidden', 'true');
+        row.appendChild(s);
+      });
+    }
     fill($('mq1'), A); fill($('mq2'), B);
   })();
 
