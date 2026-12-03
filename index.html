@@ -17,7 +17,7 @@
 <title>Євген Чернов · сайти, реклама і ШІ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: перемикач-повзунок «Розробка / Реклама / ШІ-автоматизація» (клік або перетягування) керує сторінкою; герой — текст + портрет в синій арці з картками-підказками; далі шлях заявки кроками, роботи, ціни, контакт з ілюстрацією */
 :root{
@@ -392,6 +392,9 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:44px 32px}
 .case{display:grid;gap:14px;align-content:start;min-width:0}
 .case h3{font-size:20px}
+.case-tag{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76em;font-weight:600;letter-spacing:.01em;color:color-mix(in srgb,var(--accent) 56%,var(--muted));opacity:.85;margin-left:4px;vertical-align:.06em}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .case-tag{color:#7c93c9;opacity:.82} }
+:root[data-theme="dark"] .case-tag{color:#7c93c9;opacity:.82}
 .kind{font-size:14px;color:var(--muted)}
 .case p.what{color:var(--muted);font-size:16px}
 .ext{font-size:15px;font-weight:600;color:var(--accent);text-decoration:none}
@@ -409,7 +412,8 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 @media (max-width:900px){ .case.wide{grid-template-columns:1fr;gap:14px} }
 
 /* кейс з ботами: макети чатів Telegram */
-.case.wide.flip > .phones{order:2}
+.case.wide.flip > .desk,.case.wide.flip > .phones{order:2}
+@media (max-width:900px){ .case.wide.flip > .desk,.case.wide.flip > .phones{order:0} }
 .ext-row{display:flex;flex-wrap:wrap;gap:8px 22px}
 .tgph{width:44%;max-width:240px;align-self:flex-start;border:6px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;
   background:var(--tg);display:grid;align-content:start;gap:6px;padding-bottom:12px;overflow:hidden;font-size:11.5px;line-height:1.38}
@@ -757,6 +761,13 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .faq summary::after{content:"+";color:var(--accent);font-weight:700}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--muted);margin-top:10px;max-width:62ch}
+
+/* compact directory before footer */
+.svc-dir{padding-block:22px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.svc-dir-label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.svc-dir-links{display:flex;flex-wrap:wrap;gap:6px 8px}
+.svc-dir-links a{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;transition:color .15s, border-color .15s}
+.svc-dir-links a:hover{color:var(--ink);border-color:var(--muted)}
 
 /* contact */
 .contact{position:relative;background:var(--ink);color:var(--bg);border-radius:24px;padding:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-block:110px 40px}
@@ -1190,7 +1201,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
           <img src="img/skysource-order.jpg" width="480" height="817" loading="lazy" alt="Sky Source: екран замовлення з бутлем і цінами">
         </div>
         <p class="kind">Доставка питної води · застосунок і CRM</p>
-        <h3>Sky Source</h3>
+        <h3>Sky Source <span class="case-tag">[Website]+[CRM]</span></h3>
         <p class="what">Клієнт входить через Google, один раз вказує адресу і далі замовляє воду в один дотик. Є історія замовлень, відгуки й профіль, а менеджери ведуть замовлення в CRM.</p>
         <a class="ext" href="https://skysource.com.ua" target="_blank" rel="noopener">skysource.com.ua ↗</a>
       </article>
@@ -1200,7 +1211,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
           <img src="img/samostroy.jpg" width="1000" height="625" loading="lazy" alt="Головна сторінка Samostroy Shop">
         </div>
         <p class="kind">Інтернет-магазин · доставка по Україні</p>
-        <h3>Samostroy Shop</h3>
+        <h3>Samostroy Shop <span class="case-tag">[Website]+[CRM]+[Bot]</span></h3>
         <p class="what">Повний редизайн магазину самоклеючих матеріалів: понад 1 200 товарів у 35 розділах, пошук за назвою й артикулом, підбір матеріалу за 1 хвилину, замовлення в 1 клік.</p>
         <a class="ext" href="https://samostroy.shop" target="_blank" rel="noopener">samostroy.shop ↗</a>
       </article>
@@ -1210,7 +1221,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
           <img src="img/skykids.jpg" width="1000" height="625" loading="lazy" alt="Сайт Sky Kids: розділ «Наші проєкти»">
         </div>
         <p class="kind">Благодійний фонд · Дніпро</p>
-        <h3>Sky Kids</h3>
+        <h3>Sky Kids <span class="case-tag">[Website]</span></h3>
         <p class="what">Сайт фонду, який допомагає дітям у прифронтовій зоні: чотири напрями роботи, стрічка подій, команда і розділ «Підтримати» з банкою Monobank. Українська й англійська версії.</p>
         <a class="ext" href="https://skykids.com.ua" target="_blank" rel="noopener">skykids.com.ua ↗</a>
       </article>
@@ -1220,7 +1231,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
           <img src="img/finsnidanok-qr.jpg" width="480" height="713" loading="lazy" alt="Застосунок «Фінансовий Сніданок»: QR-код для запрошення друзів">
         </div>
         <p class="kind">Telegram-бот, міні-застосунок і лендінг</p>
-        <h3>Фінансовий Сніданок</h3>
+        <h3>Фінансовий Сніданок <span class="case-tag">[Landing]+[CRM]+[Bot]</span></h3>
         <p class="what">Реєстрація на зустрічі з фінансовим експертом прямо в Telegram: програма, місце з картою, лічильник вільних місць і QR-код, щоб запросити друзів.</p>
         <a class="ext" href="https://t.me/fin_snidanok_bot" target="_blank" rel="noopener">Відкрити бота ↗</a>
       </article>
@@ -1243,7 +1254,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
         </div>
         <div class="case-body">
           <p class="kind">Telegram-боти · інтернет-магазин</p>
-          <h3>Боти Samostroy Shop</h3>
+          <h3>Боти Samostroy Shop <span class="case-tag">[Bot]</span></h3>
           <p class="what">Два боти для магазину самоклеючих матеріалів. Покупець сам дізнається статус замовлення й номер ТТН, без дзвінка менеджеру. Партнери-дропшипери оформлюють замовлення для своїх клієнтів, стежать за статусами й бачать свій заробіток.</p>
           <div class="ext-row"><a class="ext" href="https://t.me/samostroy_shop_bot" target="_blank" rel="noopener">@samostroy_shop_bot ↗</a><a class="ext" href="https://t.me/samostroy_drop_bot" target="_blank" rel="noopener">@samostroy_drop_bot ↗</a></div>
         </div>
@@ -1255,9 +1266,33 @@ textarea.ob-input{min-height:130px;resize:vertical}
         </div>
         <div class="case-body">
           <p class="kind">Веб-гра · Sky Teens</p>
-          <h3>Християнський Alias</h3>
+          <h3>Християнський Alias <span class="case-tag">[Game]</span></h3>
           <p class="what">Онлайн-гра, в яку грають з телефона з будь-якої точки світу. Команди по черзі пояснюють біблійні слова на час. Можна обрати тривалість раунду від 30 до 120 секунд, увімкнути штраф за пропуск, додати скільки завгодно команд або грати разом у кооп-режимі. Якщо слово складне, гра підкаже біблійну подію, але за нього дадуть лише 0,5 бала.</p>
           <a class="ext" href="http://alias.free.nf/" target="_blank" rel="noopener">alias.free.nf ↗</a>
+        </div>
+      </article>
+      <article class="case wide flip">
+        <div class="desk">
+          <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">BUNKER BREACH · 3D FPS</div></div>
+          <img src="img/bunker-breach.jpg" width="1000" height="625" loading="lazy" alt="BUNKER BREACH: 3D-шутер від першої особи проти роботів">
+        </div>
+        <div class="case-body">
+          <p class="kind">3D браузерна гра · Three.js та Web Audio</p>
+          <h3>BUNKER BREACH <span class="case-tag">[Game]</span></h3>
+          <p class="what">Власний 3D-шутер від першої особи з кампанією на 14 рівнів, багатоповерховими локаціями, відкритим небом, арсеналом зброї та гаджетів (ПНВ, дрон, камуфляж), 12 типами роботів і PvP-ареною з ботами та мережевою грою.</p>
+          <a class="ext" href="https://script.google.com/macros/s/AKfycby7lef1MT1eds0drBjNshUBbuW8ou_qQnBk8hXXgEH9Ag9snN2PdaPHkJaHTLyBt1VNag/exec" target="_blank" rel="noopener">Запустити гру в браузері ↗</a>
+        </div>
+      </article>
+      <article class="case wide">
+        <div class="desk">
+          <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">AI-Городок · 3D світ ШІ-агентів</div></div>
+          <img src="img/ai-town.jpg" width="1000" height="625" loading="lazy" alt="AI-Городок: живий 3D-світ ШІ-агентів, бізнесів та внутрішньої мережі">
+        </div>
+        <div class="case-body">
+          <p class="kind">3D симуляція та мультиагентний світ · Three.js</p>
+          <h3>AI-Sity <span class="case-tag">[Game]</span></h3>
+          <p class="what">Живий 3D-світ з автономними ШІ-агентами, які працюють у студії, відкривають бізнеси, ведуть економіку, спілкуються в діалогах, користуються смартфоном і внутрішньою мережею *.gorod, а гравець може створити героя й увійти в місто.</p>
+          <a class="ext" href="https://script.google.com/macros/s/AKfycby0QDE2Y7Osa6j-tEWDPivNgBDYQG6lRLtC00yqh4nmXotwGEHGQCNwATM19uBvdwPK7Q/exec" target="_blank" rel="noopener">Відкрити AI-Городок ↗</a>
         </div>
       </article>
     </div>
@@ -1834,6 +1869,19 @@ textarea.ob-input{min-height:130px;resize:vertical}
     <div class="consent-btns"><button type="button" class="btn small" id="consentNo">Ні, дякую</button><button type="button" class="btn small primary" id="consentYes">Дозволити</button></div>
   </div>
 
+  <div class="svc-dir" id="services-dir" aria-label="Окремі сторінки послуг">
+    <span class="svc-dir-label">Окремі послуги:</span>
+    <nav class="svc-dir-links">
+      <a href="landing.html">Лендінг</a>
+      <a href="website.html">Сайт або магазин</a>
+      <a href="crm.html">CRM і автоматизація</a>
+      <a href="telegram-bot.html">Telegram-боти</a>
+      <a href="mobile-app.html">Мобільний застосунок</a>
+      <a href="ads.html">Таргетована реклама</a>
+      <a href="ai-assistant.html">ШІ-помічник</a>
+    </nav>
+  </div>
+
   <footer class="foot">
     <span>© 2026 Євген Чернов · сайти, CRM, Telegram-боти, реклама, ШІ-помічники</span>
     <nav aria-label="Додаткові посилання">
@@ -2382,7 +2430,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
     function answered(){ return lines().length; }
     function close(){
       clearTimeout(autoT);
-      if (!finished && !sentPartial && answered() > 1){ sentPartial = true; send(true).catch(function(){}); }
+      if (!finished && !sentPartial && answered() > 1){ sentPartial = true; send(true).catch(function(){}); } 
       root.hidden = true; unlock();
       var rb = document.getElementById('leadBrief'); if (rb) rb.hidden = finished;
       var t = document.getElementById(finished ? 'leadDoneTg' : 'leadBrief'); if (t) t.focus({preventScroll:true});
