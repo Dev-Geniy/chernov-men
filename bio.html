@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Євген Чернов · про мене</title>
+<meta name="description" content="Євген Чернов: служитель, наставник молоді, маркетолог і AI-спеціаліст. Канали, проєкти та контакти.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Євген Чернов · AI, проєкти, віра">
+<meta property="og:description" content="Служитель, наставник молоді, маркетолог і AI-спеціаліст. Канали, проєкти та контакти.">
+<meta property="og:image" content="https://chernov.men/img/og-bio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chernov.men/bio.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Ті самі токени, що й у застосунку (app.html) */
+:root{
+  --bg:#F3F4F1; --surface:#FFFFFF; --sunken:#E9ECE7; --ink:#141C18; --muted:#5C6660; --line:#D9DED9;
+  --accent:#2340C8; --accent-ink:#FFFFFF; --accent-soft:#E2E7FB;
+  --signal:#F2C12E; --signal-ink:#2B2200; --ok:#1F7A4D; --ok-soft:#DCEFE4; --tg:#E8F3FC; --tg-ink:#12324A;
+  --amber:#B45309; --amber-soft:#FCEFD9; --green:#047857; --green-soft:#D7F2E6; --rose:#BE123C; --rose-soft:#FDE4EA;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; --ok:#6FD39E; --ok-soft:#173326; --tg:#17293A; --tg-ink:#D3E7F7;
+  --amber:#FBBF24; --amber-soft:#3A2A10; --green:#6EE7B7; --green-soft:#10302A; --rose:#FDA4B8; --rose-soft:#3A1520; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; --ok:#6FD39E; --ok-soft:#173326; --tg:#17293A; --tg-ink:#D3E7F7;
+  --amber:#FBBF24; --amber-soft:#3A2A10; --green:#6EE7B7; --green-soft:#10302A; --rose:#FDA4B8; --rose-soft:#3A1520; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;
+  padding:env(safe-area-inset-top,0px) max(16px, env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.app{max-width:560px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 12px}
+.face{width:48px;height:48px;border-radius:50%;background:var(--accent) url(img/face.png) center 20%/cover no-repeat;flex:none;box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--signal)}
+.who{flex:1;min-width:0}
+.who b{display:block;font-family:var(--f-display);font-size:16px}
+.who small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.nfc{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--amber);display:grid;place-items:center;cursor:pointer}
+.nfc svg{width:22px;height:22px}
+@media (prefers-reduced-motion: no-preference){
+  .nfc path{transform-origin:12px 20px;animation:wave 2.4s infinite ease-in-out}
+  .nfc path:nth-child(3){animation-delay:.3s} .nfc path:nth-child(4){animation-delay:.6s}
+  .nfc.ping path{animation:ping .5s ease-out}
+}
+@keyframes wave{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes ping{0%{opacity:.1;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+
+/* blocks */
+.screen{display:grid;gap:14px;padding-top:4px}
+@media (prefers-reduced-motion: no-preference){ .screen>*{animation:fade .35s ease-out both} .screen>*:nth-child(n+3){animation-delay:.05s} .screen>*:nth-child(n+5){animation-delay:.1s} }
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;min-width:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+em.hl{font-style:normal;color:inherit;background:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%)}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.handle{font-size:13px;color:var(--muted)}
+/* заголовки розділів: жирніше і крупніше */
+.blk > .head-row{align-items:center;row-gap:4px}
+.blk > .head-row > .eyebrow{font-size:14.5px;font-weight:800;letter-spacing:.05em;color:var(--ink);opacity:1}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:20px 20px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:6px;min-height:220px}
+.hero h1{font-size:21px;align-self:start}
+.hero p{font-size:14px;opacity:.85;margin-top:8px}
+.hero .pic{align-self:end;justify-self:end;width:100%;max-width:200px}
+.hero .pic img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.08)}
+.hero-text{display:grid;align-content:start;padding-bottom:18px}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;padding:13px 18px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;width:100%}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.soft{background:var(--sunken);border-color:transparent}
+.btn:active,.tile:active,.lnk:active,.ct:active{transform:scale(.98)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* віра та служіння */
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.org{display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:var(--r);padding:14px;cursor:pointer;min-width:0;border:1px solid transparent}
+.org b{font-family:var(--f-display);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.org small{font-size:13px;line-height:1.4;color:var(--muted)}
+.org-tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85;line-height:1.3}
+.org-more{font-size:13px;font-weight:600;margin-top:auto;padding-top:4px}
+@media (min-width:480px){ .org{padding:16px} .org b{font-size:16px} }
+.org-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface);font-size:18px}
+.org-ico.sm{width:32px;height:32px;font-size:16px;background:var(--sunken)}
+.org.kids{background:var(--amber-soft);color:var(--ink)} .org.kids .org-tag,.org.kids .org-more{color:var(--amber)}
+.org.church{background:var(--accent-soft);color:var(--ink)} .org.church .org-tag,.org.church .org-more{color:var(--accent)}
+.org:active{transform:scale(.98)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .card{align-content:start}
+@media (max-width:380px){ .two{grid-template-columns:1fr} }
+.sch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sch:last-child{border-bottom:0}
+.sch span{font-weight:600;font-size:15px}
+.sch span small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.sch b{font-family:var(--f-display);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:999px}
+.sch.hot b{background:var(--signal);color:var(--signal-ink)}
+.sch.off span,.sch.off b{color:var(--muted);background:none;font-family:var(--f-body);font-weight:500}
+.need{background:var(--rose-soft);border-color:transparent}
+.need .eyebrow{color:var(--rose)}
+.need .big{font-family:var(--f-display);font-size:28px;line-height:1.1}
+.need .big small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+
+/* telegram channel */
+.tgcard{background:var(--tg);border-color:transparent;color:var(--tg-ink)}
+.tgcard .eyebrow,.tgcard .handle{color:inherit;opacity:.75}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:grid;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;min-width:0;text-decoration:none}
+.tile .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile b{font-size:15px}
+.tile small{color:var(--muted);font-size:13px}
+.tile{display:flex;flex-direction:column}
+.tile.ai{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center}
+.tile.ai .ico{grid-row:1/4}
+.tile-more{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.tile.wide{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile.wide small{color:inherit;opacity:.7}
+.tile.wide .ico{background:var(--signal);color:var(--signal-ink)}
+/* послуги одним блоком, як «Будьмо на зв'язку» */
+.svc-card{gap:12px}
+.srvs{display:grid;gap:8px}
+.srv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px;border-radius:14px;background:var(--sunken);text-decoration:none;min-width:0}
+.srv .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.srv .ico .i{width:21px;height:21px}
+.srv b{display:block;font-size:15px;line-height:1.25}
+.srv small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.srv em{display:none;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.srv-go{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--surface);color:var(--accent)}
+.srv-go .i{width:16px;height:16px}
+.srv:active{transform:scale(.98)}
+.srv .ico,.srv-go{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+
+/* earn */
+.earn{background:var(--green-soft);border-color:transparent}
+.earn .eyebrow{color:var(--green)}
+
+/* links */
+.links{display:grid;gap:8px}
+.lnk{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;min-width:0}
+.lnk .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent);font-size:16px}
+.lnk div{min-width:0;flex:1}
+.lnk b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnk small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnk .arr{color:var(--muted)}
+
+/* contacts */
+.ct{display:grid;gap:2px;text-align:left;background:var(--sunken);border:0;border-radius:12px;padding:12px;text-decoration:none;cursor:pointer;min-width:0}
+.ct span{font-size:12px;color:var(--muted)}
+.ct b{font-size:15px;overflow-wrap:anywhere}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){ .contacts{grid-template-columns:1fr} }
+.donate{border-color:var(--rose);color:var(--rose);background:var(--rose-soft)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,12,.55);opacity:0;transition:opacity .25s}
+.sheet.open{opacity:1}
+.sheet .panel{width:100%;max-width:560px;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;transform:translateY(24px);transition:transform .25s;max-height:92vh;overflow:auto}
+.sheet.open .panel{transform:none}
+@media (min-width:600px){ .sheet{align-items:center} .sheet .panel{border-radius:22px;padding-bottom:20px} }
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);justify-self:center;align-self:center;flex:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.copy{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-width:0}
+.copy div{min-width:0}
+.copy span{display:block;font-size:12px;color:var(--muted)}
+.copy b{display:block;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.copy i{font-style:normal;font-size:13px;font-weight:600;color:var(--accent);flex:none}
+
+/* вікно реквізитів по центру, поверх усього */
+.sheet{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,14,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .2s}
+.modal.open{opacity:1}
+.modal .panel{width:100%;max-width:440px;background:var(--bg);border-radius:22px;padding:18px;display:grid;gap:12px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;transform:scale(.96);transition:transform .2s;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal.open .panel{transform:none}
+.req{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:2px 14px}
+.req-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.req-row:last-child{border-bottom:0}
+.req-row div{min-width:0}
+.req-row span{display:block;font-size:12px;color:var(--muted)}
+.req-row b{display:block;font-size:15px;overflow-wrap:anywhere}
+.req-row b.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cp{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.cp svg{width:18px;height:18px}
+.cp.done{background:var(--ok-soft);color:var(--ok)}
+.cp:active{transform:scale(.92)}
+.link-more{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.need .link-more{color:var(--rose)}
+
+/* footer, toast, consent */
+.foot{text-align:center;font-size:13px;color:var(--muted);display:grid;gap:6px;padding:6px 0 4px}
+.foot nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+.consent{position:fixed;z-index:45;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:528px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.consent a{color:var(--accent)}
+.consent .row2 .btn{padding:10px 14px;font-size:14px}
+
+/* ===== іконки (Lucide) ===== */
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.org-ico .i,.tile .ico .i,.lnk .ico .i{width:20px;height:20px}
+.org.kids .org-ico{color:var(--amber)} .org.church .org-ico{color:var(--accent)}
+.org-ico.sm{color:var(--ink)}
+.org-ico.sm .i{width:17px;height:17px}
+.btn .i{width:18px;height:18px}
+.eyebrow .i{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.sch small .i{width:13px;height:13px;vertical-align:-2px;margin-right:3px;color:var(--signal-ink)}
+:root[data-theme="dark"] .sch small .i{color:var(--signal)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sch small .i{color:var(--signal)} }
+.lnk .arr{display:grid;place-items:center}
+.lnk .arr .i{width:18px;height:18px}
+.donate .i{width:18px;height:18px}
+
+/* ===== блоки з підписами: одразу видно, де канали, соцмережі, проєкти і зв'язок ===== */
+.blk{display:grid;gap:10px;min-width:0;align-content:start}
+.blk > .head-row{padding:0 2px}
+/* брендові значки платформ */
+.b-tg{background:#229ED9!important;color:#fff!important}
+.b-ig{background:radial-gradient(circle at 30% 107%, #FDD86B 0%, #FD6E45 40%, #D6249F 65%, #4F5BD5 100%)!important;color:#fff!important}
+.b-in{background:#0A66C2!important;color:#fff!important}
+/* Telegram-канали */
+.chans{display:grid;gap:8px}
+.chan{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface);text-decoration:none;min-width:0}
+.chan .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chan div{min-width:0;flex:1}
+.chan b{display:block;font-size:15px;line-height:1.3}
+.chan small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.chan small em{font-style:normal;font-weight:600;color:var(--ink)}
+.chan .go{flex:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.chan.alt .go{background:var(--sunken);color:var(--ink)}
+.chan:active{transform:scale(.98)}
+/* соцмережі */
+.socs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soc{display:grid;gap:8px;align-content:start;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;min-width:0}
+.soc .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.soc b{font-size:15px}
+.soc small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soc:active{transform:scale(.98)}
+/* я в колі + соцмережі іконками */
+.me-card{display:grid;grid-template-columns:minmax(0, 44%) minmax(0, 1fr);grid-template-areas:"pic comm" "cont cont";gap:14px;align-items:center;padding:16px}
+.me-pic{display:block;align-self:end;grid-area:pic}
+.me-intro{display:none;grid-area:intro}
+.me-intro h3{font-family:var(--f-display);font-size:24px;line-height:1.15;margin:0}
+.me-intro p{color:var(--muted);font-size:15px;margin-top:8px;max-width:46ch}
+.me-group{display:grid;gap:8px;min-width:0}
+.me-comm{grid-area:comm} .me-cont{grid-area:cont}
+.me-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* «Мій контент» на телефоні: широкі плитки з іконкою зліва */
+.me-cont .sic{grid-template-columns:auto minmax(0, 1fr);justify-items:start;text-align:left;column-gap:9px;row-gap:0;align-items:center;padding:10px}
+.me-cont .sic .ico{grid-row:span 2;width:36px;height:36px}
+.me-cont .sic small{display:block;font-size:12px}
+@media (max-width:420px){ .me-cont .sic{grid-template-columns:auto 1fr} .me-cont .sic .ico{grid-row:auto} .me-cont .sic small{display:none} }
+.me-pic img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.22))}
+.sics{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}
+.sic{display:grid;justify-items:center;gap:6px;text-align:center;padding:12px 6px;border-radius:14px;background:var(--sunken);text-decoration:none;min-width:0}
+.sic .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.sic .ico .i{width:21px;height:21px}
+.sic b{font-size:13px;line-height:1.2}
+.sic small{display:none;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.sic:active{transform:scale(.97)}
+.sic[hidden]{display:none!important}
+.b-fb{background:#1877F2!important;color:#fff!important}
+.b-tt{background:#111!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.b-yt{background:#FF0033!important;color:#fff!important}
+/* зв'язок */
+.contact-card{gap:12px}
+.earn .lnk.shop{border-color:transparent}
+.earn .lnk.shop .ico{background:var(--green-soft);color:var(--green)}
+.contact-card .btn .i{width:18px;height:18px}
+.contact-card .btn small{display:none;font-weight:500;opacity:.8}
+.donate{flex-wrap:wrap;column-gap:8px;row-gap:0}
+.donate small{flex-basis:100%;font-weight:500;font-size:12.5px;opacity:.8}
+.ct .i{width:15px;height:15px;vertical-align:-2px;margin-right:4px;color:var(--muted)}
+
+/* ===== ПК-версія: на телефоні працює все, що вище ===== */
+.top-nav,.top-cta{display:none}
+@media (min-width:960px){
+  body{font-size:17px}
+  .app{max-width:1120px}
+
+  /* шапка як на головній */
+  .top{padding:22px 0 20px;gap:14px}
+  .face{width:52px;height:52px}
+  .who{flex:0 1 auto}
+  .who b{font-size:17px}
+  .who small{font-size:13px}
+  .nfc{display:none}
+  .top-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .top-nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px}
+  .top-nav a:hover{color:var(--ink);background:var(--sunken)}
+  .top-nav a[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+  .top-cta{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:11px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+  .top-cta:hover{transform:translateY(-1px)}
+  .top-cta .i{width:17px;height:17px}
+
+  /* сітка: кожен ряд — два блоки з підписами, верх вирівняний */
+  .screen{grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);gap:40px 28px;padding-top:6px;
+    grid-template-areas:"hero hero" "faith chan" "svc earn" "me me" "contact donate" "foot foot"}
+  .hero{grid-area:hero}
+  .faith{grid-area:faith} .channels{grid-area:chan} .svc{grid-area:svc} .earn-blk{grid-area:earn}
+  .me-soc{grid-area:me} .contact{grid-area:contact} .give{grid-area:donate} .foot{grid-area:foot}
+  .blk{grid-template-rows:auto 1fr;gap:14px}
+  .blk > .head-row{padding:0 4px}
+  .eyebrow{font-size:13px}
+  .blk > .head-row > .eyebrow{font-size:17px}
+  .handle{font-size:14px}
+
+  /* герой */
+  .hero{grid-template-columns:1.25fr .75fr;gap:24px;min-height:390px;padding:52px 52px 0;border-radius:28px;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.2) 1.5px, transparent 1.6px);background-size:20px 20px;-webkit-mask-image:linear-gradient(110deg, transparent 30%, #000 90%);mask-image:linear-gradient(110deg, transparent 30%, #000 90%)}
+  .hero::after{content:"";position:absolute;z-index:-1;width:520px;aspect-ratio:1;right:-90px;bottom:-260px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.26), transparent 65%)}
+  .hero-text{align-content:center;padding-bottom:52px}
+  .hero h1{font-size:clamp(36px, 3.7vw, 50px);align-self:auto}
+  .hero p{font-size:19px;margin-top:18px;max-width:34ch}
+  .hero .pic{max-width:360px}
+
+  /* віра та служіння */
+  .org-grid{gap:16px}
+  .org{padding:22px;gap:8px}
+  .org b{font-size:19px}
+  .org small{font-size:14.5px}
+  .org-ico{width:44px;height:44px;border-radius:12px}
+  .org-ico .i{width:22px;height:22px}
+  .org-more{font-size:14px;padding-top:10px}
+
+  /* Telegram-канали */
+  .tgcard{padding:16px;border-radius:22px;align-content:stretch}
+  .chans{gap:10px;height:100%;grid-auto-rows:1fr}
+  .chan{padding:16px;gap:14px;border-radius:16px}
+  .chan .ico{width:46px;height:46px}
+  .chan b{font-size:16px}
+  .chan small{font-size:14px}
+
+  /* послуги і заробіток */
+  .tiles{gap:16px}
+  .tiles{height:100%;grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .tile.ai{grid-column:auto;display:flex;align-items:stretch}
+  .tile.ai .ico{grid-row:auto}
+  .tile{padding:22px;gap:8px}
+  .tile .ico{margin-bottom:6px}
+  .tile-more{font-size:14px}
+  .tile .ico{width:44px;height:44px;border-radius:12px}
+  .tile .ico .i{width:22px;height:22px}
+  .tile b{font-size:17px}
+  .tile small{font-size:14px}
+  .svc-card{padding:24px;border-radius:22px;gap:16px;height:100%;align-content:space-between}
+  .svc-card .small{font-size:15.5px}
+  .srvs{gap:10px}
+  .srv{grid-template-columns:auto minmax(0,1fr) auto auto;padding:14px 16px;border-radius:16px;column-gap:14px}
+  .srv .ico{width:44px;height:44px}
+  .srv .ico .i{width:22px;height:22px}
+  .srv b{font-size:16px}
+  .srv small{font-size:14px}
+  .srv em{display:block}
+  .earn{padding:24px;align-content:space-between;border-radius:22px;gap:14px}
+  .earn .lnk.shop{padding:14px 16px}
+  .earn .lnk .ico{width:42px;height:42px}
+  .earn .small{font-size:15.5px}
+
+  /* я в колі + соцмережі */
+  .me-card{grid-template-columns:300px minmax(0, 2fr) minmax(0, 1fr);grid-template-areas:"pic intro intro" "pic comm cont";column-gap:32px;row-gap:22px;padding:32px 36px 0;border-radius:22px;align-items:start}
+  .me-pic{margin-bottom:-1px;align-self:end}
+  .me-intro{display:block;align-self:end}
+  .me-group{gap:12px;padding-bottom:32px}
+  .sics{gap:12px}
+  .me-cont .sics{grid-template-columns:1fr}
+  .me-card .sic{padding:14px;column-gap:12px}
+  .me-card .sic .ico{width:44px;height:44px}
+  .me-card .sic small{font-size:13.5px}
+  .me-cont .sic{row-gap:2px}
+  .sic{grid-template-columns:auto minmax(0, 1fr);justify-items:start;text-align:left;column-gap:14px;row-gap:2px;align-items:center;padding:16px 18px;border-radius:16px}
+  .sic .ico{grid-row:span 2;width:48px;height:48px;border-radius:14px}
+  .sic .ico .i{width:24px;height:24px}
+  .sic b{font-size:16px}
+  .sic small{display:block;font-size:14px}
+  /* соцмережі */
+  .socs{gap:16px}
+  .soc{padding:18px}
+  .soc .ico{width:44px;height:44px;border-radius:12px}
+  .soc .ico .i{width:22px;height:22px}
+  .soc b{font-size:16px}
+
+  /* зв'язок і донат */
+  .contact-card{padding:20px;grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);align-items:stretch;gap:12px}
+  /* контакти тепер у ряду з «Підтримати»: адреса не рветься посередині */
+  .contact .contacts{grid-template-columns:1fr;gap:10px}
+  .contact .ct{padding:10px 16px}
+  .contact .ct b{white-space:nowrap}
+  .contact-card > .btn{height:100%;flex-wrap:wrap;align-content:center;font-size:16px;border-radius:14px}
+  .contact-card > .btn small{flex-basis:100%;text-align:center}
+  .contact-card .btn small{display:block}
+  .contacts{gap:12px}
+  .ct{padding:14px 16px}
+  .ct b{font-size:16px}
+  .donate{height:100%;min-height:96px;border-radius:var(--r);font-size:17px;border-width:1.5px;flex-wrap:wrap;align-content:center;column-gap:8px;row-gap:2px}
+  .donate small{flex-basis:100%;font-size:14px}
+
+  /* підвал як на головній */
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;text-align:left;margin-top:0;padding:24px 0 8px;border-top:1px solid var(--line)}
+  .foot nav{gap:8px 18px}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:var(--accent);text-decoration:underline}
+
+  /* вікна по центру, ширші */
+  .sheet .panel{max-width:640px;padding:16px 22px 24px}
+  .sheet .grab{display:none}
+  .toast{bottom:28px}
+}
+@media (min-width:960px) and (hover:hover){
+  .tile,.lnk,.org,.ct,.btn,.donate,.chan,.soc,.sic{transition:transform .18s, box-shadow .2s, border-color .2s, background-color .2s}
+  .sic:hover{transform:translateY(-3px);background:var(--accent-soft)}
+  .srv{transition:transform .18s, background-color .2s}
+  .srv:hover{transform:translateY(-3px);background:var(--accent-soft)}
+  .srv:hover .ico{transform:translateY(-3px) scale(1.06)}
+  .srv:hover .srv-go{transform:translateX(3px)}
+  .tile:hover,.lnk:hover,.soc:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 20px 36px -26px rgba(20,28,24,.5)}
+  .org:hover,.chan:hover{transform:translateY(-3px);box-shadow:0 20px 36px -26px rgba(20,28,24,.5)}
+  .lnk:hover .arr{color:var(--accent)}
+  .ct:hover{background:var(--accent-soft)}
+  .btn:hover{transform:translateY(-1px)}
+  .donate:hover{background:var(--rose);color:var(--surface)}
+}
+@media (min-width:960px) and (max-width:1100px){
+  .hero{padding:44px 40px 0}
+  .tile{padding:18px}
+  .tile b{font-size:16px}
+}
+
+/* ================= Плаваюча кнопка «Запитати ШІ» і чат (той самий ШІ, що в боті й застосунку) ================= */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.ai-fab{position:fixed;z-index:35;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:13px 18px 13px 15px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 28px rgba(20,28,80,.32)}
+.ai-fab svg{width:20px;height:20px;flex:none}
+.ai-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.ai-dot{position:absolute;top:2px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 2px var(--accent)}
+.ai-fab:active{transform:scale(.96)}
+@media (prefers-reduced-motion: no-preference){
+  .ai-fab::before{animation:aiPulse 3.2s ease-out infinite}
+  .ai-fab svg{animation:aiSpark 3.2s ease-in-out infinite;transform-origin:50% 50%}
+  .ai-dot{animation:aiDot 1.6s ease-in-out infinite}
+  .ai-fab{transition:transform .18s, box-shadow .2s}
+}
+@keyframes aiPulse{0%{opacity:.9;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.18,1.5)}}
+@keyframes aiSpark{0%,70%,100%{transform:none}78%{transform:rotate(-14deg) scale(1.18)}86%{transform:rotate(10deg) scale(1.08)}}
+@keyframes aiDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
+.ai-hint{position:fixed;z-index:36;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));max-width:240px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer}
+.ai-hint::after{content:"";position:absolute;right:30px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@media (prefers-reduced-motion: no-preference){ .ai-hint{animation:hintIn .35s ease-out} }
+@keyframes hintIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.sheet.chat .panel{height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;display:flex;flex-direction:column;gap:10px;overflow:hidden;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){
+  .sheet.chat{align-items:flex-end;justify-content:flex-end;padding:24px;background:rgba(10,14,12,.28)}
+  .sheet.chat .panel{width:410px;max-width:calc(100vw - 48px);height:min(660px, calc(100vh - 48px));border-radius:22px;padding:16px 16px 12px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .sheet.chat .grab{display:none}
+  .ai-fab{right:28px;bottom:28px}
+  .ai-hint{right:28px;bottom:92px}
+}
+.chat-head{display:flex;align-items:center;gap:12px;flex:none}
+.chat-ava{position:relative;width:42px;height:42px;border-radius:50%;background:var(--accent) url(img/face.png) center 20%/cover no-repeat;flex:none}
+.chat-ava::after{content:"✦";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--signal);color:var(--signal-ink);font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.chat-head div{flex:1;min-width:0}
+.chat-head b{display:block;font-size:16px}
+.chat-head small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.chat-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;overscroll-behavior:contain}
+.cm{max-width:86%;padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--surface);border:1px solid var(--line);font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
+.cm.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);border-radius:16px 16px 4px 16px}
+.cm a{color:var(--accent);font-weight:600}
+.cm.me a{color:inherit}
+.cm.sys{align-self:center;max-width:100%;background:var(--ok-soft);color:var(--ok);border:0;border-radius:999px;font-size:13px;font-weight:600;padding:6px 12px;text-align:center}
+.cm.err{border-color:var(--signal)}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--surface);border:1px solid var(--line)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+@media (prefers-reduced-motion: no-preference){ .typing i{animation:dots 1.2s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s} }
+@keyframes dots{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.chat-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chat-quick::-webkit-scrollbar{display:none}
+.chat-quick button{flex:none;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chat-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.chat-form textarea{font:inherit;font-size:16px;resize:none;max-height:120px;min-height:46px;padding:11px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);line-height:1.4}
+.chat-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chat-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer}
+.chat-send:disabled{opacity:.5}
+.chat-send svg{width:20px;height:20px}
+.chat-note{font-size:12px;color:var(--muted);text-align:center;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-heart-hand" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16 3a5 5 0 0 0 5 5"/><path d="M16 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 11 5 12 8c1-3 2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+</svg>
+<div class="app">
+  <header class="top">
+    <span class="face" role="img" aria-label="Фото Євгена"></span>
+    <div class="who"><b>Євген Чернов</b><small>Служитель · наставник молоді · маркетолог · AI-спеціаліст</small></div>
+    <button class="nfc" id="nfc" type="button" aria-label="NFC-профіль">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M2 9.5a15 15 0 0 1 20 0"/>
+      </svg>
+    </button>
+    <nav class="top-nav" aria-label="Розділи сайту"><a href="index.html">Послуги</a><a href="blog.html">Блог</a><a href="bio.html" aria-current="page">Про мене</a></nav>
+    <a class="top-cta" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написати в Telegram</a>
+  </header>
+
+  <main class="screen">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Канали, проєкти і <em class="hl">контакти</em> в одному місці</h1>
+        <p>Про віру, служіння, власні проєкти і послуги для бізнесу.</p>
+      </div>
+      <div class="pic"><img src="img/portrait.png" width="960" height="792" alt="Євген Чернов"></div>
+    </section>
+
+    <section class="blk faith" aria-labelledby="h-faith">
+      <div class="head-row"><p class="eyebrow" id="h-faith">Віра та служіння</p><span class="handle">натисніть, щоб дізнатися більше</span></div>
+      <div class="org-grid">
+        <button class="org kids" type="button" data-open="kids">
+          <span class="org-ico"><svg class="i" aria-hidden="true"><use href="#i-heart-hand"/></svg></span>
+          <span class="org-tag">ГО «Небесні Діти»</span>
+          <b>Sky Kids і Sky&nbsp;Teens</b>
+          <small>Дитячий центр і підлітковий простір. Я наставник підлітків.</small>
+          <span class="org-more">Як допомогти дітям →</span>
+        </button>
+        <button class="org church" type="button" data-open="church">
+          <span class="org-ico"><svg class="i" aria-hidden="true"><use href="#i-church"/></svg></span>
+          <span class="org-tag">Церква</span>
+          <b>Sky Door · Двері в небо</b>
+          <small>Я служитель. Служіння в неділю, четвер і пʼятницю.</small>
+          <span class="org-more">Розклад служінь →</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="blk channels" aria-labelledby="h-chan">
+      <div class="head-row"><p class="eyebrow" id="h-chan">Мої Telegram-канали</p><span class="handle">читати й підписатися</span></div>
+      <div class="card tgcard">
+        <div class="chans">
+          <a class="chan" href="https://t.me/about_chernov" target="_blank" rel="noopener">
+            <span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span>
+            <div><b>Особистий канал</b><small><em>@about_chernov</em> · про життя, думки, служіння, власні проєкти та особисті цінності</small></div>
+            <span class="go">Читати</span>
+          </a>
+          <a class="chan alt" href="https://t.me/+sTkviwE4nP9jZDBi" target="_blank" rel="noopener">
+            <span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <div><b>Духовний канал «Євангеліст»</b><small>про віру та духовне життя</small></div>
+            <span class="go">Читати</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk svc" aria-labelledby="h-svc">
+      <div class="head-row"><p class="eyebrow" id="h-svc">Мої послуги</p><span class="handle">розробка · реклама · ШІ</span></div>
+      <div class="card svc-card">
+        <p class="small">Збираю систему під ваші процеси: від сайту до ШІ-помічника. Перша консультація безкоштовна, ціну фіксую до старту.</p>
+        <div class="srvs">
+          <a class="srv" href="index.html#sait"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><b>Розробка</b><small>сайти, CRM, боти, застосунки</small></div><em>Ціни і приклади</em><span class="srv-go"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
+          <a class="srv" href="index.html#reklama"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></span><div><b>Реклама</b><small>заявки з Facebook і Instagram</small></div><em>Ціни і кейси</em><span class="srv-go"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
+          <a class="srv" href="index.html#shi"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span><div><b>ШІ‑автоматизація</b><small>ШІ-помічник, що відповідає клієнтам 24/7</small></div><em>Як це працює</em><span class="srv-go"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk earn-blk" aria-labelledby="h-earn">
+      <div class="head-row"><p class="eyebrow" id="h-earn">Заробляй, працюючи зі мною</p><span class="handle">дропшипінг</span></div>
+      <div class="card earn">
+        <p class="small">Дропшипінг із Samostroy Shop: товари для ремонту з каталогу на 1 200+ позицій без складу і вкладень. Ти знаходиш покупців, ми відправляємо.</p>
+        <div class="row2"><a class="btn" href="https://samostroy.shop/dropshipping.html" target="_blank" rel="noopener">Умови</a><a class="btn" href="https://t.me/samostroy_drop" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Канал</a></div>
+        <a class="lnk shop" href="https://samostroy.shop/" target="_blank" rel="noopener"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></span><div><b>Інтернет-магазин Samostroy</b><small>samostroy.shop</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="blk me-soc" aria-labelledby="h-soc">
+      <div class="head-row"><p class="eyebrow" id="h-soc">Соцмережі</p><span class="handle">підписуйтесь</span></div>
+      <div class="card me-card">
+        <picture class="me-pic"><source srcset="img/me-circle.webp" type="image/webp"><img src="img/me-circle.png" width="420" height="601" loading="lazy" alt="Євген Чернов сидить у колі"></picture>
+        <div class="me-intro">
+          <h3>Будьмо на зв'язку</h3>
+          <p>Пишіть туди, де вам зручніше: відповідаю особисто. А мої відео дивіться в TikTok і YouTube.</p>
+        </div>
+        <!-- Щоб показати соцмережу, вставте посилання в href. Плитки з порожнім href не показуються. -->
+        <div class="me-group me-comm">
+          <p class="me-label">Написати мені</p>
+          <div class="sics">
+            <a class="sic" href="https://www.instagram.com/evhen.chernov/" target="_blank" rel="noopener"><span class="ico b-ig"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></span><b>Instagram</b><small>@evhen.chernov</small></a>
+            <a class="sic" href="https://www.facebook.com/share/1CD71v4suY/" target="_blank" rel="noopener"><span class="ico b-fb"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></span><b>Facebook</b><small>Євген Чернов</small></a>
+            <a class="sic" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener"><span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span><b>Telegram</b><small>@me_evgen_chernov</small></a>
+            <a class="sic" href="https://www.linkedin.com/in/dev-geniy" target="_blank" rel="noopener"><span class="ico b-in"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></span><b>LinkedIn</b><small>досвід і проєкти</small></a>
+          </div>
+        </div>
+        <div class="me-group me-cont">
+          <p class="me-label">Мій контент</p>
+          <div class="sics">
+            <a class="sic" href="https://www.tiktok.com/@son_of_god_ua" target="_blank" rel="noopener"><span class="ico b-tt"><svg class="i" aria-hidden="true"><use href="#i-tt"/></svg></span><b>TikTok</b><small>@son_of_god_ua</small></a>
+            <a class="sic" href="https://www.youtube.com/@Evgen_Chernov" target="_blank" rel="noopener"><span class="ico b-yt"><svg class="i" aria-hidden="true"><use href="#i-yt"/></svg></span><b>YouTube</b><small>@Evgen_Chernov</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk contact" aria-labelledby="h-ct">
+      <div class="head-row"><p class="eyebrow" id="h-ct">Зв'язатися зі мною</p><span class="handle">відповідаю особисто</span></div>
+      <div class="card contact-card">
+        <a class="btn primary" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написати особисто <small>@me_evgen_chernov</small></a>
+        <div class="contacts">
+          <a class="ct" href="tel:+380984927948"><span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Телефон</span><b>+380 98 492 79 48</b></a>
+          <button class="ct" type="button" data-copy="evgen@skykids.com.ua" data-msg="Email скопійовано"><span><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email · скопіювати</span><b>evgen@skykids.com.ua</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk give" aria-labelledby="h-give">
+      <div class="head-row"><p class="eyebrow" id="h-give">Підтримати</p><span class="handle">ГО «Небесні Діти»</span></div>
+      <button class="btn donate" type="button" data-open="donate"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Підтримати служіння<small>Monobank або реквізити ГО</small></button>
+    </section>
+
+    <footer class="foot">
+      <span>© Євген Чернов · Sky Teens & Sky Door</span>
+      <nav><a href="index.html">Послуги</a><a href="blog.html">Блог</a><a href="app.html">Застосунок</a><a href="partners.html">Партнерам</a><a href="privacy.html">Політика конфіденційності</a></nav>
+    </footer>
+  </main>
+</div>
+
+<div class="sheet" id="layer-kids" hidden role="dialog" aria-modal="true" aria-labelledby="kidsTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <div><p class="eyebrow">ГО «Небесні Діти» · Дніпро</p><h2 id="kidsTitle" style="font-size:19px">Sky Kids і Sky Teens</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+
+    <div class="two">
+      <div class="card" style="gap:6px"><span class="org-ico sm"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg></span><b>Sky Kids</b><p class="small muted">Дитячий центр «Небесні Діти»: допомога дітям, зокрема з прифронтової зони.</p></div>
+      <div class="card" style="gap:6px"><span class="org-ico sm"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></span><b>Sky Teens</b><p class="small muted">Підлітковий простір. Тут я наставник підлітків.</p></div>
+    </div>
+
+    <div class="card" style="gap:0">
+      <p class="eyebrow" style="margin-bottom:4px">Розклад для підлітків</p>
+      <div class="sch"><span>Вівторок – пʼятниця</span><b>13:30–18:00</b></div>
+      <div class="sch"><span>Субота</span><b>13:00–17:00</b></div>
+    </div>
+
+    <div class="card need">
+      <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-buoy"/></svg>Як допомогти дітям</p>
+      <p class="small">Завершилась програма фінансування їжі для дітей з неблагополучних сімей. Щоб щодня годувати кілька десятків дітей у прифронтовій зоні, потрібно</p>
+      <span class="big">1 000 € <small>на місяць</small></span>
+      <div class="row2">
+        <a class="btn primary" href="https://send.monobank.ua/jar/3uRgTwfozj" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Monobank</a>
+        <button class="btn" type="button" data-open="donate">Реквізити</button>
+      </div>
+      <a class="link-more" href="https://skykids.com.ua/skykitchen.html" target="_blank" rel="noopener">Куди йдуть кошти →</a>
+    </div>
+
+    <div class="row2">
+      <a class="btn soft" href="https://skykids.com.ua/volunteer.html" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg>Стати волонтером</a>
+      <a class="btn soft" href="https://skykids.com.ua/partner.html" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg>Стати партнером</a>
+    </div>
+    <a class="lnk" href="https://skykids.com.ua" target="_blank" rel="noopener"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-buoy"/></svg></span><div><b>Дитині потрібна допомога?</b><small>Залиште заявку на skykids.com.ua</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+    <a class="lnk" href="https://skykids.com.ua" target="_blank" rel="noopener"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Сайт Sky Kids</b><small>skykids.com.ua</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+  </div>
+</div>
+
+<div class="sheet" id="layer-church" hidden role="dialog" aria-modal="true" aria-labelledby="churchTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <div><p class="eyebrow">Церква</p><h2 id="churchTitle" style="font-size:19px">Sky Door · Двері в небо</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <p class="small muted">Я служитель цієї церкви. Приходьте на служіння, будемо раді познайомитися.</p>
+
+    <div class="card" style="gap:0">
+      <p class="eyebrow" style="margin-bottom:4px">Служіння</p>
+      <div class="sch"><span>Неділя<small>недільне служіння</small></span><b>11:00–13:30</b></div>
+      <div class="sch"><span>Четвер<small>служіння посеред тижня</small></span><b>18:00–20:00</b></div>
+      <div class="sch hot"><span>Пʼятниця<small><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>молодіжне служіння</small></span><b>18:00–20:00</b></div>
+    </div>
+
+    <div class="row2">
+      <a class="btn primary" href="http://skydoor.org.ua" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Сайт церкви</a>
+      <a class="btn" href="https://t.me/skydoorchurch" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Канал церкви</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="layer-donate" hidden role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+  <div class="panel">
+    <div class="sheet-head">
+      <div><p class="eyebrow">ГО «Небесні Діти»</p><h2 id="donateTitle" style="font-size:19px">Офіційні реквізити</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="req">
+      <div class="req-row"><div><span>Банк</span><b>ПриватБанк</b></div></div>
+      <div class="req-row"><div><span>Отримувач</span><b>ГО «Небесні Діти»</b></div><button class="cp" type="button" data-copy='ГО "Небесні Діти"' data-msg="Отримувача скопійовано" aria-label="Копіювати: Отримувач"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>Код ЄДРПОУ</span><b class="mono">45080222</b></div><button class="cp" type="button" data-copy='45080222' data-msg="ЄДРПОУ скопійовано" aria-label="Копіювати: Код ЄДРПОУ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>IBAN</span><b class="mono">UA833052990000026004050569233</b></div><button class="cp" type="button" data-copy='UA833052990000026004050569233' data-msg="IBAN скопійовано" aria-label="Копіювати: IBAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>Призначення</span><b>Благодійний внесок</b></div><button class="cp" type="button" data-copy='Благодійний внесок' data-msg="Призначення скопійовано" aria-label="Копіювати: Призначення"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <div class="req">
+      <div class="req-row"><div><span>Або на картку ПриватБанк</span><b class="mono">4246 0010 0732 1643</b></div><button class="cp" type="button" data-copy='4246001007321643' data-msg="Номер картки скопійовано" aria-label="Копіювати: Або на картку ПриватБанк"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <a class="btn primary" href="https://send.monobank.ua/jar/3uRgTwfozj" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Донат в 1 клік (Monobank)</a>
+    <a class="link-more" href="https://skykids.com.ua/skykitchen.html" target="_blank" rel="noopener" style="justify-self:center">Куди йдуть кошти →</a>
+  </div>
+</div>
+
+<button class="ai-fab" id="aiFab" type="button" data-chat aria-haspopup="dialog"><span class="ai-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>Запитати ШІ</button>
+<div class="ai-hint" id="aiHint" role="button" tabindex="0" hidden>Привіт! Я ШІ-помічник Євгена. Запитайте мене про ціни чи ідеї для бізнесу 👋</div>
+
+<!-- Чат з ШІ: той самий консультант і база знань, що й у боті та застосунку -->
+<div class="sheet chat" id="layer-chat" hidden role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="chat-head">
+      <span class="chat-ava" aria-hidden="true"></span>
+      <div><b id="chatTitle">ШІ-помічник Євгена</b><small>онлайн · відповідає за кілька секунд</small></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-quick" id="chatQuick">
+      <button type="button" data-q="Хочу більше заявок для свого бізнесу. З чого почати?">📈 Більше заявок</button>
+      <button type="button" data-q="Що вміє ШІ-помічник і скільки коштує впровадження?">✨ ШІ-помічник</button>
+      <button type="button" data-q="Скільки коштує сайт або лендінг?">🖥 Ціна сайту</button>
+      <button type="button" data-q="Хочу записатися на безкоштовну консультацію-аудит">📅 Безкоштовний аудит</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="700" placeholder="Напишіть питання…" aria-label="Ваше повідомлення"></textarea>
+      <button class="chat-send" id="chatSend" type="submit" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+    <p class="chat-note">Я ШІ і можу помилятися. Точні умови підтвердить Євген.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<div class="consent" id="consent" hidden>
+  <p>Сайт використовує Microsoft Clarity, щоб бачити, як люди користуються сторінкою. <a href="privacy.html">Детальніше</a></p>
+  <div class="row2"><button class="btn" id="consentNo" type="button">Ні, дякую</button><button class="btn primary" id="consentYes" type="button">Дозволити</button></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* Партнерська програма: код ?p=… зберігається на 60 днів (перший перехід важливіший), додається до заявок і чату,
+   а перегляди відвідувачів партнера потрапляють у його аналітику */
+(function(){
+  var K = 'ca_pref', D = 60 * 864e5, s = null, q = '', first = false;
+  try { s = JSON.parse(localStorage.getItem(K) || 'null'); } catch(e){}
+  if (s && !(Date.now() - s.t < D)) s = null;
+  try { q = (new URLSearchParams(location.search).get('p') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch(e){}
+  if (!q){ try { var sp = window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.start_param; if (sp && /^p_/i.test(sp)) q = sp.slice(2).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch(e){} }
+  if (q && !s){ s = {c: q, t: Date.now()}; first = true; try { localStorage.setItem(K, JSON.stringify(s)); } catch(e){} }
+  window.__pref = function(){ return s ? s.c : ''; };
+  var psid = '';
+  if (s){ try { psid = sessionStorage.getItem('ca_psid') || ''; if (!psid){ psid = 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sessionStorage.setItem('ca_psid', psid); } } catch(e){ psid = 'p' + Math.random().toString(36).slice(2, 12); } }
+  window.__psid = function(){ return psid; };
+  var A = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  if (s && A && !navigator.webdriver){
+    var ref = ''; try { if (document.referrer){ var r = new URL(document.referrer); if (r.host !== location.host) ref = r.host; } } catch(e){}
+    var us = ''; try { us = new URLSearchParams(location.search).get('utm_source') || ''; } catch(e){}
+    var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    var b = JSON.stringify({type: 'pvisit', pref: s.c, psid: psid, first: first, page: location.pathname, ref: ref, us: us,
+      dev: mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd'});
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(A, new Blob([b], {type: 'text/plain'})))) fetch(A, {method: 'POST', body: b, mode: 'no-cors', keepalive: true}); } catch(e){}
+  }
+})();
+</script>
+<script>
+(function(){
+  function toast(t){ var x = document.getElementById('toast'); x.textContent = t; x.hidden = false; clearTimeout(x._t); x._t = setTimeout(function(){ x.hidden = true; }, 2200); }
+
+  /* копіювання */
+  function copy(text, msg){
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+    toast(msg || 'Скопійовано');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    copy(b.getAttribute('data-copy'), b.getAttribute('data-msg'));
+    if (b.classList.contains('cp')){
+      if (!b._ico) b._ico = b.innerHTML;
+      b.classList.add('done');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+      clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('done'); b.innerHTML = b._ico; }, 1500);
+    }
+  });
+
+  /* соцмережі без посилання не показуємо */
+  document.querySelectorAll('.sic').forEach(function(a){ if (!(a.getAttribute('href') || '').trim()) a.hidden = true; });
+
+  /* NFC */
+  var nfc = document.getElementById('nfc');
+  nfc.addEventListener('click', function(){
+    nfc.classList.remove('ping'); void nfc.offsetWidth; nfc.classList.add('ping');
+    toast('NFC-профіль Євгена Чернова активний');
+  });
+
+  /* вікна: Sky Kids і Sky Door знизу, реквізити по центру поверх усього */
+  var stack = [];
+  function openLayer(name, opener){
+    var el = document.getElementById('layer-' + name);
+    if (!el || stack.some(function(x){ return x.el === el; })) return;
+    el.hidden = false; el.querySelector('.panel').scrollTop = 0;
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+    stack.push({ el: el, opener: opener });
+    document.body.style.overflow = 'hidden';
+    if (name !== 'chat') setTimeout(function(){ el.querySelector('[data-close]').focus(); }, 30);
+  }
+  function closeTop(){
+    var t = stack.pop(); if (!t) return;
+    t.el.classList.remove('open');
+    setTimeout(function(){ t.el.hidden = true; }, 220);
+    if (!stack.length) document.body.style.overflow = '';
+    if (t.opener) t.opener.focus();
+  }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]');
+    if (o){ openLayer(o.getAttribute('data-open'), o); return; }
+    var top = stack[stack.length - 1];
+    if (e.target.closest('[data-close]') || (top && e.target === top.el)) closeTop();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeTop(); });
+
+
+  /* ================= Чат з ШІ (той самий консультант, що й у боті та застосунку) ================= */
+  var API = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+
+  /* Запит до сервера: спершу звичайний POST, а якщо вбудований браузер (деякі клієнти Telegram) його не пропустив,
+     той самий запит іде резервним каналом через <script> (JSONP). rid не дає створити дубль при повторі. */
+  function newRid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+  function viaScript(payload, done){
+    var name = '__ca' + Math.random().toString(36).slice(2, 10), s = document.createElement('script'), t;
+    function clean(){ clearTimeout(t); try { delete window[name]; } catch(e){ window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function(j){ clean(); done(j, j ? '' : 'empty'); };
+    s.onerror = function(){ clean(); done(null, 'jsonp'); };
+    t = setTimeout(function(){ clean(); done(null, 'jsonp_timeout'); }, 50000);
+    s.src = API + (API.indexOf('?') > -1 ? '&' : '?') + 'action=rpc&cb=' + name + '&d=' + encodeURIComponent(JSON.stringify(payload));
+    document.head.appendChild(s);
+  }
+  function apiCall(payload, cb){
+    payload.rid = payload.rid || newRid();
+    var finished = false;
+    function done(j, code){ if (finished) return; finished = true; clearTimeout(guard); cb(j, code || ''); }
+    var guard = setTimeout(function(){ done(null, 'timeout'); }, 100000);
+    var fallback = function(){ viaScript(payload, done); };
+    try {
+      fetch(API, {method:'POST', body: JSON.stringify(payload), headers: {'Content-Type': 'text/plain;charset=utf-8'}})
+        .then(function(r){ return r.text(); })
+        .then(function(t){ var j = null; try { j = JSON.parse(t); } catch(e){} if (j) done(j); else fallback(); })
+        .catch(fallback);
+    } catch(e){ fallback(); }
+  }
+  var chatLog = document.getElementById('chatLog'), chatInput = document.getElementById('chatInput'), chatSend = document.getElementById('chatSend'), chatQuick = document.getElementById('chatQuick');
+  var chatBusy = false, chatMsgs = [], CHAT_KEY = 'ca_chat_bio_v1';
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  var chatSid = store('ca_sid');
+  if (!chatSid || !/^[a-z0-9]{6,40}$/i.test(chatSid)){ chatSid = 'bio' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store('ca_sid', chatSid); }
+  var qs = new URLSearchParams(location.search), utm = qs.get('utm_source') || '';
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function md(t){
+    return esc(t)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,!?:;])/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/(^|[\s(])((?:chernov\.men|samostroy\.shop|skysource\.com\.ua|skykids\.com\.ua)(?:\/[^\s<)]*[^\s<).,!?:;])?)/g, '$1<a href="https://$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/(^|[\s(])@([A-Za-z][A-Za-z0-9_]{3,31})\b/g, '$1<a href="https://t.me/$2" target="_blank" rel="noopener">@$2</a>')
+      .replace(/^[ \t]*[-*•][ \t]+/gm, '• ');
+  }
+  function addMsg(role, text, save){
+    var d = document.createElement('div');
+    d.className = 'cm' + (role === 'me' ? ' me' : role === 'sys' ? ' sys' : role === 'err' ? ' err' : '');
+    if (role === 'me' || role === 'sys') d.textContent = text; else d.innerHTML = md(text);
+    chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+    if (save !== false && role !== 'err'){ chatMsgs.push({r: role, t: text}); chatMsgs = chatMsgs.slice(-40); store(CHAT_KEY, JSON.stringify(chatMsgs)); }
+  }
+  function initChat(){
+    if (chatLog.childNodes.length) return;
+    var saved = []; try { saved = JSON.parse(store(CHAT_KEY) || '[]') || []; } catch(e){}
+    if (saved.length){ chatMsgs = saved; saved.forEach(function(m){ addMsg(m.r, m.t, false); }); if (saved.some(function(m){ return m.r === 'me'; })) chatQuick.hidden = true; }
+    else addMsg('ai', 'Привіт! Я ШІ-помічник Євгена 👋\n\nДопоможу підібрати рішення для вашого бізнесу: **ШІ-помічник і автоматизація**, **сайт чи CRM** або **реклама в Instagram і Facebook**.\n\nЧим ви займаєтесь і що хотіли б покращити?');
+  }
+  function openChat(ask){
+    hideHint(true); initChat();
+    openLayer('chat', document.getElementById('aiFab'));
+    setTimeout(function(){ chatLog.scrollTop = chatLog.scrollHeight; if (window.matchMedia && matchMedia('(pointer:fine)').matches) chatInput.focus(); }, 260);
+    if (ask) sendChat(ask);
+  }
+  function autosize(){ chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight + 2, 120) + 'px'; }
+  function sendChat(text){
+    text = String(text || '').trim().slice(0, 700);
+    if (!text || chatBusy) return;
+    chatQuick.hidden = true; addMsg('me', text); chatInput.value = ''; autosize();
+    if (!API){ addMsg('err', 'Чат ще налаштовується. Напишіть Євгену: @me_evgen_chernov'); return; }
+    chatBusy = true; chatSend.disabled = true;
+    var typing = document.createElement('div'); typing.className = 'typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+    chatLog.appendChild(typing); chatLog.scrollTop = chatLog.scrollHeight;
+    function done(j, code){
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      chatBusy = false; chatSend.disabled = false;
+      if (!j || !j.reply){ addMsg('err', 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену: @me_evgen_chernov\n(код: ' + (code || (j && j.error) || 'empty') + ')'); return; }
+      addMsg('ai', j.reply);
+      if (j.lead) addMsg('sys', '✅ Заявку на безкоштовний аудит передано Євгену');
+    }
+    apiCall({type:'chat', sid: chatSid, text: text, page: '/bio.html', ref: document.referrer || '', us: utm, hp: '', pref: window.__pref ? window.__pref() : ''}, done);
+  }
+  chatInput.addEventListener('input', autosize);
+  chatInput.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !(window.matchMedia && matchMedia('(pointer:coarse)').matches)){ e.preventDefault(); sendChat(chatInput.value); } });
+  document.getElementById('chatForm').addEventListener('submit', function(e){ e.preventDefault(); sendChat(chatInput.value); });
+  chatQuick.addEventListener('click', function(e){ var b = e.target.closest('[data-q]'); if (b) sendChat(b.getAttribute('data-q')); });
+  document.addEventListener('click', function(e){ var c = e.target.closest('[data-chat]'); if (c) openChat(c.getAttribute('data-ask') || ''); });
+
+  /* підказка над кнопкою: один раз за сесію */
+  var hint = document.getElementById('aiHint'), hintT;
+  function hideHint(forever){ hint.hidden = true; clearTimeout(hintT); if (forever) try { sessionStorage.setItem('ca_hint', '1'); } catch(e){} }
+  var hintSeen = false; try { hintSeen = !!sessionStorage.getItem('ca_hint'); } catch(e){}
+  if (!hintSeen) setTimeout(function(){
+    if (stack.length || !document.getElementById('consent').hidden) return;
+    hint.hidden = false; hintT = setTimeout(function(){ hideHint(true); }, 7000);
+  }, 4000);
+  hint.addEventListener('click', function(){ openChat(''); });
+  hint.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChat(''); } });
+  if (/^#(chat|ask|shi-chat)$/.test(location.hash)) setTimeout(function(){ openChat(''); }, 300);
+
+  /* аналітика за згодою */
+  var id = ((window.SITE_CONFIG || {}).CLARITY_ID || '').trim();
+  if (!id) return;
+  function load(){
+    if (window.clarity) return;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", id);
+    try { window.clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: 'granted'}); } catch(e){}
+  }
+  var v = null; try { v = localStorage.getItem('analytics-consent'); } catch(e){}
+  var box = document.getElementById('consent');
+  if (v === 'yes') load(); else if (v !== 'no') box.hidden = false;
+  document.getElementById('consentYes').onclick = function(){ try { localStorage.setItem('analytics-consent', 'yes'); } catch(e){} box.hidden = true; load(); };
+  document.getElementById('consentNo').onclick = function(){ try { localStorage.setItem('analytics-consent', 'no'); } catch(e){} box.hidden = true; };
+})();
+</script>
+<style>
+/* ================= Власні анімації сторінки «Про мене» (кольори й стиль ті самі) ================= */
+html{overflow-x:hidden}
+.bx-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.bx-on .top .face{position:relative;animation:bxPop .8s cubic-bezier(.3,1.4,.5,1) both}
+.bx-on .top .face::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg, var(--accent), transparent 30%, var(--amber, #F2C12E) 55%, transparent 80%, var(--accent));-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));animation:bxSpin 6s linear infinite}
+@keyframes bxSpin{to{transform:rotate(360deg)}}
+@keyframes bxPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.bx-on .top .who{animation:bxIn .7s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes bxIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+/* герой: промені світла, іскри, портрет піднімається */
+.hero{isolation:isolate;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bx-rays{position:absolute;z-index:-1;right:-30%;bottom:-60%;width:130%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.10) 0deg 7deg, transparent 7deg 22deg);-webkit-mask:radial-gradient(circle, #000 0%, transparent 62%);mask:radial-gradient(circle, #000 0%, transparent 62%);animation:bxSpin 60s linear infinite;pointer-events:none}
+.bx-spark{position:absolute;z-index:0;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;box-shadow:0 0 10px 2px rgba(255,255,255,.6);animation:bxTw 4s ease-in-out infinite}
+@keyframes bxTw{0%,100%{opacity:0;transform:translateY(0) scale(.4)}40%{opacity:.9;transform:translateY(-14px) scale(1)}80%{opacity:0;transform:translateY(-30px) scale(.5)}}
+.hero-text,.hero .pic{position:relative;z-index:1}
+.bx-on .hero{animation:bxCard .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bxCard{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.bx-on .hero .pic img{animation:bxRise 1.2s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes bxRise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.bx-on .hero h1 .bxw{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.35s + var(--i) * 60ms)}
+.bx-on .hero.bx-go h1 .bxw{opacity:1;transform:none}
+.bx-on .hero p{animation:bxFade .7s ease .9s both}
+@keyframes bxFade{from{opacity:0}to{opacity:.85}}
+/* блоки: колода карток, що розкладається */
+.bx-on .bx{opacity:0;transform:perspective(900px) translateY(36px) rotateX(10deg);transform-origin:50% 100%;transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--bxd, 0s)}
+.bx-on .bx.bx-in{opacity:1;transform:none}
+.bx-on .bx-pop{opacity:0;transform:scale(.85) translateY(10px);transition:opacity .5s, transform .6s cubic-bezier(.3,1.4,.5,1);transition-delay:var(--bxd, 0s)}
+.bx-on .bx-in .bx-pop,.bx-on .bx-pop.bx-in{opacity:1;transform:none}
+.bx-on .bx-slide{opacity:0;transform:translateX(-24px);transition:opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--bxd, 0s)}
+.bx-on .bx-in .bx-slide{opacity:1;transform:none}
+/* картки: нахил, підсвітка, іконки оживають */
+.bx-card{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
+.bx-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.22), transparent 60%);opacity:0;transition:opacity .3s}
+.bx-card:hover::after{opacity:1}
+.bx-card:hover{box-shadow:0 22px 40px -28px rgba(20,28,24,.5)}
+.bx-card .ico,.bx-card .org-ico{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.bx-card:hover .ico,.bx-card:hover .org-ico{transform:rotate(-10deg) scale(1.12)}
+.chan .go{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.chan:hover .go{transform:translateX(4px)}
+/* соцмережі хвилею */
+.bx-on .sic .ico{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bx-wave .sic .ico{animation:bxWave .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--wd, 0s)}
+@keyframes bxWave{0%{transform:none}35%{transform:translateY(-9px) rotate(-8deg) scale(1.1)}70%{transform:translateY(2px)}100%{transform:none}}
+.sic:hover .ico{transform:translateY(-4px) scale(1.08)}
+/* фото в колі: легке погойдування */
+.me-pic{transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.bx-on .me-pic img{animation:bxSway 7s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes bxSway{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-6px)}}
+/* підтримати: серце б'ється */
+.bx-on .donate .i{animation:bxBeat 1.6s ease-in-out infinite}
+@keyframes bxBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.25)}20%{transform:scale(.95)}30%{transform:scale(1.15)}}
+/* хвиля від дотику */
+.bx-rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0);animation:bxRip .6s ease-out forwards;z-index:2}
+@keyframes bxRip{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){ .bx-rays,.bx-spark{display:none} }
+</style>
+<script>
+/* Анімації «Про мене»: тільки якщо в системі не ввімкнено «зменшити рух» */
+(function(){
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  var root = document.documentElement, $q = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var bar = document.createElement('div'); bar.className = 'bx-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  var tk = false;
+  function onScroll(){ tk = false; var h = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? (scrollY / h).toFixed(4) : 0) + ')'; }
+  addEventListener('scroll', function(){ if (!tk){ tk = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  if (RM) return;
+  root.classList.add('bx-on');
+  var hero = document.querySelector('.hero');
+  if (hero){
+    var rays = document.createElement('span'); rays.className = 'bx-rays'; rays.setAttribute('aria-hidden', 'true'); hero.insertBefore(rays, hero.firstChild);
+    for (var k = 0; k < 9; k++){ var sp = document.createElement('span'); sp.className = 'bx-spark'; sp.setAttribute('aria-hidden', 'true');
+      sp.style.left = (8 + Math.random() * 84) + '%'; sp.style.top = (20 + Math.random() * 70) + '%'; sp.style.animationDelay = (Math.random() * 4).toFixed(2) + 's'; sp.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + 's';
+      var z = (Math.random() * .6 + .4); sp.style.width = sp.style.height = (z * 6).toFixed(1) + 'px'; hero.appendChild(sp); }
+    var h1 = hero.querySelector('h1'), i = 0;
+    (function split(node){ [].slice.call(node.childNodes).forEach(function(c){
+      if (c.nodeType === 3){ var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function(w){ if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(' ')); else { var s = document.createElement('span'); s.className = 'bxw'; s.textContent = w; s.style.setProperty('--i', i++); f.appendChild(s); } }); node.replaceChild(f, c); }
+      else if (c.nodeType === 1) split(c); }); })(h1);
+    requestAnimationFrame(function(){ setTimeout(function(){ hero.classList.add('bx-go'); }, 60); });
+    if (FINE){
+      hero.addEventListener('pointermove', function(e){ var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        hero.style.transform = 'perspective(1000px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 7) + 'deg)';
+        var pic = hero.querySelector('.pic'); if (pic) pic.style.translate = (x * 12) + 'px ' + (y * 6) + 'px'; });
+      hero.addEventListener('pointerleave', function(){ hero.style.transform = ''; var pic = hero.querySelector('.pic'); if (pic) pic.style.translate = ''; });
+    }
+  }
+  /* блоки колодою, вміст — хвилею */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add('bx-in'); io.unobserve(e.target);
+    if (e.target.querySelector('.sics')) setTimeout(function(){ e.target.classList.add('bx-wave'); }, 500); }); }, {threshold: .12, rootMargin: '0px 0px -4% 0px'});
+  $q('.screen > .blk, .screen > .foot').forEach(function(b, n){
+    b.classList.add('bx'); b.style.setProperty('--bxd', Math.min(n, 3) * .08 + 's'); io.observe(b);
+    $q('.org, .tile, .srv, .soc, .ct', b).forEach(function(c, j){ c.classList.add('bx-pop'); c.style.setProperty('--bxd', (.15 + j * .08) + 's'); });
+    $q('.chan, .lnk', b).forEach(function(c, j){ c.classList.add('bx-slide'); c.style.setProperty('--bxd', (.15 + j * .1) + 's'); });
+    $q('.sic', b).forEach(function(c, j){ c.style.setProperty('--wd', (j * .09) + 's'); });
+  });
+  /* картки: підсвітка за курсором і легкий нахил */
+  $q('.org, .tile, .srv, .chan, .sic, .ct, .lnk, .soc').forEach(function(c){
+    c.classList.add('bx-card');
+    c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      if (FINE && c.matches('.org, .tile')){ var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'perspective(700px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 10) + 'deg) translateY(-3px)'; } });
+    c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
+  });
+  /* фото в колі тягнеться за курсором */
+  var mp = document.querySelector('.me-pic');
+  if (mp && FINE) addEventListener('pointermove', function(e){ var r = mp.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; mp.style.translate = ((e.clientX / innerWidth - .5) * 14) + 'px ' + ((e.clientY / innerHeight - .5) * 8) + 'px'; }, {passive: true});
+  /* хвиля від дотику на кнопках і картках */
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target.closest('.btn, .org, .tile, .srv, .chan, .sic, .ct, .lnk, .top-cta'); if (!t) return;
+    var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
+    if (getComputedStyle(t).position === 'static') t.style.position = 'relative';
+    t.style.overflow = 'hidden';
+    s.className = 'bx-rip'; s.style.width = s.style.height = d + 'px'; s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    t.appendChild(s); setTimeout(function(){ s.remove(); }, 650);
+  });
+})();
+</script>
+
+</body>
+</html>

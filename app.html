@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chernov Agency · застосунок</title>
+<meta name="description" content="Сайти, CRM, реклама і ШІ-помічники для бізнесу. Послуги, кейси, ціни і контакти Євгена Чернова в одному застосунку.">
+<link rel="icon" href="img/face.png">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: мобільний застосунок у Telegram — шапка, екрани (Головна, Послуги, Кейси, Про мене, Заявка), нижня панель вкладок.
+   Послуги повторюють головну сайту (index.html), «Про мене» — сторінку bio.html. */
+:root{
+  --bg:#F3F4F1; --surface:#FFFFFF; --sunken:#E9ECE7; --ink:#141C18; --muted:#5C6660; --line:#D9DED9;
+  --accent:#2340C8; --accent-ink:#FFFFFF; --accent-soft:#E2E7FB;
+  --signal:#F2C12E; --signal-ink:#2B2200; --ok:#1F7A4D; --ok-soft:#DCEFE4; --tg:#E8F3FC; --tg-ink:#12324A;
+  --amber:#B45309; --amber-soft:#FCEFD9; --green:#047857; --green-soft:#D7F2E6; --rose:#BE123C; --rose-soft:#FDE4EA;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; --ok:#6FD39E; --ok-soft:#173326; --tg:#17293A; --tg-ink:#D3E7F7;
+  --amber:#FBBF24; --amber-soft:#3A2A10; --green:#6EE7B7; --green-soft:#10302A; --rose:#FDA4B8; --rose-soft:#3A1520; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;
+  padding:env(safe-area-inset-top,0px) max(16px, env(safe-area-inset-right,0px)) calc(92px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.app{max-width:560px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 12px}
+.face{width:48px;height:48px;border-radius:50%;background:var(--accent) url(img/face.png) center 20%/cover no-repeat;flex:none;box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--signal)}
+.who{flex:1;min-width:0}
+.who b{display:block;font-family:var(--f-display);font-size:16px}
+/* «Заявка» у шапці: прозора, з блакитним контуром */
+.hdr-lead{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer}
+.hdr-lead svg{width:16px;height:16px}
+.hdr-lead.on{background:var(--accent-soft)}
+.hdr-lead:active{transform:scale(.96)}
+.who small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+
+/* screens */
+.screen{display:grid;gap:14px;padding-top:4px}
+@media (prefers-reduced-motion: no-preference){ .screen{animation:fade .25s ease-out} }
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;min-width:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.h-title{font-size:24px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%)}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 2px}
+.handle{font-size:13px;color:var(--muted)}
+.blk{display:grid;gap:10px;min-width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:20px 20px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:6px;min-height:220px}
+.hero h1{font-size:20px;align-self:start}
+.hero p{font-size:14px;opacity:.85;margin-top:8px}
+.hero .pic{align-self:end;justify-self:end;width:100%;max-width:200px}
+.hero .pic img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.08)}
+.hero-text{display:grid;align-content:start;padding-bottom:18px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip b{font-weight:600}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:grid;gap:6px;align-content:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;min-width:0}
+.tile .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile b{font-size:15px}
+.tile small{color:var(--muted);font-size:13px}
+.tile .from{font-size:13px;font-weight:600;color:var(--accent)}
+.tile.ai{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;background:var(--accent-soft);border-color:transparent}
+.tile.ai .ico{grid-row:1/4;background:var(--surface)}
+.tile.wide{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile.wide small{color:inherit;opacity:.7}
+.tile.wide .ico{background:var(--signal);color:var(--signal-ink)}
+.tile:active,.btn:active,.lnk:active,.org:active,.chan:active,.soc:active,.ct:active{transform:scale(.98)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;padding:13px 18px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;width:100%}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.soft{background:var(--sunken);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* switch: як на сайті, три режими */
+.switch{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1.5px solid var(--ink)}
+.switch button{border:0;border-radius:11px;padding:10px 4px;font-weight:600;font-size:13px;line-height:1.25;background:transparent;color:var(--muted);cursor:pointer;display:grid;justify-items:center;gap:2px}
+.switch button span{font-size:17px;line-height:1}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* flow steps */
+.flow{position:relative;display:grid;gap:10px}
+.flow::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;border-left:2px dashed var(--line)}
+.step{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;position:relative}
+.num{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;z-index:1}
+.step .card{padding:12px 14px;gap:6px}
+.step .card b{font-size:14px}
+.bubble{background:var(--tg);color:var(--tg-ink);border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:13px}
+.bubble.me{background:var(--accent-soft);color:var(--ink);border-radius:12px 12px 4px 12px;justify-self:end}
+.by{display:block;font-size:11px;font-weight:600;color:var(--accent)}
+.row-new{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;padding:7px 10px;border-radius:8px;background:var(--signal);color:var(--signal-ink);font-weight:600}
+.row-new i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.12)}
+@media (prefers-reduced-motion: no-preference){
+  .step .card{animation:glow 6s infinite}.step .num{animation:numglow 6s infinite}
+  .step:nth-child(2) .card,.step:nth-child(2) .num{animation-delay:1.2s}
+  .step:nth-child(3) .card,.step:nth-child(3) .num{animation-delay:2.4s}
+}
+@keyframes glow{0%,18%,100%{box-shadow:0 0 0 0 transparent;border-color:var(--line)}6%{box-shadow:0 0 0 4px var(--accent-soft);border-color:var(--accent)}}
+@keyframes numglow{0%,18%,100%{background:var(--surface);color:var(--ink);border-color:var(--line)}6%{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
+
+/* prices */
+.price-list{display:grid;gap:0}
+.pr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr b{font-size:15px}
+.pr .v{font-family:var(--f-display);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.combo{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.combo .big{font-family:var(--f-display);font-size:34px;line-height:1}
+.combo .muted{color:inherit;opacity:.7}
+.save{justify-self:start;background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.tick li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.tick li::before{content:"✓";color:var(--accent);font-weight:700}
+.tick li b{font-weight:600}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan-head .v{font-family:var(--f-display);font-size:20px;white-space:nowrap}
+.plan-head .v small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:400}
+.card.feat{border:2px solid var(--accent)}
+.card.side{background:var(--sunken);border-color:transparent}
+.why{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.process{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.process li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;font-size:14px}
+.process li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px}
+.process li b{font-size:15px}
+.process li span{color:var(--muted)}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:var(--sunken);border-radius:12px;padding:10px;display:grid;gap:2px}
+.metric b{font-family:var(--f-display);font-size:20px}
+.metric span{font-size:12px;color:var(--muted)}
+.metric small{font-size:12px;color:var(--ok);font-weight:600}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shots img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.story{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+
+/* cases */
+.case{padding:0;overflow:hidden;gap:0}
+.case-pic{background:var(--sunken);aspect-ratio:16/10;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;gap:10px;padding:14px 14px 0}
+.case-pic.desk{padding:0}
+.case-pic.desk img{width:100%;height:100%;object-fit:cover;object-position:top}
+.case-pic.ph img{width:40%;border:4px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;background:var(--surface)}
+.case-body{padding:14px 16px 16px;display:grid;gap:6px}
+.case-body h3{font-size:17px}
+.case-body p{font-size:14px;color:var(--muted)}
+.link{font-weight:600;color:var(--accent);text-decoration:none;font-size:14px}
+.links-row{display:flex;flex-wrap:wrap;gap:6px 18px}
+/* макети чатів Telegram у кейсі з ботами */
+.tgph{width:47%;align-self:flex-start;border:4px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;background:var(--tg);display:grid;align-content:start;gap:5px;padding-bottom:10px;overflow:hidden;font-size:10px;line-height:1.35}
+.tg-top{display:flex;align-items:center;gap:6px;padding:7px 8px;background:var(--surface);border-bottom:1px solid var(--line);margin-bottom:3px}
+.tg-av{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:linear-gradient(135deg,#F2C12E,#E0673A)}
+.tg-av.drop{background:linear-gradient(135deg,#2FB67C,#2340C8)}
+.tg-top b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-msg{justify-self:start;max-width:90%;margin:0 6px;padding:5px 7px;border-radius:10px 10px 10px 3px;background:var(--surface);color:var(--ink)}
+.tg-msg.me{justify-self:end;border-radius:10px 10px 3px 10px;background:var(--accent-soft)}
+.crm-kind{color:var(--accent)}
+
+/* about: як на bio.html */
+.bio-head{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center}
+/* я в колі, ноги виходять за край */
+.bio-pic{display:block;width:140px;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.22))}
+@media (max-width:360px){ .bio-head{grid-template-columns:108px 1fr} .bio-pic{width:108px} }
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn .i{width:18px;height:18px}
+.eyebrow .i{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.org{display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:var(--r);padding:14px;cursor:pointer;min-width:0;border:1px solid transparent}
+.org b{font-family:var(--f-display);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.org small{font-size:13px;line-height:1.4;color:var(--muted)}
+.org-tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85;line-height:1.3}
+.org-more{font-size:13px;font-weight:600;margin-top:auto;padding-top:4px}
+.org-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface)}
+.org-ico.sm{width:32px;height:32px;background:var(--sunken);color:var(--ink)}
+.org-ico.sm .i{width:17px;height:17px}
+.org.kids{background:var(--amber-soft);color:var(--ink)} .org.kids .org-tag,.org.kids .org-more,.org.kids .org-ico{color:var(--amber)}
+.org.church{background:var(--accent-soft);color:var(--ink)} .org.church .org-tag,.org.church .org-more,.org.church .org-ico{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .card{align-content:start}
+@media (max-width:380px){ .two{grid-template-columns:1fr} }
+.sch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sch:last-child{border-bottom:0}
+.sch span{font-weight:600;font-size:15px}
+.sch span small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.sch b{font-family:var(--f-display);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:999px}
+.sch.hot b{background:var(--signal);color:var(--signal-ink)}
+.sch small .i{width:13px;height:13px;vertical-align:-2px;margin-right:3px;color:var(--signal-ink)}
+:root[data-theme="dark"] .sch small .i{color:var(--signal)}
+.need{background:var(--rose-soft);border-color:transparent}
+.need .eyebrow{color:var(--rose)}
+.need .big{font-family:var(--f-display);font-size:28px;line-height:1.1}
+.need .big small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+.link-more{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.need .link-more{color:var(--rose)}
+.tgcard{background:var(--tg);border-color:transparent;color:var(--tg-ink);padding:12px}
+.chans{display:grid;gap:8px}
+.chan{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.chan .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chan div{min-width:0;flex:1}
+.chan b{display:block;font-size:15px;line-height:1.3}
+.chan small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.chan small em{font-style:normal;font-weight:600;color:var(--ink)}
+.chan .go{flex:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.chan.alt .go{background:var(--sunken);color:var(--ink)}
+.b-tg{background:#229ED9!important;color:#fff!important}
+.b-ig{background:radial-gradient(circle at 30% 107%, #FDD86B 0%, #FD6E45 40%, #D6249F 65%, #4F5BD5 100%)!important;color:#fff!important}
+.b-in{background:#0A66C2!important;color:#fff!important}
+.socs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* соцмережі як на bio.html: «Написати мені» і «Мій контент» */
+.me-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sic{display:grid;grid-template-columns:auto minmax(0, 1fr);column-gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;min-width:0}
+.sic .ico{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.sic b{font-size:14px;line-height:1.25}
+.sic small{display:none}
+.sic .ico{grid-row:auto}
+.sic:active{transform:scale(.97)}
+.b-fb{background:#1877F2!important;color:#fff!important}
+.b-tt{background:#111!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.b-yt{background:#FF0033!important;color:#fff!important}
+.soc{display:grid;gap:8px;align-content:start;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;min-width:0}
+.soc .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.soc b{font-size:15px}
+.soc small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;min-width:0}
+.lnk .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.lnk div{min-width:0;flex:1}
+.lnk b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnk small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnk .arr{color:var(--muted);display:grid;place-items:center}
+.lnk .arr .i{width:18px;height:18px}
+.earn{background:var(--green-soft);border-color:transparent}
+.earn .lnk.shop{border-color:transparent}
+.earn .lnk.shop .ico{background:var(--green-soft);color:var(--green)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.certs a{display:grid;gap:6px;text-decoration:none;font-size:13px}
+.certs img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.certs span{color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.badges img{display:block;width:100%;height:auto}
+.contact-card{gap:12px}
+.ct{display:grid;gap:2px;text-align:left;background:var(--sunken);border:0;border-radius:12px;padding:12px;text-decoration:none;cursor:pointer;min-width:0}
+.ct span{font-size:12px;color:var(--muted)}
+.ct b{font-size:15px;overflow-wrap:anywhere}
+.ct .i{width:15px;height:15px;vertical-align:-2px;margin-right:4px;color:var(--muted)}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){ .contacts{grid-template-columns:1fr} }
+.donate{border-color:var(--rose);color:var(--rose);background:var(--rose-soft);flex-wrap:wrap;column-gap:8px;row-gap:0}
+.donate small{flex-basis:100%;font-weight:500;font-size:12.5px;opacity:.8}
+
+/* шторки й вікно реквізитів (як на bio.html) */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.sheet.open{opacity:1}
+.sheet .panel{width:100%;max-width:560px;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;transform:translateY(24px);transition:transform .25s;max-height:92vh;overflow:auto}
+.sheet.open .panel{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);justify-self:center;align-self:center;flex:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,14,12,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .2s}
+.modal.open{opacity:1}
+.modal .panel{width:100%;max-width:440px;background:var(--bg);border-radius:22px;padding:18px;display:grid;gap:12px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;transform:scale(.96);transition:transform .2s;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal.open .panel{transform:none}
+.req{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:2px 14px}
+.req-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.req-row:last-child{border-bottom:0}
+.req-row div{min-width:0}
+.req-row span{display:block;font-size:12px;color:var(--muted)}
+.req-row b{display:block;font-size:15px;overflow-wrap:anywhere}
+.req-row b.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cp{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.cp svg{width:18px;height:18px}
+.cp.done{background:var(--ok-soft);color:var(--ok)}
+
+/* reviews */
+.rv{display:grid;gap:8px}
+.rv-stars{color:var(--signal);letter-spacing:1px}
+.rv-text{font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.rv-who{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:18px;border:1.5px dashed var(--line);border-radius:var(--r);font-size:14px}
+
+/* form */
+.form{display:grid;gap:8px}
+.form label,.form .label-like{font-size:14px;font-weight:600;margin-top:4px}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.form textarea{min-height:90px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form [aria-invalid="true"]{border-color:var(--signal)}
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.form .fmt label{margin:0;font-weight:500;cursor:pointer}
+.fmt input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.fmt span{display:block;text-align:center;padding:11px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;white-space:nowrap}
+.fmt input:checked + span{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.fmt input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.audit-get{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.audit-get li{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.audit-get li::before{content:"✓ "}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.msg{font-size:14px;color:var(--muted);min-height:1.4em}
+.done{text-align:center;justify-items:center}
+.done .ok{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:28px;font-weight:700}
+.remind{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--accent-soft);text-decoration:none;width:100%}
+.remind .ico{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:#229ED9;color:#fff}
+.remind b{display:block;font-size:14px}
+.remind small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(8px, env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px, env(safe-area-inset-left,0px))}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:12px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+/* «Запитати ШІ»: пульс і мерехтлива іскра, щоб кнопка давала про себе знати */
+.tabs button.ai{position:relative;color:var(--accent-ink);background:var(--accent);line-height:1.15;text-align:center}
+.tabs button.ai::before{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid var(--accent);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: no-preference){
+  .tabs button.ai::before{animation:aiPulse 3.2s ease-out infinite}
+  .tabs button.ai svg{animation:aiSpark 3.2s ease-in-out infinite;transform-origin:50% 50%}
+  .tabs button.ai .ai-dot{animation:aiDot 1.6s ease-in-out infinite}
+}
+@keyframes aiPulse{0%{opacity:.9;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.28,1.45)}}
+@keyframes aiSpark{0%,70%,100%{transform:none}78%{transform:rotate(-14deg) scale(1.18)}86%{transform:rotate(10deg) scale(1.08)}}
+@keyframes aiDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.ai-dot{position:absolute;top:5px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 2px var(--accent)}
+.ai-hint{position:fixed;z-index:25;right:max(10px, env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:230px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer}
+.ai-hint::after{content:"";position:absolute;right:26px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@media (prefers-reduced-motion: no-preference){ .ai-hint{animation:hintIn .35s ease-out} }
+@keyframes hintIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+
+/* вікно чату з ШІ */
+.sheet.chat .panel{height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none;display:flex;flex-direction:column;gap:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.chat-head{display:flex;align-items:center;gap:12px;flex:none}
+.chat-ava{position:relative;width:42px;height:42px;border-radius:50%;background:var(--accent) url(img/face.png) center 20%/cover no-repeat;flex:none}
+.chat-ava::after{content:"✦";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--signal);color:var(--signal-ink);font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.chat-head div{flex:1;min-width:0}
+.chat-head b{display:block;font-size:16px}
+.chat-head small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.chat-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;overscroll-behavior:contain}
+.cm{max-width:86%;padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--surface);border:1px solid var(--line);font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
+.cm.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);border-radius:16px 16px 4px 16px}
+.cm a{color:var(--accent);font-weight:600}
+.cm.me a{color:inherit}
+.cm.sys{align-self:center;max-width:100%;background:var(--ok-soft);color:var(--ok);border:0;border-radius:999px;font-size:13px;font-weight:600;padding:6px 12px;text-align:center}
+.cm.err{border-color:var(--signal)}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--surface);border:1px solid var(--line)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+@media (prefers-reduced-motion: no-preference){ .typing i{animation:dots 1.2s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s} }
+@keyframes dots{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.chat-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chat-quick::-webkit-scrollbar{display:none}
+.chat-quick button{flex:none;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chat-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.chat-form textarea{font:inherit;font-size:16px;resize:none;max-height:120px;min-height:46px;padding:11px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);line-height:1.4}
+.chat-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chat-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer}
+.chat-send:disabled{opacity:.5}
+.chat-send svg{width:20px;height:20px}
+.chat-note{font-size:12px;color:var(--muted);text-align:center}
+
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-heart-hand" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16 3a5 5 0 0 0 5 5"/><path d="M16 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 11 5 12 8c1-3 2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+</svg>
+<div class="app">
+  <header class="top">
+    <span class="face" role="img" aria-label="Фото Євгена"></span>
+    <div class="who"><b>Chernov Agency</b><small>Євген Чернов · сайти, CRM, реклама, ШІ</small></div>
+    <button class="hdr-lead" id="hdrLead" type="button" data-go="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Заявка</button>
+  </header>
+
+  <!-- HOME -->
+  <main class="screen" id="v-home">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Сайт, CRM, реклама і ШІ, які <em class="hl" style="color:inherit">забирають рутину</em></h1>
+        <p>Розбираюсь, як у вас ідуть заявки, і збираю систему під ваші процеси.</p>
+      </div>
+      <div class="pic"><img src="img/portrait.png" width="960" height="792" alt="Євген Чернов"></div>
+    </section>
+    <div class="chips">
+      <span class="chip"><b>40+</b> запущених проєктів</span>
+      <span class="chip">сертифікований <b>Google</b>-спеціаліст</span>
+      <span class="chip"><b>4+ роки</b> в AI</span>
+      <span class="chip">перша консультація <b>безкоштовна</b></span>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="services" data-mode="site" type="button"><span class="ico">🖥</span><b>Розробка</b><small>сайт, CRM, бот, застосунок</small><span class="from">лендінг від 79$</span></button>
+      <button class="tile" data-go="services" data-mode="ads" type="button"><span class="ico">📣</span><b>Реклама</b><small>заявки з Facebook і Instagram</small><span class="from">від 229$/міс</span></button>
+      <button class="tile ai" data-go="services" data-mode="ai" type="button"><span class="ico">✨</span><b>ШІ-автоматизація</b><small>помічник, що відповідає клієнтам 24/7 і сам заносить заявки в CRM</small><span class="from">від 149$</span></button>
+      <button class="tile wide" data-go="services" data-mode="site" data-anchor="combo" type="button"><span class="ico">📦</span><b>Повний комплект за 1 249$</b><small>лендінг, сайт, CRM і застосунок, економія до 997$</small></button>
+      <button class="tile" data-go="cases" type="button"><span class="ico">📂</span><b>Кейси</b><small>проєкти, боти, CRM і реклама</small></button>
+      <button class="tile" data-go="about" type="button"><span class="ico">👤</span><b>Про мене</b><small>служіння, канали, контакти</small></button>
+    </div>
+    <div class="card">
+      <div class="plan-head"><h3 style="font-size:17px">Відгуки клієнтів</h3><a class="link" href="index.html#reviews" data-ext>Усі ↗</a></div>
+      <div class="rv" id="homeReviews"><p class="muted small">Завантажую…</p></div>
+    </div>
+    <button class="btn primary" data-go="lead" type="button">Записатися на безкоштовний аудит</button>
+  </main>
+
+  <!-- SERVICES: як на головній сайту -->
+  <main class="screen" id="v-services" hidden>
+    <div class="switch" role="group" aria-label="Оберіть послугу">
+      <button type="button" data-set="site" aria-pressed="true"><span>🖥</span>Розробка</button>
+      <button type="button" data-set="ads" aria-pressed="false"><span>📣</span>Реклама</button>
+      <button type="button" data-set="ai" aria-pressed="false"><span>✨</span>ШІ-помічник</button>
+    </div>
+
+    <!-- Розробка -->
+    <div data-m="site" class="screen" style="padding:0">
+      <h2 style="font-size:20px">Сайт, CRM і Telegram-бот, які <em class="hl">забирають рутину</em> з вашого бізнесу</h2>
+      <p class="small muted">Я продакт-менеджер і розробник. Розбираюсь, як у вас ідуть заявки, і збираю систему саме під ваші процеси. З ШІ це швидше й дешевше, ніж у студії.</p>
+      <p class="eyebrow">Як це працює</p>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><div class="card"><b>Клієнт замовляє на сайті</b><span class="small muted">Олена · 2 бутлі · 180 ₴</span></div></div>
+        <div class="step"><div class="num">2</div><div class="card"><b>Замовлення з'являється в CRM</b><span class="small muted">статус «нове», база клієнтів</span></div></div>
+        <div class="step"><div class="num">3</div><div class="card"><b>Менеджер отримує повідомлення</b><div class="bubble">Нове замовлення: Олена, 2 бутлі, 180 ₴</div></div></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Окремі послуги</p>
+        <div class="price-list">
+          <div class="pr"><b>Лендінг</b><span class="v">79–199$</span><small>3–5 днів · одна сторінка, зручно з телефона, заявки в Telegram</small></div>
+          <div class="pr"><b>Сайт або магазин</b><span class="v">139–449$</span><small>1–3 тижні · каталог і кошик, замовлення в таблицю, повідомлення в Telegram</small></div>
+          <div class="pr"><b>CRM і автоматизація</b><span class="v">218–599$</span><small>1–3 тижні · статуси заявок, база клієнтів, доступи для менеджерів</small></div>
+          <div class="pr"><b>Мобільний застосунок</b><span class="v">500–999$</span><small>під ключ · прототип, iOS і Android, публікація в App Store і Google Play</small></div>
+        </div>
+        <p class="why">Точну вартість називаю після короткої розмови. Ціна фіксується до старту.</p>
+      </div>
+      <div class="card combo" id="combo">
+        <p class="eyebrow" style="color:var(--signal)">Найвигідніше</p>
+        <h3 style="font-size:20px">Повний комплект</h3>
+        <span class="big">1 249$</span>
+        <span class="muted small">Окремо: 2 246$</span>
+        <span class="save">економія до 997$</span>
+        <p class="small muted">Усі чотири послуги разом: в одному стилі, з однією базою клієнтів і одним запуском. Обсяг погоджуємо до старту, ціна фіксована.</p>
+        <ul class="tick"><li>Лендінг</li><li>Сайт або магазин</li><li>CRM і автоматизація</li><li>Застосунок в App Store і Google Play</li></ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Як ми працюємо</p>
+        <ol class="process">
+          <li><b>Розмова</b><span>20–30 хвилин у Telegram. Розпитую, як зараз ідуть заявки.</span></li>
+          <li><b>Макет</b><span>Показую головні екрани до старту. Правимо зараз, поки це швидко.</span></li>
+          <li><b>Збірка</b><span>Роблю сайт, CRM або бота і показую проміжний результат.</span></li>
+          <li><b>Запуск</b><span>Підключаю домен і показую адмінку. Усі доступи ваші.</span></li>
+        </ol>
+      </div>
+      <button class="btn soft" data-go="cases" type="button">📂 Проєкти, які вже працюють</button>
+      <button class="btn primary" data-go="lead" data-service="Сайт або лендінг" type="button">Обговорити задачу</button>
+    </div>
+
+    <!-- Реклама -->
+    <div data-m="ads" class="screen" style="padding:0" hidden>
+      <h2 style="font-size:20px">Реклама в Instagram і Facebook, яка <em class="hl">приводить заявки</em></h2>
+      <p class="small muted">Налаштовую таргет під ваше місто і клієнта, роблю креативи, запускаю і показую, скільки прийшло заявок і за якою ціною. Кожна заявка одразу у вашому Telegram.</p>
+      <p class="eyebrow">Як це працює</p>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><div class="card"><b>Людина бачить рекламу</b><span class="small muted">Instagram, Facebook, сторіс</span></div></div>
+        <div class="step"><div class="num">2</div><div class="card"><b>Залишає заявку або дзвонить</b><span class="small muted">Марина · +380 •• ••• •• 12</span></div></div>
+        <div class="step"><div class="num">3</div><div class="card"><b>Ви отримуєте заявку в Telegram</b><div class="bubble">Нова заявка з Instagram: Марина, хоче замовити завтра</div></div></div>
+      </div>
+      <div class="card">
+        <div class="plan-head"><h3 style="font-size:17px">Старт</h3><span class="v">229$ <small>/міс</small></span></div>
+        <p class="small muted">Для бюджету до 300$ на рекламу</p>
+        <ul class="tick"><li>Одна рекламна кампанія</li><li>Тексти оголошень</li><li>Креативи ваші або прості шаблонні</li><li>Налаштування кабінету і пікселя</li><li>Заявки одразу в Telegram</li></ul>
+      </div>
+      <div class="card feat">
+        <div class="plan-head"><h3 style="font-size:17px">Під ключ</h3><span class="v">379$ <small>/міс</small></span></div>
+        <p class="small muted">Для бюджету від 500$ на рекламу</p>
+        <ul class="tick"><li>Розбір ніші й конкурентів</li><li>Банери, відео для сторіс, тексти</li><li>Кілька кампаній: дзвінки, заявки</li><li>Щоденна оптимізація</li><li>Аналітика в Microsoft Clarity</li><li>Звіт щотижня</li></ul>
+      </div>
+      <div class="two">
+        <div class="card side"><b>Немає сайту?</b><p class="small muted">Зберу лендінг від 79$ за 3–5 днів, і реклама піде одразу на нього.</p></div>
+        <div class="card side"><b>Бюджет окремо</b><p class="small muted">Ви поповнюєте його самі в кабінеті Meta. Суму підбираємо під нішу й місто.</p></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Як ми працюємо</p>
+        <ol class="process">
+          <li><b>Розбір</b><span>Дивлюсь нішу, конкурентів і вашого клієнта. Рахуємо бюджет.</span></li>
+          <li><b>Креативи</b><span>Банери, відео для сторіс і тексти. Погоджуємо з вами.</span></li>
+          <li><b>Запуск</b><span>Кабінет, піксель, аудиторії. Заявки йдуть вам у Telegram.</span></li>
+          <li><b>Звіт</b><span>Скільки витрачено, скільки заявок і що покращую далі.</span></li>
+        </ol>
+      </div>
+      <button class="btn soft" data-go="cases" data-anchor="adcase" type="button">📊 Результати реклами</button>
+      <button class="btn primary" data-go="lead" data-service="Реклама в Facebook і Instagram" type="button">Обговорити рекламу</button>
+    </div>
+
+    <!-- ШІ-автоматизація -->
+    <div data-m="ai" class="screen" style="padding:0" hidden>
+      <h2 style="font-size:20px">Ви плануєте, а рутину <em class="hl">цілодобово</em> виконує ШІ</h2>
+      <p class="small muted">Впроваджую ШІ-помічника у ваш Telegram, Instagram або сайт. Він консультує клієнтів, оформлює замовлення й передає їх у CRM за секунди, навіть о другій ночі.</p>
+      <p class="eyebrow">Як це працює</p>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><div class="card"><b>Клієнт пише вночі</b><div class="bubble me">Скільки коштують 3 бутлі з доставкою на Перемогу? · 23:47</div></div></div>
+        <div class="step"><div class="num">2</div><div class="card"><b>ШІ відповідає за секунди</b><div class="bubble"><span class="by">ШІ-помічник</span>3 бутлі — 270 ₴, доставка безкоштовна. Привезти завтра з 9:00 до 12:00?</div></div></div>
+        <div class="step"><div class="num">3</div><div class="card"><b>Заявка вже в CRM</b><div class="row-new"><span>Ігор · 3 бутлі · завтра 9–12</span><i>нове · ШІ</i></div></div></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Що помічник робить у вашому бізнесі</p>
+        <ul class="tick">
+          <li><span><b>Консультант 24/7.</b> Ціни, наявність, доставка й графік у Telegram, Instagram і на сайті.</span></li>
+          <li><span><b>Запис і заявки.</b> Уточнює ім'я, телефон, адресу чи час і сам створює заявку в CRM.</span></li>
+          <li><span><b>Підбір товару.</b> Ставить 2–3 питання і радить, що саме купити.</span></li>
+          <li><span><b>Розбір вхідних.</b> Читає листи й заявки і передає потрібній людині.</span></li>
+          <li><span><b>Чернетки відповідей.</b> Менеджеру лишається перевірити й надіслати.</span></li>
+          <li><span><b>Звіти без рутини.</b> Щовечора підсумок у Telegram.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="plan-head"><h3 style="font-size:17px">ШІ-консультант</h3><span class="v">149–349$</span></div>
+        <p class="small muted">5–10 днів · разова оплата</p>
+        <ul class="tick"><li>Один канал: Telegram, Instagram або сайт</li><li>База знань з ваших цін і відповідей</li><li>Складні питання передає менеджеру</li><li>Заявки в Telegram або таблицю</li></ul>
+      </div>
+      <div class="card feat">
+        <div class="plan-head"><h3 style="font-size:17px">ШІ в процеси</h3><span class="v">299–699$</span></div>
+        <p class="small muted">2–4 тижні · разова оплата</p>
+        <ul class="tick"><li>Кілька каналів одночасно</li><li>Запис і заявки прямо в CRM</li><li>Розбір вхідних листів і заявок</li><li>Чернетки відповідей для менеджерів</li><li>Щоденний звіт у Telegram</li><li>Навчання вашої команди</li></ul>
+      </div>
+      <div class="two">
+        <div class="card side"><b>Супровід · 49$/міс</b><p class="small muted">Оновлюю базу знань, переглядаю діалоги й покращую відповіді. За бажанням.</p></div>
+        <div class="card side"><b>Оплата ШІ окремо</b><p class="small muted">За фактом використання: зазвичай від кількох до кількох десятків доларів на місяць.</p></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Контроль і безпека</p>
+        <ul class="tick">
+          <li><span><b>Ваша база знань.</b> Відповідає з ваших цін і правил.</span></li>
+          <li><span><b>Усі діалоги на виду.</b> Можете втрутитися в будь-який момент.</span></li>
+          <li><span><b>Дані у вас.</b> Заявки й контакти у вашій CRM або таблиці.</span></li>
+          <li><span><b>Тест до запуску.</b> Перевіряємо на реальних питаннях ваших клієнтів.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Як ми працюємо</p>
+        <ol class="process">
+          <li><b>Розбір</b><span>Дивлюсь, що клієнти питають найчастіше і де губляться заявки.</span></li>
+          <li><b>База знань</b><span>Збираю ціни, умови й відповіді в одне місце. Ви перевіряєте.</span></li>
+          <li><b>Тест</b><span>Ганяю помічника на реальних питаннях, правимо тон і відповіді.</span></li>
+          <li><b>Запуск</b><span>Підключаю до ваших каналів і показую, як бачити діалоги.</span></li>
+        </ol>
+      </div>
+      <button class="btn soft" type="button" data-chat data-ask="Що вміє ШІ-помічник і скільки коштує впровадження?">🤖 Поговорити з моїм ШІ-консультантом</button>
+      <button class="btn soft" data-go="cases" data-anchor="crmcase" type="button">📊 Кейс: моя CRM з ШІ</button>
+      <button class="btn primary" data-go="lead" data-service="ШІ-помічник і автоматизація" type="button">Обговорити ШІ-помічника</button>
+    </div>
+  </main>
+
+  <!-- CASES -->
+  <main class="screen" id="v-cases" hidden>
+    <h2 class="h-title">Кейси</h2>
+    <article class="card case" id="adcase">
+      <div class="case-body">
+        <p class="eyebrow">Реклама · Facebook + Instagram</p>
+        <h3>Локальний сервіс доставки: 90 звернень за місяць, у середньому по 3,31$</h3>
+        <p class="small muted">9 жовтня – 7 листопада 2026</p>
+        <div class="metrics">
+          <div class="metric"><span>Дзвінки</span><b>60</b><small>2,46$</small></div>
+          <div class="metric"><span>Заявки</span><b>30</b><small>5,00$</small></div>
+          <div class="metric"><span>Бюджет</span><b>298$</b><small>3,31$ сер.</small></div>
+        </div>
+        <div class="shots"><img src="img/meta-calls.png" width="637" height="426" loading="lazy" alt="Звіт Meta: 60 дзвінків по 2,46$"><img src="img/meta-forms.png" width="639" height="402" loading="lazy" alt="Звіт Meta: 30 заявок по 5$"></div>
+        <p class="story">Наприкінці жовтня вимкнули кампанію на форму і переклали бюджет на дзвінки: звернення ті самі, а коштують майже вдвічі менше.</p>
+        <p class="small muted">Назву клієнта не розкриваю. Ще 4 кампанії під NDA, цифри покажу в особистих повідомленнях.</p>
+      </div>
+    </article>
+    <article class="card case" id="crmcase">
+      <div class="case-pic desk"><img src="img/crm-overview.jpg" width="1920" height="1200" loading="lazy" alt="CRM: огляд з ключовими цифрами і графіками"></div>
+      <div class="case-body"><p class="eyebrow crm-kind">Кейс · працює на моєму сайті</p><h3>Моя власна CRM: заявки, аналітика, блог і ШІ</h3><p>Заявка з сайту за секунду в CRM і в Telegram. 8 етапів угоди, канбан, нагадування, аналітика відвідувань. Працює на Google-сервісах, тому 0$ на місяць. Ядро від 218$, повний набір як у мене 588$.</p><a class="link" href="index.html#shi" data-ext>Калькулятор модулів на сайті ↗</a></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic ph"><img src="img/skysource-login.jpg" width="480" height="817" loading="lazy" alt="Sky Source: вхід"><img src="img/skysource-order.jpg" width="480" height="817" loading="lazy" alt="Sky Source: замовлення"></div>
+      <div class="case-body"><p class="eyebrow">Доставка води · застосунок і CRM</p><h3>Sky Source</h3><p>Клієнт входить через Google, один раз вказує адресу і замовляє воду в один дотик. Історія замовлень, відгуки, профіль і CRM для менеджерів.</p><a class="link" href="https://skysource.com.ua" data-ext>skysource.com.ua ↗</a></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic desk"><img src="img/samostroy.jpg" width="1000" height="625" loading="lazy" alt="Samostroy Shop"></div>
+      <div class="case-body"><p class="eyebrow">Інтернет-магазин · доставка по Україні</p><h3>Samostroy Shop</h3><p>Повний редизайн: понад 1 200 товарів у 35 розділах, пошук за назвою й артикулом, підбір матеріалу за 1 хвилину, замовлення в 1 клік.</p><a class="link" href="https://samostroy.shop" data-ext>samostroy.shop ↗</a></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic" aria-hidden="true">
+        <div class="tgph"><div class="tg-top"><span class="tg-av">S</span><b>Samostroy Shop</b></div><div class="tg-msg">Надішліть номер замовлення 👇</div><div class="tg-msg me">№ 1047</div><div class="tg-msg">📦 Відправлено<br>ТТН: 2045 0012 3456 78</div></div>
+        <div class="tgph"><div class="tg-top"><span class="tg-av drop">D</span><b>Samostroy Drop</b></div><div class="tg-msg">✅ Замовлення прийнято<br>3D-панель «Цегла» × 10</div><div class="tg-msg">🚚 Відправлено</div><div class="tg-msg">💰 Заробіток: <b>+240 ₴</b></div></div>
+      </div>
+      <div class="case-body"><p class="eyebrow">Telegram-боти · інтернет-магазин</p><h3>Боти Samostroy Shop</h3><p>Покупець сам дізнається статус замовлення й ТТН, без дзвінка менеджеру. Партнери-дропшипери оформлюють замовлення і бачать свій заробіток.</p><div class="links-row"><a class="link" href="https://t.me/samostroy_shop_bot" data-ext>@samostroy_shop_bot ↗</a><a class="link" href="https://t.me/samostroy_drop_bot" data-ext>@samostroy_drop_bot ↗</a></div></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic desk"><img src="img/skykids.jpg" width="1000" height="625" loading="lazy" alt="Sky Kids"></div>
+      <div class="case-body"><p class="eyebrow">Благодійний фонд · Дніпро</p><h3>Sky Kids</h3><p>Сайт фонду, який допомагає дітям у прифронтовій зоні: напрями роботи, стрічка подій, команда і розділ «Підтримати». Українська й англійська версії.</p><a class="link" href="https://skykids.com.ua" data-ext>skykids.com.ua ↗</a></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic ph"><img src="img/finsnidanok-top.jpg" width="480" height="713" loading="lazy" alt="Фінансовий Сніданок"><img src="img/finsnidanok-qr.jpg" width="480" height="713" loading="lazy" alt="Фінансовий Сніданок: QR"></div>
+      <div class="case-body"><p class="eyebrow">Telegram-бот, міні-застосунок і лендінг</p><h3>Фінансовий Сніданок</h3><p>Реєстрація на зустрічі з фінансовим експертом прямо в Telegram: програма, місце з картою, лічильник вільних місць і QR-код для друзів.</p><a class="link" href="https://t.me/fin_snidanok_bot" data-ext>Відкрити бота ↗</a></div>
+    </article>
+    <article class="card case">
+      <div class="case-pic ph"><img src="img/alias-start.jpg" width="480" height="817" loading="lazy" alt="Християнський Alias"><img src="img/alias-game.jpg" width="480" height="817" loading="lazy" alt="Християнський Alias: раунд"></div>
+      <div class="case-body"><p class="eyebrow">Веб-гра · Sky Teens</p><h3>Християнський Alias</h3><p>Команди пояснюють біблійні слова на час: раунди 30–120 секунд, штраф за пропуск, кооп-режим, підказка з біблійною подією за 0,5 бала.</p><a class="link" href="http://alias.free.nf/" data-ext>alias.free.nf ↗</a></div>
+    </article>
+    <button class="btn primary" data-go="lead" type="button">Хочу так само для свого бізнесу</button>
+  </main>
+
+  <!-- ABOUT: як на bio.html -->
+  <main class="screen" id="v-about" hidden>
+    <div class="card">
+      <div class="bio-head">
+        <picture><source srcset="img/me-circle.webp" type="image/webp"><img class="bio-pic" src="img/me-circle.png" width="420" height="601" alt="Євген Чернов сидить у колі"></picture>
+        <div style="display:grid;gap:8px"><h2 style="font-size:20px">Євген Чернов</h2>
+          <div class="roles"><span>Служитель</span><span>Наставник молоді</span><span>Маркетолог</span><span>AI-спеціаліст</span></div></div>
+      </div>
+      <p class="small">Про віру, служіння, власні проєкти і послуги для бізнесу. Продакт-менеджер і розробник: сайти, CRM, боти, реклама і ШІ-помічники.</p>
+    </div>
+
+    <section class="blk" aria-labelledby="h-faith">
+      <div class="head-row"><p class="eyebrow" id="h-faith">Віра та служіння</p><span class="handle">натисніть, щоб дізнатися більше</span></div>
+      <div class="org-grid">
+        <button class="org kids" type="button" data-open="kids">
+          <span class="org-ico"><svg class="i" aria-hidden="true"><use href="#i-heart-hand"/></svg></span>
+          <span class="org-tag">ГО «Небесні Діти»</span>
+          <b>Sky Kids і Sky&nbsp;Teens</b>
+          <small>Дитячий центр і підлітковий простір. Я наставник підлітків.</small>
+          <span class="org-more">Як допомогти дітям →</span>
+        </button>
+        <button class="org church" type="button" data-open="church">
+          <span class="org-ico"><svg class="i" aria-hidden="true"><use href="#i-church"/></svg></span>
+          <span class="org-tag">Церква</span>
+          <b>Sky Door · Двері в небо</b>
+          <small>Я служитель. Служіння в неділю, четвер і пʼятницю.</small>
+          <span class="org-more">Розклад служінь →</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-chan">
+      <div class="head-row"><p class="eyebrow" id="h-chan">Мої Telegram-канали</p><span class="handle">читати й підписатися</span></div>
+      <div class="card tgcard">
+        <div class="chans">
+          <a class="chan" href="https://t.me/about_chernov" data-ext>
+            <span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span>
+            <div><b>Особистий канал</b><small><em>@about_chernov</em> · про життя, думки, служіння, власні проєкти та особисті цінності</small></div>
+            <span class="go">Читати</span>
+          </a>
+          <a class="chan alt" href="https://t.me/+sTkviwE4nP9jZDBi" data-ext>
+            <span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <div><b>Духовний канал «Євангеліст»</b><small>про віру та духовне життя</small></div>
+            <span class="go">Читати</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-learn">
+      <div class="head-row"><p class="eyebrow" id="h-learn">Навчання</p><span class="handle">Google · Coursera · оцінка 100%</span></div>
+      <div class="card">
+        <h3 style="font-size:17px">Google AI Professional Certificate</h3>
+        <div class="badges">
+          <img src="img/badges/ai-fundamentals.png" alt="AI Fundamentals" loading="lazy"><img src="img/badges/brainstorming.png" alt="AI for Brainstorming and Planning" loading="lazy"><img src="img/badges/research.png" alt="AI for Research and Insights" loading="lazy"><img src="img/badges/writing.png" alt="AI for Writing and Communicating" loading="lazy"><img src="img/badges/content.png" alt="AI for Content Creation" loading="lazy">
+          <img src="img/badges/data.png" alt="AI for Data Analysis" loading="lazy"><img src="img/badges/app-building.png" alt="AI for App Building" loading="lazy"><img src="img/badges/app-deploy.png" alt="AI for App Deployment" loading="lazy"><img src="img/badges/ai-professional.png" alt="AI Professional Certificate" loading="lazy">
+        </div>
+        <div class="certs">
+          <a href="https://www.coursera.org/account/accomplishments/verify/ZTK9J9P4P1EK" data-ext><img src="img/cert-fundamentals.jpg" alt="Сертифікат AI Fundamentals" loading="lazy"><span>AI Fundamentals ↗</span></a>
+          <a href="https://www.coursera.org/account/accomplishments/verify/O0Q38GZ5MBK6" data-ext><img src="img/cert-brainstorming.jpg" alt="Сертифікат AI for Brainstorming and Planning" loading="lazy"><span>Brainstorming and Planning ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-earn">
+      <div class="head-row"><p class="eyebrow" id="h-earn">Заробляй, працюючи зі мною</p><span class="handle">дропшипінг</span></div>
+      <div class="card earn">
+        <p class="small">Дропшипінг із Samostroy Shop: товари для ремонту з каталогу на 1 200+ позицій без складу і вкладень. Ти знаходиш покупців, ми відправляємо.</p>
+        <div class="row2"><a class="btn" href="https://samostroy.shop/dropshipping.html" data-ext>Умови</a><a class="btn" href="https://t.me/samostroy_drop" data-ext><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Канал</a></div>
+        <a class="lnk shop" href="https://samostroy.shop/" data-ext><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></span><div><b>Інтернет-магазин Samostroy</b><small>samostroy.shop</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-soc">
+      <div class="head-row"><p class="eyebrow" id="h-soc">Соцмережі</p><span class="handle">будьмо на зв'язку</span></div>
+      <p class="me-label">Написати мені</p>
+      <div class="sics">
+        <a class="sic" href="https://www.instagram.com/evhen.chernov/" data-ext><span class="ico b-ig"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></span><b>Instagram</b><small>@evhen.chernov</small></a>
+        <a class="sic" href="https://www.facebook.com/share/1CD71v4suY/" data-ext><span class="ico b-fb"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></span><b>Facebook</b><small>Євген Чернов</small></a>
+        <a class="sic" href="https://t.me/me_evgen_chernov" data-ext><span class="ico b-tg"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span><b>Telegram</b><small>@me_evgen_chernov</small></a>
+        <a class="sic" href="https://www.linkedin.com/in/dev-geniy" data-ext><span class="ico b-in"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></span><b>LinkedIn</b><small>досвід і проєкти</small></a>
+      </div>
+      <p class="me-label" style="margin-top:4px">Мій контент</p>
+      <div class="sics">
+        <a class="sic" href="https://www.tiktok.com/@son_of_god_ua" data-ext><span class="ico b-tt"><svg class="i" aria-hidden="true"><use href="#i-tt"/></svg></span><b>TikTok</b><small>@son_of_god_ua</small></a>
+        <a class="sic" href="https://www.youtube.com/@Evgen_Chernov" data-ext><span class="ico b-yt"><svg class="i" aria-hidden="true"><use href="#i-yt"/></svg></span><b>YouTube</b><small>@Evgen_Chernov</small></a>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-ct">
+      <div class="head-row"><p class="eyebrow" id="h-ct">Зв'язатися зі мною</p><span class="handle">відповідаю особисто</span></div>
+      <div class="card contact-card">
+        <a class="btn primary" href="https://t.me/me_evgen_chernov" data-ext><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написати особисто</a>
+        <div class="contacts">
+          <a class="ct" href="tel:+380984927948"><span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Телефон</span><b>+380 98 492 79 48</b></a>
+          <button class="ct" type="button" data-copy="evgen@skykids.com.ua" data-msg="Email скопійовано"><span><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email · скопіювати</span><b>evgen@skykids.com.ua</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-give">
+      <div class="head-row"><p class="eyebrow" id="h-give">Підтримати</p><span class="handle">ГО «Небесні Діти»</span></div>
+      <button class="btn donate" type="button" data-open="donate"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Підтримати служіння<small>Monobank або реквізити ГО</small></button>
+    </section>
+
+    <a class="lnk" href="bio.html" data-ext><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Сторінка-візитка на сайті</b><small>chernov.men/bio.html</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+  </main>
+
+  <!-- LEAD: як блок «Аудит» на сайті -->
+  <main class="screen" id="v-lead" hidden>
+    <div class="card" id="leadCard">
+      <p class="eyebrow">Аудит процесів · 30–40 хвилин</p>
+      <h2 class="h-title">Запис на безкоштовний аудит</h2>
+      <p class="small muted">Розберу, як у вас зараз ідуть заявки, продажі й рутина, і знайду, де бізнес втрачає гроші й час. Проведу особисто: дзвінок, зустріч або листування в Telegram. Без зобов'язань.</p>
+      <ul class="audit-get"><li>план рішень під ваш бізнес</li><li>орієнтовна вартість і терміни</li><li>що зробити вже цього тижня</li></ul>
+      <form class="form" id="leadForm" novalidate>
+        <label for="fName">Ваше ім'я</label>
+        <input id="fName" type="text" maxlength="80" autocomplete="given-name" placeholder="Наприклад, Олена">
+        <label for="fContact">Телефон або Telegram</label>
+        <input id="fContact" type="text" maxlength="80" autocomplete="tel" placeholder="+380… або @нік">
+        <label for="fService">Що цікавить</label>
+        <select id="fService">
+          <option>Сайт або лендінг</option><option>CRM і автоматизація</option><option>Мобільний застосунок</option>
+          <option>Реклама в Facebook і Instagram</option><option>ШІ-помічник і автоматизація</option><option>Повний комплект</option><option>Ще не знаю, потрібна порада</option>
+        </select>
+        <span class="label-like" id="fFmtLabel">Як зручніше поговорити</span>
+        <div class="fmt" role="radiogroup" aria-labelledby="fFmtLabel">
+          <label><input type="radio" name="format" value="Дзвінок або відеозв'язок" checked><span>📞 Дзвінок</span></label>
+          <label><input type="radio" name="format" value="Особиста зустріч"><span>🤝 Зустріч</span></label>
+          <label><input type="radio" name="format" value="Листування в Telegram"><span>✈️ Telegram</span></label>
+        </div>
+        <label for="fComment">Коротко про бізнес <span class="muted" style="font-weight:400">(необов'язково)</span></label>
+        <textarea id="fComment" maxlength="500" placeholder="Наприклад: кав'ярня, хочемо приймати замовлення онлайн"></textarea>
+        <input class="hp" id="fHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="fSubmit" type="submit">Записатися на аудит</button>
+        <p class="msg" id="fMsg" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="card done" id="leadDone" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <h2 class="h-title" id="doneTitle">Дякую! Заявку отримав</h2>
+      <p class="muted">Вона вже в моїй CRM. Напишу вам протягом дня, щоб домовитися про зручний час.</p>
+      <p class="remind" id="remindHere" hidden><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>Нагадаю тут, у боті</b><small>Коли Євген призначить час, бот надішле його і нагадає за 2 години до зустрічі.</small></span></p>
+      <a class="remind" id="remindLink" href="https://t.me/chernov_agency_bot" data-ext hidden><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><span><b>Нагадати про аудит у Telegram</b><small>Бот надішле час зустрічі і нагадає за 2 години</small></span></a>
+      <a class="btn" href="https://t.me/me_evgen_chernov" data-ext>Написати Євгену зараз</a>
+    </div>
+    <div class="card faq">
+      <p class="eyebrow">Часті питання</p>
+      <div>
+        <details><summary>Аудит справді безкоштовний?</summary><p>Так. Перша зустріч безкоштовна і ні до чого не зобов'язує. Платите тільки тоді, коли вирішите працювати разом.</p></details>
+        <details><summary>Що підготувати?</summary><p>Нічого спеціального. Якщо є сайт, Instagram чи таблиця із заявками, тримайте їх під рукою.</p></details>
+        <details><summary>Потрібне технічне завдання?</summary><p>Ні. Розкажіть, як працює ваш бізнес і що заважає. Завдання сформулюю сам і погоджу з вами.</p></details>
+        <details><summary>Як відбувається оплата?</summary><p>Сайт, CRM і ШІ-помічник: 50% перед стартом, 50% після здачі. Реклама: оплата за місяць наперед.</p></details>
+        <details><summary>Скільки грошей потрібно на рекламу?</summary><p>Залежить від ніші й міста, порахуємо на першій розмові. Бюджет ви поповнюєте самі, я отримую тільки оплату за роботу.</p></details>
+        <details><summary>Чи може ШІ-помічник помилитися?</summary><p>Може, як і людина. Тому він відповідає тільки з вашої бази знань, а складні питання передає менеджеру. Ви бачите всі діалоги.</p></details>
+        <details><summary>Скільки коштує ШІ щомісяця?</summary><p>Впровадження оплачується один раз. Сервіс ШІ оплачується за фактом: для малого бізнесу зазвичай від кількох до кількох десятків доларів на місяць.</p></details>
+        <details><summary>Можна одну послугу, без пакета?</summary><p>Так. Пакет вигідніший, але кожну послугу можна взяти окремо.</p></details>
+        <details><summary>Що після запуску?</summary><p>2 тижні безкоштовних правок: помилки, тексти, фото чи кнопки. Нові функції оцінюю окремо.</p></details>
+        <details><summary>Чий буде сайт?</summary><p>Ваш. Код, домен, хостинг і всі доступи оформлюються на вас.</p></details>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Шторки «Про мене» (як на bio.html) -->
+<div class="sheet" id="layer-kids" hidden role="dialog" aria-modal="true" aria-labelledby="kidsTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <div><p class="eyebrow">ГО «Небесні Діти» · Дніпро</p><h2 id="kidsTitle" style="font-size:19px">Sky Kids і Sky Teens</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="two">
+      <div class="card" style="gap:6px"><span class="org-ico sm"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg></span><b>Sky Kids</b><p class="small muted">Дитячий центр «Небесні Діти»: допомога дітям, зокрема з прифронтової зони.</p></div>
+      <div class="card" style="gap:6px"><span class="org-ico sm"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></span><b>Sky Teens</b><p class="small muted">Підлітковий простір. Тут я наставник підлітків.</p></div>
+    </div>
+    <div class="card" style="gap:0">
+      <p class="eyebrow" style="margin-bottom:4px">Розклад для підлітків</p>
+      <div class="sch"><span>Вівторок – пʼятниця</span><b>13:30–18:00</b></div>
+      <div class="sch"><span>Субота</span><b>13:00–17:00</b></div>
+    </div>
+    <div class="card need">
+      <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-buoy"/></svg>Як допомогти дітям</p>
+      <p class="small">Завершилась програма фінансування їжі для дітей з неблагополучних сімей. Щоб щодня годувати кілька десятків дітей у прифронтовій зоні, потрібно</p>
+      <span class="big">1 000 € <small>на місяць</small></span>
+      <div class="row2">
+        <a class="btn primary" href="https://send.monobank.ua/jar/3uRgTwfozj" data-ext><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Monobank</a>
+        <button class="btn" type="button" data-open="donate">Реквізити</button>
+      </div>
+      <a class="link-more" href="https://skykids.com.ua/skykitchen.html" data-ext>Куди йдуть кошти →</a>
+    </div>
+    <div class="row2">
+      <a class="btn soft" href="https://skykids.com.ua/volunteer.html" data-ext><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg>Стати волонтером</a>
+      <a class="btn soft" href="https://skykids.com.ua/partner.html" data-ext><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg>Стати партнером</a>
+    </div>
+    <a class="lnk" href="https://skykids.com.ua" data-ext><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-buoy"/></svg></span><div><b>Дитині потрібна допомога?</b><small>Залиште заявку на skykids.com.ua</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+    <a class="lnk" href="https://skykids.com.ua" data-ext><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Сайт Sky Kids</b><small>skykids.com.ua</small></div><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></span></a>
+  </div>
+</div>
+
+<div class="sheet" id="layer-church" hidden role="dialog" aria-modal="true" aria-labelledby="churchTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <div><p class="eyebrow">Церква</p><h2 id="churchTitle" style="font-size:19px">Sky Door · Двері в небо</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <p class="small muted">Я служитель цієї церкви. Приходьте на служіння, будемо раді познайомитися.</p>
+    <div class="card" style="gap:0">
+      <p class="eyebrow" style="margin-bottom:4px">Служіння</p>
+      <div class="sch"><span>Неділя<small>недільне служіння</small></span><b>11:00–13:30</b></div>
+      <div class="sch"><span>Четвер<small>служіння посеред тижня</small></span><b>18:00–20:00</b></div>
+      <div class="sch hot"><span>Пʼятниця<small><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>молодіжне служіння</small></span><b>18:00–20:00</b></div>
+    </div>
+    <div class="row2">
+      <a class="btn primary" href="http://skydoor.org.ua" data-ext><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Сайт церкви</a>
+      <a class="btn" href="https://t.me/skydoorchurch" data-ext><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Канал церкви</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="layer-donate" hidden role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+  <div class="panel">
+    <div class="sheet-head">
+      <div><p class="eyebrow">ГО «Небесні Діти»</p><h2 id="donateTitle" style="font-size:19px">Офіційні реквізити</h2></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="req">
+      <div class="req-row"><div><span>Банк</span><b>ПриватБанк</b></div></div>
+      <div class="req-row"><div><span>Отримувач</span><b>ГО «Небесні Діти»</b></div><button class="cp" type="button" data-copy='ГО "Небесні Діти"' data-msg="Отримувача скопійовано" aria-label="Копіювати: Отримувач"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>Код ЄДРПОУ</span><b class="mono">45080222</b></div><button class="cp" type="button" data-copy='45080222' data-msg="ЄДРПОУ скопійовано" aria-label="Копіювати: Код ЄДРПОУ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>IBAN</span><b class="mono">UA833052990000026004050569233</b></div><button class="cp" type="button" data-copy='UA833052990000026004050569233' data-msg="IBAN скопійовано" aria-label="Копіювати: IBAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="req-row"><div><span>Призначення</span><b>Благодійний внесок</b></div><button class="cp" type="button" data-copy='Благодійний внесок' data-msg="Призначення скопійовано" aria-label="Копіювати: Призначення"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <div class="req">
+      <div class="req-row"><div><span>Або на картку ПриватБанк</span><b class="mono">4246 0010 0732 1643</b></div><button class="cp" type="button" data-copy='4246001007321643' data-msg="Номер картки скопійовано" aria-label="Копіювати: Або на картку ПриватБанк"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <a class="btn primary" href="https://send.monobank.ua/jar/3uRgTwfozj" data-ext><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Донат в 1 клік (Monobank)</a>
+    <a class="link-more" href="https://skykids.com.ua/skykitchen.html" data-ext style="justify-self:center">Куди йдуть кошти →</a>
+  </div>
+</div>
+
+<div class="tabs">
+  <nav aria-label="Розділи">
+    <button type="button" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Головна</button>
+    <button type="button" data-go="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Послуги</button>
+    <button type="button" data-go="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Кейси</button>
+    <button type="button" data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Про мене</button>
+    <button type="button" class="ai" data-chat aria-haspopup="dialog"><span class="ai-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>Запитати ШІ</button>
+  </nav>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="ai-hint" id="aiHint" role="button" tabindex="0" hidden>Привіт! Я ШІ-помічник Євгена. Запитайте мене про ціни чи ідеї для бізнесу 👋</div>
+
+<!-- Чат з ШІ: той самий консультант, що й у боті -->
+<div class="sheet chat" id="layer-chat" hidden role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+  <div class="panel">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="chat-head">
+      <span class="chat-ava" aria-hidden="true"></span>
+      <div><b id="chatTitle">ШІ-помічник Євгена</b><small>онлайн · відповідає за кілька секунд</small></div>
+      <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-quick" id="chatQuick">
+      <button type="button" data-q="Хочу більше заявок для свого бізнесу. З чого почати?">📈 Більше заявок</button>
+      <button type="button" data-q="Що вміє ШІ-помічник і скільки коштує впровадження?">✨ ШІ-помічник</button>
+      <button type="button" data-q="Скільки коштує сайт або лендінг?">🖥 Ціна сайту</button>
+      <button type="button" data-q="Хочу записатися на безкоштовну консультацію-аудит">📅 Безкоштовний аудит</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="700" placeholder="Напишіть питання…" aria-label="Ваше повідомлення"></textarea>
+      <button class="chat-send" id="chatSend" type="submit" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+    <p class="chat-note">Я ШІ і можу помилятися. Точні умови підтвердить Євген.</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* Партнерська програма: код ?p=… зберігається на 60 днів (перший перехід важливіший), додається до заявок і чату,
+   а перегляди відвідувачів партнера потрапляють у його аналітику */
+(function(){
+  var K = 'ca_pref', D = 60 * 864e5, s = null, q = '', first = false;
+  try { s = JSON.parse(localStorage.getItem(K) || 'null'); } catch(e){}
+  if (s && !(Date.now() - s.t < D)) s = null;
+  try { q = (new URLSearchParams(location.search).get('p') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch(e){}
+  if (!q){ try { var sp = window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.start_param; if (sp && /^p_/i.test(sp)) q = sp.slice(2).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch(e){} }
+  if (q && !s){ s = {c: q, t: Date.now()}; first = true; try { localStorage.setItem(K, JSON.stringify(s)); } catch(e){} }
+  window.__pref = function(){ return s ? s.c : ''; };
+  var psid = '';
+  if (s){ try { psid = sessionStorage.getItem('ca_psid') || ''; if (!psid){ psid = 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sessionStorage.setItem('ca_psid', psid); } } catch(e){ psid = 'p' + Math.random().toString(36).slice(2, 12); } }
+  window.__psid = function(){ return psid; };
+  var A = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  if (s && A && !navigator.webdriver){
+    var ref = ''; try { if (document.referrer){ var r = new URL(document.referrer); if (r.host !== location.host) ref = r.host; } } catch(e){}
+    var us = ''; try { us = new URLSearchParams(location.search).get('utm_source') || ''; } catch(e){}
+    var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    var b = JSON.stringify({type: 'pvisit', pref: s.c, psid: psid, first: first, page: location.pathname, ref: ref, us: us,
+      dev: mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd'});
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(A, new Blob([b], {type: 'text/plain'})))) fetch(A, {method: 'POST', body: b, mode: 'no-cors', keepalive: true}); } catch(e){}
+  }
+})();
+</script>
+<script>
+(function(){
+  var tg = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? window.Telegram.WebApp : null;
+  var API = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  var loadedAt = Date.now();
+  function haptic(kind){ try { if (tg && tg.HapticFeedback){ kind === 'ok' ? tg.HapticFeedback.notificationOccurred('success') : tg.HapticFeedback.selectionChanged(); } } catch(e){} }
+
+  /* Запит до сервера: спершу звичайний POST, а якщо вбудований браузер (деякі клієнти Telegram) його не пропустив,
+     той самий запит іде резервним каналом через <script> (JSONP). rid не дає створити дубль при повторі. */
+  function newRid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+  function viaScript(payload, done){
+    var name = '__ca' + Math.random().toString(36).slice(2, 10), s = document.createElement('script'), t;
+    function clean(){ clearTimeout(t); try { delete window[name]; } catch(e){ window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function(j){ clean(); done(j, j ? '' : 'empty'); };
+    s.onerror = function(){ clean(); done(null, 'jsonp'); };
+    t = setTimeout(function(){ clean(); done(null, 'jsonp_timeout'); }, 50000);
+    s.src = API + (API.indexOf('?') > -1 ? '&' : '?') + 'action=rpc&cb=' + name + '&d=' + encodeURIComponent(JSON.stringify(payload));
+    document.head.appendChild(s);
+  }
+  function apiCall(payload, cb){
+    payload.rid = payload.rid || newRid();
+    var finished = false;
+    function done(j, code){ if (finished) return; finished = true; clearTimeout(guard); cb(j, code || ''); }
+    var guard = setTimeout(function(){ done(null, 'timeout'); }, 100000);
+    var fallback = function(){ viaScript(payload, done); };
+    try {
+      fetch(API, {method:'POST', body: JSON.stringify(payload), headers: {'Content-Type': 'text/plain;charset=utf-8'}})
+        .then(function(r){ return r.text(); })
+        .then(function(t){ var j = null; try { j = JSON.parse(t); } catch(e){} if (j) done(j); else fallback(); })
+        .catch(fallback);
+    } catch(e){ fallback(); }
+  }
+  function toast(t){ var x = document.getElementById('toast'); x.textContent = t; x.hidden = false; clearTimeout(x._t); x._t = setTimeout(function(){ x.hidden = true; }, 2200); }
+
+  /* theme */
+  function applyTheme(){
+    var dark = tg ? tg.colorScheme === 'dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (tg){ var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); if (tg.setBottomBarColor) tg.setBottomBarColor(bg); } catch(e){} }
+  }
+  applyTheme();
+  if (tg){ tg.ready(); tg.expand(); tg.onEvent('themeChanged', applyTheme); }
+
+  /* шторки й вікно реквізитів (як на bio.html) */
+  var stack = [];
+  function openLayer(name, opener){
+    var el = document.getElementById('layer-' + name);
+    if (!el || stack.some(function(x){ return x.el === el; })) return;
+    el.hidden = false; el.querySelector('.panel').scrollTop = 0;
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+    stack.push({el: el, opener: opener});
+    document.body.style.overflow = 'hidden';
+    if (tg) tg.BackButton.show();
+    haptic();
+  }
+  function closeTop(){
+    var t = stack.pop(); if (!t) return false;
+    t.el.classList.remove('open');
+    setTimeout(function(){ t.el.hidden = true; }, 220);
+    if (!stack.length){ document.body.style.overflow = ''; if (tg && current === 'home') tg.BackButton.hide(); }
+    if (t.opener) t.opener.focus({preventScroll:true});
+    return true;
+  }
+  function closeAll(){ while (closeTop()){} }
+
+  /* navigation */
+  var views = ['home','services','cases','about','lead'], current = 'home';
+  function go(name, opts){
+    opts = opts || {};
+    closeAll();
+    if (views.indexOf(name) < 0) name = 'home';
+    views.forEach(function(v){ document.getElementById('v-' + v).hidden = v !== name; });
+    document.querySelectorAll('.tabs [data-go]').forEach(function(b){ if (b.getAttribute('data-go') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    current = name;
+    document.getElementById('hdrLead').classList.toggle('on', name === 'lead');
+    if (opts.mode) setMode(opts.mode);
+    if (opts.service){ var s = document.getElementById('fService'); s.value = opts.service; }
+    if (opts.anchor){ setTimeout(function(){ var a = document.getElementById(opts.anchor); if (a) a.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); }
+    else window.scrollTo(0, 0);
+    if (tg){ if (name === 'home') tg.BackButton.hide(); else tg.BackButton.show(); }
+    haptic();
+  }
+
+  /* копіювання */
+  function copy(text, msg){
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(t);
+    }
+    try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback(); } catch(e){ fallback(); }
+    toast(msg || 'Скопійовано'); haptic('ok');
+  }
+
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-copy]');
+    if (c){
+      copy(c.getAttribute('data-copy'), c.getAttribute('data-msg'));
+      if (c.classList.contains('cp')){
+        if (!c._ico) c._ico = c.innerHTML;
+        c.classList.add('done');
+        c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+        clearTimeout(c._t); c._t = setTimeout(function(){ c.classList.remove('done'); c.innerHTML = c._ico; }, 1500);
+      }
+      return;
+    }
+    var ch = e.target.closest('[data-chat]');
+    if (ch){ openChat(ch.getAttribute('data-ask') || ''); return; }
+    var o = e.target.closest('[data-open]');
+    if (o){ openLayer(o.getAttribute('data-open'), o); return; }
+    var top = stack[stack.length - 1];
+    if (e.target.closest('[data-close]') || (top && e.target === top.el)){ closeTop(); return; }
+    var b = e.target.closest('[data-go]');
+    if (b){ e.preventDefault(); go(b.getAttribute('data-go'), {mode: b.getAttribute('data-mode'), anchor: b.getAttribute('data-anchor'), service: b.getAttribute('data-service')}); return; }
+    var a = e.target.closest('a[data-ext]');
+    if (a && tg){
+      e.preventDefault();
+      var href = a.href;
+      if (/^https:\/\/t\.me\//.test(href)) tg.openTelegramLink(href); else tg.openLink(href);
+    } else if (a && !a.target){ a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeTop(); });
+  if (tg) tg.BackButton.onClick(function(){ if (!closeTop()) go('home'); });
+
+  /* services switch: Розробка / Реклама / ШІ, як на сайті */
+  var MODES = ['site', 'ads', 'ai'];
+  var SERVICE = {site:'Сайт або лендінг', ads:'Реклама в Facebook і Instagram', ai:'ШІ-помічник і автоматизація'};
+  function setMode(mode){
+    if (MODES.indexOf(mode) < 0) mode = 'site';
+    document.querySelectorAll('.switch [data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === mode ? 'true' : 'false'); });
+    document.querySelectorAll('[data-m]').forEach(function(el){ el.hidden = el.getAttribute('data-m') !== mode; });
+    var s = document.getElementById('fService'); if (s && !s.dataset.touched) s.value = SERVICE[mode];
+  }
+  document.querySelectorAll('.switch [data-set]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-set')); haptic(); }); });
+
+  /* reviews */
+  function renderReviews(list){
+    var box = document.getElementById('homeReviews'); box.textContent = '';
+    if (!list.length){ var p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Тут з\'являться відгуки моїх клієнтів. Працювали зі мною? Залиште відгук на сайті.'; box.appendChild(p); return; }
+    list.slice(0, 2).forEach(function(r, i){
+      var w = document.createElement('div'); w.className = 'rv';
+      if (i) w.style.cssText = 'border-top:1px solid var(--line);padding-top:12px';
+      var st = document.createElement('div'); st.className = 'rv-stars'; var n = Math.max(1, Math.min(5, +r.rating || 5)); st.textContent = '★★★★★'.slice(0, n);
+      var t = document.createElement('p'); t.className = 'rv-text'; t.textContent = r.text || '';
+      var who = document.createElement('p'); who.className = 'rv-who'; who.textContent = (r.name || 'Клієнт') + (r.company ? ' · ' + r.company : '');
+      w.appendChild(st); w.appendChild(t); w.appendChild(who); box.appendChild(w);
+    });
+  }
+  if (API){
+    var done = false, timer = setTimeout(function(){ if (!done){ done = true; renderReviews([]); } }, 10000);
+    fetch(API + (API.indexOf('?') > -1 ? '&' : '?') + 'action=reviews').then(function(r){ return r.json(); })
+      .then(function(j){ if (done) return; done = true; clearTimeout(timer); renderReviews((j && j.reviews) || []); })
+      .catch(function(){ if (done) return; done = true; clearTimeout(timer); renderReviews([]); });
+  } else renderReviews([]);
+
+  /* lead form: як на сайті (формат розмови), заявка прив'язується до чату в боті для нагадувань */
+  var fName = document.getElementById('fName'), fContact = document.getElementById('fContact'), fMsg = document.getElementById('fMsg'), fSubmit = document.getElementById('fSubmit');
+  var fService = document.getElementById('fService');
+  fService.addEventListener('change', function(){ fService.dataset.touched = '1'; });
+  var tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (tgUser){ fName.value = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' '); if (tgUser.username) fContact.value = '@' + tgUser.username; }
+  [fName, fContact].forEach(function(el){ el.addEventListener('input', function(){ el.removeAttribute('aria-invalid'); fMsg.textContent = ''; }); });
+  function fmt(){ var r = document.querySelector('input[name="format"]:checked'); return r ? r.value : ''; }
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [fName, fContact].filter(function(el){ return !el.value.trim(); });
+    if (bad.length){ bad.forEach(function(el){ el.setAttribute('aria-invalid', 'true'); }); fMsg.textContent = 'Вкажіть ім\'я і телефон або Telegram, щоб я знав, кому відповісти.'; bad[0].focus(); return; }
+    if (!API){ fMsg.textContent = 'Форма ще налаштовується. Напишіть мені особисто: @me_evgen_chernov'; return; }
+    var service = fService.value;
+    var contact = fContact.value.trim();
+    if (tgUser && tgUser.username && contact.indexOf('@') < 0) contact += ' (@' + tgUser.username + ')';
+    var note = document.getElementById('fComment').value.trim();
+    fSubmit.disabled = true; fSubmit.textContent = 'Надсилаю…'; fMsg.textContent = '';
+    apiCall({type:'lead', name: fName.value.trim(), contact: contact, service: service, format: fmt(),
+      mode: service.indexOf('Реклама') === 0 ? 'ads' : service.indexOf('ШІ') === 0 ? 'ai' : 'site',
+      page: tg ? 'Mini App' : 'Застосунок (браузер)', source: tg ? 'Telegram Mini App' : '',
+      sid: tgUser && tgUser.id ? 'tg' + tgUser.id : '', pref: window.__pref ? window.__pref() : '',
+      comment: 'Аудит процесів · формат: ' + fmt() + (note ? ' · ' + note : ''),
+      hp: document.getElementById('fHp').value, ms: Date.now() - loadedAt}, function(j){
+      fSubmit.disabled = false; fSubmit.textContent = 'Записатися на аудит';
+      if (!j || !j.ok){ fMsg.textContent = 'Не вдалося надіслати. Спробуйте ще раз або напишіть мені: @me_evgen_chernov'; return; }
+      (function(){
+        document.getElementById('doneTitle').textContent = 'Дякую, ' + fName.value.trim() + '! Заявку отримав';
+        document.getElementById('leadCard').hidden = true; document.getElementById('leadDone').hidden = false;
+        if (tgUser && tgUser.id) document.getElementById('remindHere').hidden = false;
+        else if (j.id){ var rl = document.getElementById('remindLink'); rl.href = 'https://t.me/chernov_agency_bot?start=' + encodeURIComponent(j.id); rl.hidden = false; }
+        window.scrollTo(0, 0);
+        haptic('ok');
+      })();
+    });
+  });
+
+  /* ================= Чат з ШІ (той самий консультант, що й у боті) ================= */
+  var chatLog = document.getElementById('chatLog'), chatInput = document.getElementById('chatInput'), chatSend = document.getElementById('chatSend'), chatQuick = document.getElementById('chatQuick');
+  var chatBusy = false, chatMsgs = [], CHAT_KEY = 'ca_chat_v1';
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  var chatSid = store('ca_sid');
+  if (!chatSid || !/^[a-z0-9]{6,40}$/i.test(chatSid)){ chatSid = 'app' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store('ca_sid', chatSid); }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function md(t){
+    return esc(t)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" data-ext>$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,!?:;])/g, '$1<a href="$2" data-ext>$2</a>')
+      .replace(/(^|[\s(])((?:chernov\.men|samostroy\.shop|skysource\.com\.ua|skykids\.com\.ua)(?:\/[^\s<)]*[^\s<).,!?:;])?)/g, '$1<a href="https://$2" data-ext>$2</a>')
+      .replace(/(^|[\s(])@([A-Za-z][A-Za-z0-9_]{3,31})\b/g, '$1<a href="https://t.me/$2" data-ext>@$2</a>')
+      .replace(/^[ \t]*[-*•][ \t]+/gm, '• ');
+  }
+  function addMsg(role, text, save){
+    var d = document.createElement('div');
+    d.className = 'cm' + (role === 'me' ? ' me' : role === 'sys' ? ' sys' : role === 'err' ? ' err' : '');
+    if (role === 'me' || role === 'sys') d.textContent = text; else d.innerHTML = md(text);
+    chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+    if (save !== false && role !== 'err'){ chatMsgs.push({r: role, t: text}); chatMsgs = chatMsgs.slice(-40); store(CHAT_KEY, JSON.stringify(chatMsgs)); }
+    return d;
+  }
+  function greet(){
+    var n = tgUser && tgUser.first_name ? ', ' + tgUser.first_name : '';
+    return 'Привіт' + n + '! Я ШІ-помічник Євгена 👋\n\nДопоможу підібрати рішення для вашого бізнесу: **ШІ-помічник і автоматизація**, **сайт чи CRM** або **реклама в Instagram і Facebook**.\n\nЧим ви займаєтесь і що хотіли б покращити?';
+  }
+  function initChat(){
+    if (chatLog.childNodes.length) return;
+    var saved = []; try { saved = JSON.parse(store(CHAT_KEY) || '[]') || []; } catch(e){}
+    if (saved.length){ chatMsgs = saved; saved.forEach(function(m){ addMsg(m.r, m.t, false); }); if (saved.some(function(m){ return m.r === 'me'; })) chatQuick.hidden = true; }
+    else addMsg('ai', greet());
+  }
+  function openChat(ask){
+    hideHint(true);
+    initChat();
+    openLayer('chat', document.querySelector('.tabs .ai'));
+    setTimeout(function(){ chatLog.scrollTop = chatLog.scrollHeight; if (!tg && window.matchMedia && matchMedia('(pointer:fine)').matches) chatInput.focus(); }, 260);
+    if (ask) sendChat(ask);
+  }
+  function sendChat(text){
+    text = String(text || '').trim().slice(0, 700);
+    if (!text || chatBusy) return;
+    chatQuick.hidden = true;
+    addMsg('me', text);
+    chatInput.value = ''; autosize();
+    if (!API){ addMsg('err', 'Чат ще налаштовується. Напишіть Євгену: @me_evgen_chernov'); return; }
+    chatBusy = true; chatSend.disabled = true;
+    var typing = document.createElement('div'); typing.className = 'typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+    chatLog.appendChild(typing); chatLog.scrollTop = chatLog.scrollHeight;
+    function done(j, code){
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      chatBusy = false; chatSend.disabled = false;
+      if (!j || !j.reply){ addMsg('err', 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену: @me_evgen_chernov\n(код: ' + (code || (j && j.error) || 'empty') + ')'); return; }
+      addMsg('ai', j.reply);
+      if (j.lead){ addMsg('sys', '✅ Заявку на безкоштовний аудит передано Євгену'); haptic('ok'); }
+      else haptic();
+    }
+    apiCall({type:'chat', sid: chatSid, text: text, page: tg ? 'Mini App' : '/app.html',
+      initData: tg ? tg.initData : '', ref: document.referrer || '', hp: '', pref: window.__pref ? window.__pref() : ''}, done);
+  }
+  function autosize(){ chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight + 2, 120) + 'px'; }
+  chatInput.addEventListener('input', autosize);
+  chatInput.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !(window.matchMedia && matchMedia('(pointer:coarse)').matches)){ e.preventDefault(); sendChat(chatInput.value); } });
+  document.getElementById('chatForm').addEventListener('submit', function(e){ e.preventDefault(); sendChat(chatInput.value); });
+  chatQuick.addEventListener('click', function(e){ var b = e.target.closest('[data-q]'); if (b) sendChat(b.getAttribute('data-q')); });
+
+  /* підказка над кнопкою: один раз за сесію */
+  var hint = document.getElementById('aiHint'), hintT;
+  function hideHint(forever){ hint.hidden = true; clearTimeout(hintT); if (forever) try { sessionStorage.setItem('ca_hint', '1'); } catch(e){} }
+  var hintSeen = false; try { hintSeen = !!sessionStorage.getItem('ca_hint'); } catch(e){}
+  if (!hintSeen){
+    setTimeout(function(){
+      if (stack.length || current === 'lead') return;
+      hint.hidden = false; haptic();
+      hintT = setTimeout(function(){ hideHint(true); }, 7000);
+    }, 4000);
+  }
+  hint.addEventListener('click', function(){ openChat(''); });
+  hint.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChat(''); } });
+
+  /* start screen from link: app.html#services / #ads / #ai / #lead / #chat (як і посилання сайту #sait / #reklama / #shi) */
+  function startFrom(h){
+    h = String(h || '').toLowerCase();
+    if (h === 'ads' || h === 'reklama') go('services', {mode:'ads'});
+    else if (h === 'ai' || h === 'shi') go('services', {mode:'ai'});
+    else if (h === 'site' || h === 'sait') go('services', {mode:'site'});
+    else if (h === 'chat' || h === 'ask') openChat('');
+    else if (views.indexOf(h) > -1) go(h);
+  }
+  startFrom((location.hash || '').slice(1));
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) startFrom(tg.initDataUnsafe.start_param);
+})();
+</script>
+</body>
+</html>

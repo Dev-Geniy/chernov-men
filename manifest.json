@@ -1,0 +1,24 @@
+{
+  "name": "Кабінет партнера · Chernov Agency",
+  "short_name": "Кабінет партнера",
+  "description": "Ваші клієнти, виплати, аналітика і ШІ-помічник партнерської програми Chernov Agency.",
+  "id": "/partners.html?app=1",
+  "start_url": "partners.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E1411",
+  "theme_color": "#2340C8",
+  "lang": "uk",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "img/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ШІ-помічник", "short_name": "ШІ", "url": "partners.html?app=1#ai", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] },
+    { "name": "Аналітика", "url": "partners.html?app=1#an", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] },
+    { "name": "Безпека і пристрої", "url": "partners.html?app=1#sc", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Блог партнерів · Chernov Agency</title>
+<meta name="description" content="Як заробляти на рекомендаціях: джерела клієнтів, готові скрипти, шаблони розсилок і стандарти якості для партнерів Chernov Agency.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Блог партнерів Chernov Agency">
+<meta property="og:description" content="Джерела клієнтів, скрипти, розсилки і стандарти якості для партнерів. 25% від кожного чеку.">
+<meta property="og:image" content="https://chernov.men/img/og.jpg">
+<meta property="og:url" content="https://chernov.men/partners-blog.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: шапка з навігацією; список (герой із пошуком, категорії, головна стаття, сітка) або стаття (зміст, прогрес читання, автор, CTA, схожі статті).
+   Шар ефектів (появи, паралакс, підсвітка, нахил, магнітні кнопки) вимикається при «зменшити рух». */
+:root{
+  --bg:#F3F4F1; --surface:#FFFFFF; --sunken:#E9ECE7; --ink:#141C18; --muted:#5C6660; --line:#D9DED9;
+  --accent:#2340C8; --accent-ink:#FFFFFF; --accent-soft:#E2E7FB;
+  --signal:#F2C12E; --signal-ink:#2B2200; --signal-soft:#FBF0CC; --ok:#1F7A4D; --ok-soft:#DCEFE4; --tg:#E8F3FC; --tg-ink:#12324A;
+  --spot:rgba(35,64,200,.09); --glow:rgba(35,64,200,.3); --shadow:rgba(20,28,24,.45);
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; --signal-soft:#3A3114; --ok:#6FD39E; --ok-soft:#173326; --tg:#17293A; --tg-ink:#D3E7F7;
+  --spot:rgba(140,157,255,.11); --glow:rgba(140,157,255,.32); --shadow:rgba(0,0,0,.7); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; --signal-soft:#3A3114; --ok:#6FD39E; --ok-soft:#173326; --tg:#17293A; --tg-ink:#D3E7F7;
+  --spot:rgba(140,157,255,.11); --glow:rgba(140,157,255,.32); --shadow:rgba(0,0,0,.7); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding:0 max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px))}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance;font-weight:700}
+p{margin:0}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* шапка: прозора вгорі, після прокрутки — скло на всю ширину */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 0;isolation:isolate;transition:padding .3s var(--ease)}
+.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:color-mix(in srgb, var(--bg) 84%, transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .3s}
+.top.scrolled{padding:10px 0}
+.top.scrolled::before{opacity:1}
+@supports not (background:color-mix(in srgb, red 50%, blue)){ .top::before{background:var(--bg)} }
+.me{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;min-width:0}
+.face{position:relative;width:40px;height:40px;border-radius:50%;background:var(--accent) url(img/face.png) center 20%/cover no-repeat;flex:none}
+.me small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s, background .2s}
+.nav a:hover{color:var(--ink);background:var(--sunken)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;transition:transform .25s var(--ease), translate .35s var(--ease), box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px -14px var(--glow)}
+.btn.primary:hover{box-shadow:0 16px 32px -14px var(--glow)}
+.btn.small{padding:9px 16px;font-size:14px}
+.progress{position:fixed;left:0;top:0;z-index:30;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p, 0))}
+
+/* список: герой */
+.hero-wrap{position:relative;isolation:isolate}
+.hero-fx{position:absolute;z-index:-1;top:-80px;bottom:-20px;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 65%, transparent);mask-image:linear-gradient(#000 65%, transparent)}
+.hero-fx .blob{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.hero-fx .b1{width:440px;height:440px;right:calc(50vw - 560px - 80px);top:40px;background:var(--accent-soft);opacity:.85}
+.hero-fx .b2{width:260px;height:260px;right:calc(50vw - 560px + 300px);top:230px;background:var(--signal-soft);opacity:.75}
+.hero-fx .dots{position:absolute;right:calc(50vw - 560px);top:140px;width:min(520px, 60%);height:320px;background-image:radial-gradient(var(--line) 1.4px, transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side, #000, transparent);mask-image:radial-gradient(closest-side, #000, transparent);opacity:.9}
+.b-hero{display:grid;gap:16px;padding:48px 0 28px;max-width:780px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 var(--signal);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,193,46,.55)}70%{box-shadow:0 0 0 9px rgba(242,193,46,0)}100%{box-shadow:0 0 0 0 rgba(242,193,46,0)}}
+.b-hero h1{font-size:clamp(30px, 5vw, 54px)}
+.b-hero h1 em{font-style:normal;background-image:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%);background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.h-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.h-stats span{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.h-stats b{font-family:var(--f-display);font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 28px}
+.search{position:relative;flex:0 1 340px;min-width:240px}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);transition:color .2s}
+.search:focus-within .ic{color:var(--accent)}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 14px 12px 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .2s, box-shadow .2s}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);transition:color .2s, background .25s, border-color .25s, transform .2s var(--ease)}
+.cat:hover{color:var(--ink);transform:translateY(-1px)}
+.cat:active{transform:scale(.95)}
+.cat[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cat em{font-style:normal;opacity:.6;margin-left:5px;font-weight:500}
+
+/* обкладинка без фото */
+.cover{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/9;background:linear-gradient(135deg, var(--c1), var(--c2));color:#fff;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:-20px;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.22) 1.5px, transparent 1.6px);background-size:18px 18px;mask-image:linear-gradient(120deg, transparent 15%, #000 85%);-webkit-mask-image:linear-gradient(120deg, transparent 15%, #000 85%);transition:transform 1.2s var(--ease)}
+.cover::after{content:"";position:absolute;width:70%;aspect-ratio:1;right:-18%;top:-30%;z-index:-1;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.28), transparent 65%);transition:transform .8s var(--ease)}
+.cover .cv-ic{position:absolute;right:7%;bottom:10%;width:30%;max-width:150px;aspect-ratio:1;display:grid;place-items:center;border-radius:28%;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.cover .cv-ic svg{width:52%;height:52%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cover .cv-cat{position:absolute;left:5%;top:7%;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cover .cv-t{position:absolute;left:5%;right:42%;bottom:9%;font-family:var(--f-display);font-size:clamp(16px, 2.1vw, 24px);line-height:1.2;text-wrap:balance}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .cover .cv-ic,.featured:hover .cover .cv-ic{transform:rotate(-8deg) scale(1.08)}
+.card:hover .cover::before,.featured:hover .cover::before{transform:translate(9px, 9px)}
+.card:hover .cover::after,.featured:hover .cover::after{transform:scale(1.25)}
+.card:hover .cover img,.featured:hover .cover img{transform:scale(1.05)}
+
+.featured{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;text-decoration:none;padding:16px;margin-bottom:22px;border-radius:24px;background:var(--surface);border:1px solid var(--line);transition:transform .4s var(--ease), box-shadow .4s, border-color .3s;perspective:900px}
+.featured:hover{transform:translateY(-4px);box-shadow:0 34px 60px -38px var(--shadow);border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+.featured .cover{border-radius:16px;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.featured-body{display:grid;gap:14px;padding:8px 18px 8px 0;min-width:0}
+.featured h2{font-size:clamp(22px, 2.6vw, 30px);transition:color .2s}
+.featured:hover h2{color:var(--accent)}
+.featured p{color:var(--muted)}
+.featured .btn{justify-self:start;margin-top:4px}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--signal);color:var(--signal-ink)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta .ic{width:15px;height:15px}
+.grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px}
+.card{position:relative;display:grid;gap:12px;align-content:start;text-decoration:none;padding:12px 12px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:transform .4s var(--ease), box-shadow .4s, border-color .3s;min-width:0}
+.card:hover{transform:translateY(-5px);box-shadow:0 28px 44px -30px var(--shadow);border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+.card::after,.featured::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after,.featured:hover::after{opacity:1}
+.card .cv-t,.featured .cv-t{display:none}
+.card-body{display:grid;gap:8px;padding:2px 6px 0}
+.card h3{font-size:18px;line-height:1.3;transition:color .2s}
+.card:hover h3{color:var(--accent)}
+.card p{font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);margin-top:2px}
+.more .ic{width:16px;height:16px;transition:transform .3s var(--ease)}
+.card:hover .more .ic{transform:translateX(4px)}
+.empty{color:var(--muted);text-align:center;padding:44px 16px;border:1.5px dashed var(--line);border-radius:var(--r)}
+.skel{border-radius:20px;background:linear-gradient(90deg, var(--sunken), var(--surface), var(--sunken));background-size:200% 100%;animation:sk 1.2s infinite;min-height:320px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* смуга-заклик внизу списку */
+.band{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:56px 0 0;padding:30px 32px;border-radius:24px;background:var(--tg);color:var(--tg-ink)}
+.band::before{content:"";position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;right:-60px;top:-140px;background:radial-gradient(circle, rgba(255,255,255,.55), transparent 70%);opacity:.6}
+.band b{display:block;font-family:var(--f-display);font-size:20px;margin-bottom:6px}
+.band p{opacity:.8;max-width:56ch}
+.band .row{display:flex;flex-wrap:wrap;gap:10px}
+.band .btn{border-color:currentColor}
+.band-art{position:absolute;z-index:-1;right:30%;bottom:-18px;width:120px;height:120px;opacity:.12;animation:floaty 6s ease-in-out infinite}
+.band-art .ic{width:100%;height:100%;stroke-width:1.2}
+@keyframes floaty{0%,100%{transform:translate(0, 0) rotate(-6deg)}50%{transform:translate(12px, -14px) rotate(4deg)}}
+.band.join{background:var(--accent);color:var(--accent-ink)}
+.band.join::before{background:radial-gradient(circle, rgba(255,255,255,.28), transparent 70%);opacity:1}
+.band.join .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.band.join .btn.ghostb{background:transparent;color:var(--accent-ink);border-color:rgba(255,255,255,.55)}
+.band.join .band-art{opacity:.16}
+
+/* стаття */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:28px 0 18px;font-size:15px}
+.crumbs a{color:var(--muted);text-decoration:none;font-weight:600;transition:color .2s}
+.crumbs a:hover{color:var(--accent)}
+.crumbs .pill{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.p-head{display:grid;gap:16px;max-width:860px}
+.p-head h1{font-size:clamp(28px, 4.4vw, 46px)}
+.p-head .lead{font-size:19px}
+.p-cover{margin:30px 0 8px}
+.p-cover .cover{border-radius:24px;aspect-ratio:21/9}
+.p-cover .cv-t{display:none}
+.p-cover .cover.gen{aspect-ratio:5/1;border-radius:20px}
+.p-cover .cover.gen .cv-ic{width:auto;height:64%;bottom:18%;translate:0 calc(var(--py, 0) * 1px)}
+.p-cover .cover::before{translate:0 calc(var(--py, 0) * -.6px)}
+.p-layout{display:grid;grid-template-columns:minmax(0, 720px) 260px;gap:56px;justify-content:space-between;margin-top:34px}
+.prose{font-size:18.5px;line-height:1.72;min-width:0}
+.prose > *{margin:0 0 20px}
+.prose h2{font-size:clamp(22px, 2.6vw, 28px);margin:44px 0 16px;scroll-margin-top:90px}
+.prose h3{font-family:var(--f-body);font-size:20px;font-weight:700;margin:30px 0 10px}
+.prose ul,.prose ol{padding-left:24px}
+.prose li{margin:6px 0}
+.prose li::marker{color:var(--accent);font-weight:700}
+.prose a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.prose strong{font-weight:700}
+.prose blockquote{position:relative;margin:28px 0;padding:18px 22px;border-radius:16px;background:var(--accent-soft);border-left:4px solid var(--accent);font-size:17.5px}
+.prose blockquote p{margin:0}
+.prose blockquote.cq{padding-right:56px}
+.prose blockquote button{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:0;background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .2s, transform .2s var(--ease)}
+.prose blockquote button:hover{color:var(--accent);transform:scale(1.08)}
+.prose blockquote button .ic{width:16px;height:16px}
+.prose code{font-size:.9em;background:var(--sunken);padding:2px 6px;border-radius:6px}
+.prose img{display:block;border-radius:16px;margin:28px 0;border:1px solid var(--line)}
+.prose hr{border:0;height:1px;background:var(--line);margin:36px 0}
+.inline-cta{position:relative;overflow:hidden;isolation:isolate;margin:36px 0;padding:26px 28px;border-radius:22px;background:var(--accent);color:var(--accent-ink);display:grid;gap:12px}
+.inline-cta::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;right:-80px;top:-120px;background:rgba(255,255,255,.12)}
+.inline-cta::after{content:"";position:absolute;z-index:-1;width:140px;height:140px;border-radius:50%;left:-50px;bottom:-80px;background:rgba(255,255,255,.08)}
+.inline-cta b{font-family:var(--f-display);font-size:21px;line-height:1.25}
+.inline-cta span{opacity:.88;font-size:16px}
+.inline-cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.inline-cta .btn{justify-self:start;overflow:hidden;background:var(--signal);border-color:var(--signal);color:var(--signal-ink);text-decoration:none}
+.inline-cta .btn.ghostb{background:transparent;color:var(--accent-ink);border-color:rgba(255,255,255,.55)}
+.inline-cta .btn:not(.ghostb)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.toc{position:sticky;top:90px;align-self:start;display:grid;gap:10px;font-size:14.5px}
+.toc b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.toc ol{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:2px;border-left:2px solid var(--line)}
+.toc-fill{position:absolute;left:-2px;top:0;width:2px;height:calc(var(--rp, 0) * 100%);background:color-mix(in srgb, var(--accent) 35%, transparent);border-radius:2px;pointer-events:none}
+.toc a{position:relative;display:block;text-decoration:none;color:var(--muted);padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;line-height:1.35;transition:color .2s, border-color .2s, padding .25s var(--ease)}
+.toc a:hover{color:var(--ink);padding-left:18px}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.toc .toc-cta{position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:10px}
+.toc .toc-cta p{color:var(--muted);font-size:14px}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.share > span{font-size:14px;font-weight:600;color:var(--muted);margin-right:6px}
+.sh{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s, color .2s, transform .25s var(--ease)}
+.sh:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.author{position:relative;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:28px 0 0;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.author .face{width:72px;height:72px;box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--signal)}
+.author b{font-size:17px}
+.author p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.author .row{display:flex;flex-wrap:wrap;gap:8px}
+.related{margin-top:64px}
+.related h2{font-size:clamp(22px, 2.8vw, 30px);margin-bottom:22px}
+.notfound{display:grid;gap:16px;justify-items:start;padding:60px 0}
+.totop{position:fixed;z-index:25;left:max(16px, env(safe-area-inset-left, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -14px var(--shadow);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s, transform .35s var(--ease), color .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{color:var(--accent)}
+
+.foot{padding:36px 0 32px;margin-top:64px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--accent);text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom, 0px));z-index:40;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px}
+@media (prefers-reduced-motion: no-preference){ .view{animation:fade .35s ease-out} }
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== шар ефектів (тільки коли рух дозволено) ===== */
+.fx .rv{opacity:0;transform:translate3d(0, 28px, 0);transition:opacity .8s var(--ease), transform .8s var(--ease), box-shadow .4s, border-color .3s;transition-delay:var(--d, 0s)}
+.fx .rv.in{opacity:1;transform:none;transition-delay:var(--d, 0s), var(--d, 0s), 0s, 0s}
+.fx .card.rv.in:hover{transform:translateY(-5px)}
+.fx .featured.rv.in:hover{transform:translateY(-4px)}
+.fx .prose > .rv{transform:translate3d(0, 16px, 0)}
+.fx .split .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(3deg);filter:blur(5px);transition:opacity .55s, transform .7s var(--ease), filter .6s;transition-delay:calc(.05s + var(--i) * 55ms)}
+.fx .split.go .w{opacity:1;transform:none;filter:none}
+.fx .b-hero h1.split em{background-size:0% 100%;transition:background-size .9s var(--ease) calc(var(--n, 6) * 55ms + .25s)}
+.fx .b-hero h1.split.go em{background-size:100% 100%}
+.fx .b-hero .eyebrow{animation:up .7s var(--ease) both}
+.fx .b-hero .lead{animation:up .8s var(--ease) .35s both}
+.fx .tools{animation:up .8s var(--ease) .5s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fx .author .face::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg, var(--accent), transparent 30%, var(--signal) 55%, transparent 80%, var(--accent));-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx .cat.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.1)}}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+@media (max-width:1060px){ .p-layout{grid-template-columns:1fr} .toc{display:none} }
+@media (max-width:900px){ .grid{grid-template-columns:1fr 1fr} .featured{grid-template-columns:1fr;gap:16px} .featured-body{padding:4px 8px 10px} .hero-fx .dots{display:none} }
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav{display:none}
+  .top .btn{margin-left:auto}
+  .grid{grid-template-columns:1fr}
+  .b-hero{padding-top:28px}
+  .hero-fx .b1{width:300px;height:300px;right:-120px;top:60px}
+  .hero-fx .b2{width:180px;height:180px;right:auto;left:-60px;top:300px}
+  .tools{margin-bottom:20px}
+  .search{flex:1 1 100%}
+  .cats{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{white-space:nowrap}
+  .prose{font-size:17.5px}
+  .p-cover .cover{aspect-ratio:16/9;border-radius:18px}
+  .p-cover .cover.gen{aspect-ratio:3/1}
+  .me small{display:none}
+  .me{white-space:nowrap;font-size:15px}
+  .top .btn{white-space:nowrap}
+  .card .cover{aspect-ratio:2/1}
+  .author{grid-template-columns:1fr}
+  .band{padding:24px 22px}
+  .band-art{right:6%}
+  .inline-cta{padding:22px}
+  .h-stats span{padding:7px 12px}
+  .totop{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="me" href="partners-blog.html" data-home><span class="face" role="img" aria-label="Фото Євгена"></span><span>Chernov Agency<small>блог партнерів</small></span></a>
+    <nav class="nav" aria-label="Розділи сайту">
+      <a href="partners.html">Партнерська програма</a>
+      <a href="partners-blog.html" aria-current="page">Блог партнерів</a>
+      <a href="blog.html">Блог для бізнесу</a>
+    </nav>
+    <a class="btn small primary" href="partners.html#join" data-guest>Стати партнером</a>
+    <a class="btn small primary" href="partners.html#bl" data-member hidden>Мій кабінет</a>
+  </header>
+
+  <!-- СПИСОК -->
+  <main class="view" id="vList">
+    <div class="hero-wrap">
+      <div class="hero-fx" aria-hidden="true"><i class="blob b1" data-speed="-.12"></i><i class="blob b2" data-speed=".08"></i><i class="dots" data-speed=".05"></i></div>
+      <section class="b-hero">
+        <p class="eyebrow"><i></i>Блог партнерів Chernov Agency</p>
+        <h1>Як заробляти на <em>рекомендаціях</em></h1>
+        <p class="lead">Джерела клієнтів, готові скрипти і розсилки, стандарти якості та історії партнерів. Усе, щоб перша винагорода прийшла швидше.</p>
+        <div class="h-stats" id="hStats" hidden></div>
+      </section>
+    </div>
+    <div class="tools">
+      <div class="cats" id="cats" role="group" aria-label="Категорії"></div>
+      <label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Пошук статей…" aria-label="Пошук статей"></label>
+    </div>
+    <a class="featured" id="featured" hidden></a>
+    <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <p class="empty" id="empty" hidden></p>
+    <section class="band join" data-guest>
+      <span class="band-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg></span>
+      <div><b>Станьте партнером Chernov Agency</b><p>25% від кожного чеку агентства. Кабінет з аналітикою, навчання і особистий ШІ-помічник — одразу після реєстрації.</p></div>
+      <div class="row"><a class="btn" href="partners.html#join">Стати партнером</a><a class="btn ghostb" href="partners.html">Про програму</a></div>
+    </section>
+    <section class="band" data-member hidden>
+      <span class="band-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+      <div><b>Нові статті — у вашому кабінеті</b><p>Про кожну нову статтю приходить сповіщення в кабінет, а якщо підключено Telegram — і туди.</p></div>
+      <a class="btn" href="partners.html#bl">Відкрити кабінет</a>
+    </section>
+  </main>
+
+  <!-- СТАТТЯ -->
+  <main class="view" id="vPost" hidden>
+    <div class="crumbs"><a href="partners-blog.html" data-home>← Усі статті</a><a class="pill" id="pCat" href="partners-blog.html"></a></div>
+    <header class="p-head">
+      <h1 id="pTitle"></h1>
+      <p class="lead" id="pDesc"></p>
+      <div class="meta" id="pMeta"></div>
+    </header>
+    <div class="p-cover" id="pCover"></div>
+    <div class="p-layout">
+      <div>
+        <article class="prose" id="pBody"></article>
+        <div class="share" id="share"></div>
+        <section class="author">
+          <span class="face" aria-hidden="true"></span>
+          <div>
+            <b>Євген Чернов · засновник Chernov Agency</b>
+            <p>Сам зв'язуюся з клієнтами, яких ви рекомендуєте, проводжу аудит і відповідаю за результат. Питання щодо програми — пишіть напряму.</p>
+            <div class="row"><a class="btn small primary" href="partners.html#join" data-guest>Стати партнером</a><a class="btn small primary" href="partners.html#ai" data-member hidden>Запитати ШІ-помічника</a><a class="btn small" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Написати в Telegram</a></div>
+          </div>
+        </section>
+      </div>
+      <aside class="toc" id="toc" aria-label="Зміст статті"></aside>
+    </div>
+    <section class="related" id="related" hidden><h2>Читайте також</h2><div class="grid" id="relGrid"></div></section>
+  </main>
+
+  <main class="view notfound" id="vNone" hidden>
+    <h1>Статтю не знайдено</h1>
+    <p class="lead">Можливо, її перейменували або прибрали. Подивіться інші статті блогу.</p>
+    <a class="btn primary" href="partners-blog.html" data-home>До всіх статей</a>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Chernov Agency · партнерська програма</span>
+    <nav aria-label="Додаткові посилання">
+      <a href="partners.html">Партнерам</a>
+      <a href="partners-blog.html">Блог партнерів</a>
+      <a href="blog.html">Блог для бізнесу</a>
+      <a href="index.html">Послуги</a>
+      <a href="bio.html">Про мене</a>
+      <a href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </footer>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Нагору"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js?v=20261112"></script>
+<script>
+(function(){
+  var API = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  var SITE = location.origin + location.pathname.replace(/[^/]*$/, '');
+  function ctaJoin(){
+    return '<div class="inline-cta"><b>' + (HAS_KEY ? 'Застосуйте це вже сьогодні' : 'Станьте партнером Chernov Agency') + '</b><span>' +
+      (HAS_KEY ? 'У кабінеті — ваші посилання, аналітика і ШІ-помічник, який адаптує ці поради під вас.' : '25% від кожного чеку агентства. Кабінет з аналітикою, навчання і особистий ШІ-помічник — одразу після реєстрації.') +
+      '</span><div class="row">' + (HAS_KEY ? '<a class="btn" href="partners.html#ai">Відкрити кабінет →</a>' : '<a class="btn" href="partners.html#join">Стати партнером →</a><a class="btn ghostb" href="partners.html">Про програму</a>') + '</div></div>';
+  }
+  function audit(){ return '<div class="inline-cta"><b>Безкоштовний аудит для вашого клієнта</b><span>Порадьте знайомому бізнесу аудит з Євгеном: 30–40 хвилин, без зобов\'язань. Ви отримуєте винагороду, коли клієнт оплатить роботу.</span><a class="btn" href="' + (HAS_KEY ? 'partners.html#ov' : 'partners.html#join') + '">' + (HAS_KEY ? 'Передати клієнта →' : 'Стати партнером →') + '</a></div>'; }
+  var CFG = {
+    home: 'partners-blog.html', aList: 'pposts', aPost: 'ppost', ck: 'pblog_', hitList: '/partners-blog.html', hitPost: '/pblog/',
+    tList: 'Блог партнерів · Chernov Agency', dList: 'Як заробляти на рекомендаціях: джерела клієнтів, готові скрипти, шаблони розсилок і стандарти якості для партнерів Chernov Agency.',
+    tSuffix: ' · Блог партнерів Chernov Agency', ldName: 'Блог партнерів Chernov Agency', copyQuotes: true,
+    blocks: {'[[join]]': function(){ return ctaJoin(); }, '[[audit]]': audit},
+    endCta: function(text){ return /\[\[join\]\]/.test(text) ? '' : ctaJoin(); },
+    tocText: function(){ return HAS_KEY ? 'Спробуйте це сьогодні: ваші посилання і ШІ-помічник — у кабінеті.' : 'Заробляйте 25% від кожного чеку на рекомендаціях.'; },
+    tocBtn: function(){ return HAS_KEY ? ['Мій кабінет', 'partners.html#bl'] : ['Стати партнером', 'partners.html#join']; }
+  };
+  var HAS_KEY = false; try { HAS_KEY = !!localStorage.getItem('ca_pk'); } catch(e){}
+  document.documentElement.classList.toggle('member', HAS_KEY);
+  [].forEach.call(document.querySelectorAll('[data-guest]'), function(n){ n.hidden = HAS_KEY; });
+  [].forEach.call(document.querySelectorAll('[data-member]'), function(n){ n.hidden = !HAS_KEY; });
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(t){ var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(x._t); x._t = setTimeout(function(){ x.hidden = true; }, 2200); }
+  function copy(t, m){ try { navigator.clipboard.writeText(t).then(function(){ toast(m || 'Скопійовано'); }, function(){ toast(t); }); } catch(e){ toast(t); } }
+  function fdate(iso){ var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('uk-UA', {day:'numeric', month:'long', year:'numeric'}); }
+  function mins(n){ return (n || 2) + ' хв читання'; }
+  function plural(n, a, b, c){ var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
+
+  /* ---------- ефекти ---------- */
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  if (!RM) document.documentElement.classList.add('fx');
+  var REV = '.card, .featured, .band, .author, .related > h2, .prose > *, .share, .p-cover, .empty, .h-stats';
+  var io = (!RM && 'IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: .08, rootMargin: '0px 0px -4% 0px'}) : null;
+  function arm(n){
+    if (!io || n.classList.contains('rv') || n.classList.contains('skel')) return;
+    n.classList.add('rv');
+    if (n.classList.contains('card') && n.parentNode){ var i = [].indexOf.call(n.parentNode.children, n); n.style.setProperty('--d', (i % 3) * .08 + 's'); }
+    io.observe(n);
+  }
+  function scan(root){ if (root.matches && root.matches(REV)) arm(root); if (root.querySelectorAll) [].forEach.call(root.querySelectorAll(REV), arm); }
+  if (io){
+    scan(document);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes, function(n){ if (n.nodeType === 1) scan(n); }); }); }).observe(document.querySelector('.wrap'), {childList: true, subtree: true});
+  }
+  function split(h){
+    if (RM || !h) return;
+    if (h._t === h.textContent && h.classList.contains('split')) return;
+    h.classList.remove('go');
+    var i = 0;
+    (function walk(node){
+      [].slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType === 3){
+          var f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(w){ if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(' ')); else { var s = el('span', 'w', w); s.style.setProperty('--i', i++); f.appendChild(s); } });
+          node.replaceChild(f, c);
+        } else if (c.nodeType === 1 && !c.classList.contains('w')) walk(c);
+      });
+    })(h);
+    h.style.setProperty('--n', i); h.classList.add('split'); h._t = h.textContent;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('go'); }); });
+  }
+  function countUp(b){
+    var to = +b.getAttribute('data-n') || 0, pre = b.getAttribute('data-pre') || '';
+    if (RM || to < 2){ b.textContent = pre + to; return; }
+    var t0 = null; function step(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); b.textContent = pre + Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var par = [].slice.call(document.querySelectorAll('[data-speed]')), ticking = false;
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY, H = document.documentElement.scrollHeight - innerHeight, p;
+    $('top').classList.toggle('scrolled', y > 8);
+    if (!$('vPost').hidden){
+      var r = $('pBody').getBoundingClientRect(), total = r.height - innerHeight * .6;
+      p = Math.max(0, Math.min(1, (-r.top + innerHeight * .25) / Math.max(1, total)));
+      var tf = document.querySelector('.toc-fill'); if (tf) tf.style.setProperty('--rp', p.toFixed(3));
+      var cv = document.querySelector('#pCover .cover'); if (cv && !RM){ var cr = cv.getBoundingClientRect(); if (cr.bottom > 0 && cr.top < innerHeight) cv.style.setProperty('--py', Math.max(-22, Math.min(22, (innerHeight / 2 - cr.top - cr.height / 2) * .06)).toFixed(1)); }
+    } else p = H > 0 ? y / H : 0;
+    $('progress').style.setProperty('--p', p.toFixed(4));
+    $('totop').classList.toggle('on', y > 900);
+    if (!RM && !$('vList').hidden && y < 900) par.forEach(function(n){ n.style.transform = 'translate3d(0,' + (y * +n.getAttribute('data-speed')).toFixed(1) + 'px,0)'; });
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  window.addEventListener('resize', onScroll);
+  $('totop').addEventListener('click', function(){ window.scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'}); });
+  if (FINE && !RM){
+    document.addEventListener('pointermove', function(e){
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      var c = t.closest('.card, .featured');
+      if (c){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        if (c.classList.contains('featured')){ var cv = c.querySelector('.cover'); if (cv){ var x = (e.clientX - r.left) / r.width - .5, yy = (e.clientY - r.top) / r.height - .5; cv.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-yy * 7).toFixed(2) + 'deg)'; } } }
+      var m = t.closest('.btn.primary, .inline-cta .btn, .band .btn');
+      if (m){ var q = m.getBoundingClientRect(); m.style.translate = ((e.clientX - q.left - q.width / 2) * .18).toFixed(1) + 'px ' + ((e.clientY - q.top - q.height / 2) * .3).toFixed(1) + 'px'; m._mg = 1; }
+    }, {passive: true});
+    document.addEventListener('pointerout', function(e){
+      var f = e.target.closest && e.target.closest('.featured'); if (f && !f.contains(e.relatedTarget)){ var cv = f.querySelector('.cover'); if (cv) cv.style.transform = ''; }
+      var m = e.target.closest && e.target.closest('.btn'); if (m && m._mg && !m.contains(e.relatedTarget)){ m.style.translate = ''; m._mg = 0; }
+    });
+  }
+
+  /* ---------- категорії: кольори й іконки обкладинок ---------- */
+  var IC = {
+    monitor: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    mega: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+    spark: '<path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>'
+  };
+  var CAT = {
+    'Старт': ['#5A3FD0', '#9D88F5', 'rocket'],
+    'Пошук клієнтів': ['#2340C8', '#5F7BF2', 'search'],
+    'Скрипти і тексти': ['#D9541F', '#F59E4C', 'chat'],
+    'Кейси партнерів': ['#1B6E45', '#45BC83', 'chart'],
+    'Новини програми': ['#0E6E7C', '#33B8C2', 'news']
+  };
+  function catOf(c){ return CAT[c] || ['#2D3A33', '#5E6E66', 'book']; }
+  function coverEl(p){
+    var c = catOf(p.cat), d = el('div', 'cover');
+    d.style.setProperty('--c1', c[0]); d.style.setProperty('--c2', c[1]);
+    if (p.cover && /^https?:\/\//.test(p.cover)){ var im = el('img'); im.src = p.cover; im.alt = ''; im.loading = 'lazy'; d.appendChild(im); return d; }
+    d.classList.add('gen');
+    if (p.cat) d.appendChild(el('span', 'cv-cat', p.cat));
+    d.appendChild(el('span', 'cv-t', p.title));
+    var ic = el('span', 'cv-ic'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[c[2]] + '</svg>'; d.appendChild(ic);
+    return d;
+  }
+  function svg(name, cls){ return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ({
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    arr: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+  })[name] + '</svg>'; }
+  function metaEl(p, withViews){
+    var m = el('div', 'meta');
+    var a = el('span'); a.innerHTML = svg('cal'); a.appendChild(document.createTextNode(fdate(p.date))); m.appendChild(a);
+    var b = el('span'); b.innerHTML = svg('clock'); b.appendChild(document.createTextNode(mins(p.mins))); m.appendChild(b);
+    if (withViews && p.views > 9){ var c = el('span'); c.innerHTML = svg('eye'); c.appendChild(document.createTextNode(p.views + ' переглядів')); m.appendChild(c); }
+    return m;
+  }
+
+  /* ---------- Markdown → HTML (безпечно: спершу екрануємо) ---------- */
+  function inline(s){
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">');
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/|#|[a-z0-9_-]+\.html)[^)\s]*)\)/gi, function(m, t, u){
+      return '<a href="' + u + '"' + (/^https?:/.test(u) && u.indexOf(location.host) < 0 ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>';
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return s;
+  }
+  function md(src){
+    var lines = String(src || '').replace(/\r/g, '').split('\n'), out = [], toc = [], i = 0, para = [];
+    function flush(){ if (para.length){ out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } }
+    while (i < lines.length){
+      var l = lines[i], t = l.trim(), m;
+      if (!t){ flush(); i++; continue; }
+      if (CFG.blocks[t]){ flush(); out.push(CFG.blocks[t]()); i++; continue; }
+      if (/^---+$/.test(t)){ flush(); out.push('<hr>'); i++; continue; }
+      if ((m = t.match(/^(#{2,3})\s+(.+)$/))){
+        flush();
+        if (m[1] === '##'){ var id = 's' + (toc.length + 1); toc.push({id: id, t: m[2].replace(/\*/g, '')}); out.push('<h2 id="' + id + '">' + inline(m[2]) + '</h2>'); }
+        else out.push('<h3>' + inline(m[2]) + '</h3>');
+        i++; continue;
+      }
+      if (/^>\s?/.test(t)){
+        flush(); var q = [];
+        while (i < lines.length && /^>\s?/.test(lines[i].trim())){ q.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
+        out.push(CFG.copyQuotes ? '<blockquote class="cq"><p>' + inline(q.join(' ')) + '</p><button type="button" data-cq title="Копіювати" aria-label="Копіювати текст">' + svg('copy') + '</button></blockquote>' : '<blockquote><p>' + inline(q.join(' ')) + '</p></blockquote>');
+        continue;
+      }
+      if (/^[-*]\s+/.test(t) || /^\d+[.)]\s+/.test(t)){
+        flush(); var ord = /^\d/.test(t), items = [];
+        while (i < lines.length && (ord ? /^\d+[.)]\s+/ : /^[-*]\s+/).test(lines[i].trim())){ items.push('<li>' + inline(lines[i].trim().replace(ord ? /^\d+[.)]\s+/ : /^[-*]\s+/, '')) + '</li>'); i++; }
+        out.push((ord ? '<ol>' : '<ul>') + items.join('') + (ord ? '</ol>' : '</ul>')); continue;
+      }
+      if (/^!\[[^\]]*\]\([^)]+\)$/.test(t)){ flush(); out.push(inline(t)); i++; continue; }
+      para.push(t); i++;
+    }
+    flush();
+    return {html: out.join('\n'), toc: toc};
+  }
+  $('pBody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-cq]'); if (!b) return;
+    var q = b.parentNode.cloneNode(true); q.querySelector('button').remove(); copy(q.textContent.trim(), 'Текст скопійовано');
+  });
+
+  /* ---------- дані ---------- */
+  var POSTS = null, STATE = {cat: '', q: ''};
+  function cacheGet(k, maxAge){ try { var v = JSON.parse(sessionStorage.getItem(k) || 'null'); return v && Date.now() - v.t < maxAge ? v.d : null; } catch(e){ return null; } }
+  function cacheSet(k, d){ try { sessionStorage.setItem(k, JSON.stringify({t: Date.now(), d: d})); } catch(e){} }
+  function getJSON(q){
+    if (!API) return Promise.reject(new Error('no_api'));
+    return fetch(API + (API.indexOf('?') > -1 ? '&' : '?') + q).then(function(r){ return r.json(); });
+  }
+  /* Список: одразу показуємо збережений (якщо є), а свіжий завжди довантажуємо і перемальовуємо, якщо щось змінилось */
+  function fetchPosts(){
+    return getJSON('action=' + CFG.aList).then(function(j){ if (!j || !j.ok) throw new Error('bad'); cacheSet(CFG.ck + 'posts', j.posts); return j.posts; });
+  }
+  function sig(list){ return (list || []).map(function(p){ return p.slug + '|' + p.updated + '|' + p.date; }).join(','); }
+  var refreshed = false;
+  function refreshPosts(){
+    if (refreshed) return; refreshed = true;
+    fetchPosts().then(function(p){
+      if (sig(p) === sig(POSTS)) return;
+      POSTS = p;
+      if (!$('vList').hidden) drawList();
+    }).catch(function(){});
+  }
+  function loadPosts(){
+    var c = cacheGet(CFG.ck + 'posts', 864e5);
+    if (c){ refreshPosts(); return Promise.resolve(c); }
+    refreshed = true;
+    return fetchPosts();
+  }
+  function loadPost(slug){
+    var c = cacheGet(CFG.ck + 'p_' + slug, 2 * 6e4);
+    if (c) return Promise.resolve(c);
+    return getJSON('action=' + CFG.aPost + '&slug=' + encodeURIComponent(slug)).then(function(j){ if (!j || !j.ok) return null; cacheSet(CFG.ck + 'p_' + slug, j.post); return j.post; });
+  }
+
+  /* ---------- статистика: та сама анонімна сесія, що й на головній ---------- */
+  var T = (function(){
+    var sid = null, src = {};
+    try { sid = sessionStorage.getItem('sid'); src = JSON.parse(sessionStorage.getItem('src') || 'null') || {}; } catch(e){}
+    if (!sid){
+      sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null, qs = new URLSearchParams(location.search);
+        src = {ref: r && r.host !== location.host ? r.host : '', us: qs.get('utm_source') || '', uc: qs.get('utm_campaign') || ''};
+        sessionStorage.setItem('sid', sid); sessionStorage.setItem('src', JSON.stringify(src));
+      } catch(e){}
+    }
+    var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent), dev = mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd', once = {};
+    return function(ev, page, onceKey){
+      if (!API || navigator.webdriver) return;
+      if (onceKey){ if (once[onceKey]) return; once[onceKey] = 1; }
+      var body = JSON.stringify({type:'hit', ev: ev, sid: sid, page: page, dev: dev, lang: (navigator.language || '').slice(0, 5), w: window.innerWidth, ref: src.ref || '', us: src.us || '', uc: src.uc || ''});
+      try { if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], {type: 'text/plain'}))) return; } catch(e){}
+      try { fetch(API, {method: 'POST', body: body, keepalive: true, mode: 'no-cors'}); } catch(e){}
+    };
+  })();
+  document.addEventListener('click', function(e){ var a = e.target.closest('a[href*="t.me/"]'); if (a) T('tg', location.pathname, 'tg'); }, true);
+
+  /* ---------- SEO-мітки сторінки ---------- */
+  function setMeta(title, desc, url){
+    document.title = title;
+    [['name', 'description', desc], ['property', 'og:title', title], ['property', 'og:description', desc], ['property', 'og:url', url]].forEach(function(m){
+      var n = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]'); if (n) n.setAttribute('content', m[2]);
+    });
+  }
+  function setLd(obj){
+    var s = $('ld'); if (!s){ s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
+    s.textContent = obj ? JSON.stringify(obj) : '';
+  }
+
+  /* ---------- маршрути: сторінка і сторінка?p=адреса-статті ---------- */
+  function slugFromUrl(){ return (new URLSearchParams(location.search).get('p') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); }
+  function go(url){ history.pushState(null, '', url); route(); window.scrollTo(0, 0); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-slug], a[data-home]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    go(a.hasAttribute('data-home') ? CFG.home : CFG.home + '?p=' + a.getAttribute('data-slug'));
+  });
+  window.addEventListener('popstate', route);
+  function show(id){ ['vList', 'vPost', 'vNone'].forEach(function(v){ $(v).hidden = v !== id; }); onScroll(); }
+  function route(){
+    var slug = slugFromUrl();
+    if (slug) renderPost(slug); else renderList();
+  }
+
+  /* ---------- список ---------- */
+  function card(p){
+    var a = el('a', 'card'); a.href = CFG.home + '?p=' + p.slug; a.setAttribute('data-slug', p.slug);
+    a.appendChild(coverEl(p));
+    var b = el('div', 'card-body'); b.appendChild(metaEl(p)); b.appendChild(el('h3', '', p.title)); if (p.desc) b.appendChild(el('p', '', p.desc));
+    var mr = el('span', 'more', 'Читати'); mr.insertAdjacentHTML('beforeend', svg('arr')); b.appendChild(mr);
+    a.appendChild(b); return a;
+  }
+  function stats(){
+    var box = $('hStats'); if (!box || !POSTS || !POSTS.length) return;
+    var cats = {}, sum = 0; POSTS.forEach(function(p){ if (p.cat) cats[p.cat] = 1; sum += +p.mins || 2; });
+    var n = POSTS.length, c = Object.keys(cats).length, avg = Math.max(1, Math.round(sum / n));
+    box.innerHTML = '<span><b data-n="' + n + '">0</b>' + plural(n, 'стаття', 'статті', 'статей') + '</span>' +
+      (c ? '<span><b data-n="' + c + '">0</b>' + plural(c, 'тема', 'теми', 'тем') + '</span>' : '') +
+      '<span><b data-n="' + avg + '" data-pre="~">~0</b>хв на статтю</span>';
+    box.hidden = false;
+    [].forEach.call(box.querySelectorAll('b[data-n]'), countUp);
+  }
+  function renderList(){
+    show('vList');
+    setMeta(CFG.tList, CFG.dList, SITE + CFG.home);
+    setLd({'@context': 'https://schema.org', '@type': 'Blog', name: CFG.ldName, url: SITE + CFG.home});
+    T('view', CFG.hitList);
+    split(document.querySelector('.b-hero h1'));
+    if (POSTS) return drawList();
+    loadPosts().then(function(p){ POSTS = p; drawList(); }).catch(function(){
+      $('grid').textContent = ''; $('featured').hidden = true;
+      var e = $('empty'); e.hidden = false; e.textContent = API ? 'Не вдалося завантажити статті. Оновіть сторінку трохи пізніше.' : 'Блог ще налаштовується.';
+    });
+  }
+  function drawList(){
+    var cats = {}; POSTS.forEach(function(p){ if (p.cat) cats[p.cat] = (cats[p.cat] || 0) + 1; });
+    var box = $('cats'); box.textContent = '';
+    [''].concat(Object.keys(cats)).forEach(function(c){
+      var b = el('button', 'cat', c || 'Усі'); b.type = 'button';
+      b.appendChild(el('em', '', String(c ? cats[c] : POSTS.length)));
+      b.setAttribute('aria-pressed', STATE.cat === c ? 'true' : 'false');
+      b.addEventListener('click', function(){ STATE.cat = c; drawList(); var nb = box.children[[''].concat(Object.keys(cats)).indexOf(c)]; if (nb){ nb.classList.add('pop'); } });
+      box.appendChild(b);
+    });
+    var q = STATE.q.toLowerCase();
+    var list = POSTS.filter(function(p){ return (!STATE.cat || p.cat === STATE.cat) && (!q || (p.title + ' ' + p.desc + ' ' + p.tags + ' ' + p.cat).toLowerCase().indexOf(q) > -1); });
+    var grid = $('grid'), f = $('featured'), empty = $('empty');
+    grid.textContent = ''; f.textContent = '';
+    empty.hidden = !!list.length; empty.textContent = POSTS.length ? 'Нічого не знайдено. Спробуйте інше слово або категорію.' : 'Статті скоро з’являться.';
+    var rest = list;
+    if (list.length && !q){
+      var top = list[0]; rest = list.slice(1);
+      f.hidden = false; f.href = CFG.home + '?p=' + top.slug; f.setAttribute('data-slug', top.slug);
+      f.appendChild(coverEl(top));
+      var b = el('div', 'featured-body');
+      b.appendChild(el('span', 'badge', STATE.cat ? 'Найновіше в категорії' : 'Нова стаття'));
+      b.appendChild(el('h2', '', top.title)); if (top.desc) b.appendChild(el('p', '', top.desc)); b.appendChild(metaEl(top, true));
+      var rb = el('span', 'btn primary small', 'Читати статтю'); rb.insertAdjacentHTML('beforeend', svg('arr')); b.appendChild(rb);
+      f.appendChild(b);
+    } else f.hidden = true;
+    rest.forEach(function(p){ grid.appendChild(card(p)); });
+    stats();
+  }
+  var qT = null;
+  $('q').addEventListener('input', function(){ var v = this.value; clearTimeout(qT); qT = setTimeout(function(){ STATE.q = v.trim(); if (POSTS) drawList(); }, 150); });
+
+  /* ---------- стаття ---------- */
+  var tocObs = null;
+  function renderPost(slug){
+    show('vPost');
+    $('pTitle').textContent = ''; $('pTitle')._t = null; $('pDesc').textContent = ''; $('pMeta').textContent = ''; $('pCover').textContent = ''; $('pBody').innerHTML = '<div class="skel" style="min-height:420px"></div>'; $('toc').textContent = ''; $('related').hidden = true; $('share').textContent = '';
+    var fromList = POSTS && POSTS.filter(function(p){ return p.slug === slug; })[0];
+    if (fromList) head(fromList);
+    loadPost(slug).then(function(p){
+      if (!p){ show('vNone'); setMeta('Статтю не знайдено · Chernov Agency', '', SITE + CFG.home); return; }
+      head(p); body(p);
+      T('view', CFG.hitPost + p.slug);
+      if (!POSTS) loadPosts().then(function(all){ POSTS = all; related(p); }).catch(function(){}); else related(p);
+    }).catch(function(){ $('pBody').innerHTML = '<p class="empty">Не вдалося завантажити статтю. Оновіть сторінку трохи пізніше.</p>'; });
+  }
+  function head(p){
+    var h = $('pTitle'); if (h._t !== p.title){ h.textContent = p.title; h.classList.remove('split'); split(h); }
+    $('pDesc').textContent = p.desc || ''; $('pDesc').hidden = !p.desc;
+    var cat = $('pCat'); cat.textContent = p.cat || 'Блог'; cat.setAttribute('data-home', '');
+    var m = $('pMeta'); m.replaceWith(metaEl(p, true)); document.querySelector('.p-head .meta').id = 'pMeta';
+    var c = $('pCover'); c.textContent = ''; c.appendChild(coverEl(p));
+    var url = SITE + CFG.home + '?p=' + p.slug;
+    setMeta(p.title + CFG.tSuffix, p.desc || p.title, url);
+    setLd({'@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date,
+      author: {'@type': 'Person', name: 'Євген Чернов'}, publisher: {'@type': 'Organization', name: 'Chernov Agency'}, mainEntityOfPage: url, articleSection: p.cat});
+  }
+  function body(p){
+    var r = md(p.text);
+    $('pBody').innerHTML = r.html + CFG.endCta(p.text);
+    // зміст
+    var toc = $('toc'); toc.textContent = '';
+    if (r.toc.length > 1){
+      toc.appendChild(el('b', '', 'Зміст'));
+      var ol = el('ol'); ol.appendChild(el('i', 'toc-fill'));
+      r.toc.forEach(function(h){ var li = el('li'), a = el('a', '', h.t); a.href = '#' + h.id; a.addEventListener('click', function(e){ e.preventDefault(); document.getElementById(h.id).scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }); li.appendChild(a); ol.appendChild(li); });
+      toc.appendChild(ol);
+      if (tocObs) tocObs.disconnect();
+      if ('IntersectionObserver' in window){
+        tocObs = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.isIntersecting){ [].forEach.call(toc.querySelectorAll('a'), function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); } });
+        }, {rootMargin: '-20% 0px -70% 0px'});
+        r.toc.forEach(function(h){ tocObs.observe(document.getElementById(h.id)); });
+      }
+    }
+    var tc = el('div', 'toc-cta'); tc.appendChild(el('p', '', CFG.tocText()));
+    var tb = el('a', 'btn small primary', CFG.tocBtn()[0]); tb.href = CFG.tocBtn()[1]; tc.appendChild(tb); toc.appendChild(tc);
+    // поширення
+    var url = SITE + CFG.home + '?p=' + p.slug, sh = $('share'); sh.textContent = '';
+    sh.appendChild(el('span', '', 'Поділитися:'));
+    [['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(p.title)],
+     ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)],
+     ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)]].forEach(function(s){
+      var a = el('a', 'sh', s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; sh.appendChild(a);
+    });
+    var cp = el('button', 'sh', navigator.share ? 'Поділитися…' : 'Копіювати посилання'); cp.type = 'button';
+    cp.addEventListener('click', function(){
+      if (navigator.share){ navigator.share({title: p.title, url: url}).catch(function(){}); return; }
+      copy(url, 'Посилання скопійовано');
+    });
+    sh.appendChild(cp);
+    onScroll();
+  }
+  function related(p){
+    var others = (POSTS || []).filter(function(x){ return x.slug !== p.slug; });
+    var same = others.filter(function(x){ return x.cat === p.cat; }), rest = others.filter(function(x){ return x.cat !== p.cat; });
+    var list = same.concat(rest).slice(0, 3), g = $('relGrid'); g.textContent = '';
+    list.forEach(function(x){ g.appendChild(card(x)); });
+    $('related').hidden = !list.length;
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
