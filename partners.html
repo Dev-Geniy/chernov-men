@@ -930,8 +930,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         <div class="receipt" id="receipt" aria-label="Приклад нарахування винагороди" aria-live="polite">
           <span class="sheen"></span>
           <div class="rc-top"><span>Приклад угоди</span><span class="rc-tag">ваш клієнт</span></div>
-          <div class="rc-row rc-swap" id="rcRow"><span id="rcSvc">Повний комплект: лендінг, сайт, CRM і застосунок</span><b id="rcPrice">1&nbsp;249$</b></div>
-          <div class="rc-big"><span>Ваші 25%</span><b id="rcSum">312$</b></div>
+          <div class="rc-row rc-swap" id="rcRow"><span id="rcSvc">Мобільний застосунок для служби доставки</span><b id="rcPrice">999$</b></div>
+          <div class="rc-big"><span>Ваші 25%</span><b id="rcSum">250$</b></div>
           <div class="rc-steps" id="rcSteps">
             <div class="rc-step on"><i><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Клієнт перейшов за вашим посиланням</div>
             <div class="rc-step on"><i><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Роботу завершено, клієнт розрахувався</div>
@@ -1151,7 +1151,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
               <li><b>Мобільний застосунок:</b> 500–999$ (під ключ)</li>
               <li><b>Реклама:</b> Старт 229$/міс, Під ключ 379$/міс (+ бюджет Meta окремо)</li>
               <li><b>ШІ-помічник:</b> Консультант 149–349$, ШІ в процеси 299–699$ (+ супровід 49$/міс, ШІ за фактом)</li>
-              <li><b>Повний комплект:</b> 1 249$ (замість 2 246$)</li>
+              <li><b>Повний комплект:</b> ціна індивідуально, рахує менеджер</li>
             </ul>
           </div>
           <textarea class="pcalc-ta" id="pcalcInput" maxlength="2000" placeholder="Опишіть запит клієнта або вставте ТЗ: що потрібно, обсяг, інтеграції, терміни…"></textarea>
@@ -1567,7 +1567,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   /* картка-чек: приклади угод по колу */
   (function(){
     var EX = [
-      {s: 'Повний комплект: лендінг, сайт, CRM і застосунок', p: 1249},
+      {s: 'Мобільний застосунок для служби доставки', p: 999},
       {s: 'CRM і автоматизація для салону краси', p: 420},
       {s: 'Інтернет-магазин на 300 товарів', p: 449},
       {s: 'Реклама Facebook + Instagram, «Під ключ» (перший місяць)', p: 379},
@@ -2710,7 +2710,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   function renderLessons(){
     var box = $('lessons'), les = (data && data.lessons) || []; box.textContent = '';
     var m = $('ghMath'); m.textContent = '';
-    [['Лендінг', 150], ['CRM для салону', 420], ['Магазин', 449], ['Повний комплект', 1249]].forEach(function(x){ var d = el('div'); d.appendChild(el('span', '', x[0] + ' · ' + nf(x[1]) + '$')); d.appendChild(el('b', '', '+' + money(x[1] * RATE))); m.appendChild(d); });
+    [['Лендінг', 150], ['CRM для салону', 420], ['Магазин', 449], ['Застосунок', 999]].forEach(function(x){ var d = el('div'); d.appendChild(el('span', '', x[0] + ' · ' + nf(x[1]) + '$')); d.appendChild(el('b', '', '+' + money(x[1] * RATE))); m.appendChild(d); });
     var done = les.filter(lessonDone).length;
     $('leProgT').textContent = done + ' з ' + les.length + ' пройдено'; $('leProg').style.width = (les.length ? done / les.length * 100 : 0) + '%';
     $('leNb').hidden = !les.length || done >= les.length; $('leNb').textContent = les.length - done;
@@ -3021,7 +3021,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       'Мобільний застосунок: 500–999$ (під ключ)',
       'Реклама Старт: 229$/міс; Реклама Під ключ: 379$/міс (бюджет Meta сплачує клієнт окремо)',
       'ШІ-помічник Консультант: 149–349$; ШІ в процеси: 299–699$ (супровід 49$/міс за бажанням, оплата сервісу ШІ — за фактом)',
-      'Повний комплект (лендінг + сайт/магазин + CRM + застосунок): 1 249$ (замість 2 246$)',
+      'Повний комплект (лендінг + сайт/магазин + CRM + застосунок): ціна індивідуальна, рахує менеджер — суму не називай, пропонуй обговорити з менеджером',
       'Партнерська ставка: 25% від суми угоди за роботу агентства'
     ].join('\n');
 

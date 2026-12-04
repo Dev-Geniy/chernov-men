@@ -6,7 +6,7 @@
 <meta name="description" content="Сайти, CRM, Telegram-боти і застосунки під ключ. Реклама в Facebook і Instagram, яка приводить заявки. ШІ-помічник, який відповідає клієнтам 24/7. Євген Чернов.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Євген Чернов · сайти, CRM, реклама і ШІ">
-<meta property="og:description" content="Сайти, CRM, Telegram-боти, реклама в Facebook і Instagram та ШІ-помічник для вашого бізнесу. Повний комплект 1 249$.">
+<meta property="og:description" content="Сайти, CRM, Telegram-боти, реклама в Facebook і Instagram та ШІ-помічник для вашого бізнесу. Повний комплект під ключ.">
 <meta property="og:image" content="https://chernov.men/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -646,6 +646,7 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .combo-price{display:grid;gap:10px;justify-items:start;background:var(--accent-soft);border-radius:14px;padding:24px}
 .combo-price .was{color:var(--muted);font-size:15px}
 .combo-price b{font-family:var(--f-display);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.combo-price b.ask-price{font-size:clamp(24px, 2.6vw, 32px);line-height:1.15}
 .save{background:var(--ok-soft);color:var(--ok);font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
 .tagline{justify-self:start;background:var(--signal);color:var(--signal-ink);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
 @media (max-width:900px){ .combo{grid-template-columns:1fr;padding:22px} }
@@ -773,9 +774,35 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .ask-arrow path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ask-arrow .ask-head{transition:opacity .3s .1s}
 .ask-arrow:not(.drawn) .ask-head{opacity:0}
-.faq-cta{position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:16px;margin-top:52px;padding:44px 32px;border-radius:28px;border:2.5px solid var(--line);background:transparent}
-.faq-cta > *{position:relative;z-index:1}
-.faq-cta small{color:var(--muted);font-size:14px;max-width:540px}
+.faq-cta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center;margin-top:56px;padding:44px;border-radius:28px;
+  background:radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 55%), var(--surface);border:1.5px solid color-mix(in srgb, var(--accent) 40%, var(--line));box-shadow:0 40px 80px -50px var(--accent)}
+.faq-cta > *{position:relative;z-index:1;min-width:0}
+.fc-ghost{position:absolute!important;z-index:0!important;left:38%;top:-72px;font-family:var(--f-display);font-weight:700;font-size:clamp(200px, 26vw, 340px);line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none;user-select:none}
+.fc-who{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.fc-who img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--accent);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+.fc-who b{display:block;font-size:16px}
+.fc-who small{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
+.fc-who i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.faq-cta h2{font-size:clamp(26px, 3.4vw, 38px);line-height:1.15}
+.faq-cta h2 em{font-style:normal;color:var(--accent)}
+.fc-main > p{color:var(--muted);margin-top:14px;max-width:52ch}
+.fc-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;counter-reset:none}
+.fc-steps li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--sunken);font-size:13.5px;line-height:1.4;color:var(--muted)}
+.fc-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--accent);color:var(--accent-ink);font-size:13px}
+.fc-steps strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.fc-side{display:grid;gap:12px;padding:22px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.fc-q{font-weight:600;font-size:15px}
+.fc-fmt{display:grid;gap:8px}
+.fc-fmt a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;transition:border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), background .2s}
+.fc-fmt a:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateX(4px)}
+.fc-fmt svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-fmt b{display:block;font-size:15px}
+.fc-fmt small{font-size:12.5px;color:var(--muted)}
+.faq-cta .btn{width:100%;font-size:17px;padding:16px 22px}
+.fc-note{color:var(--muted);font-size:12.5px;text-align:center}
+@media (max-width:900px){ .faq-cta{grid-template-columns:1fr;padding:28px 20px;gap:24px} .fc-steps{grid-template-columns:1fr} .fc-ghost{left:auto;right:-10px;top:-40px;font-size:200px} }
+.lead-form .fmt label.fc-flash span{animation:fcFlash 1.4s ease-out}
+@keyframes fcFlash{0%,40%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 12px transparent}}
 @media (prefers-reduced-motion: no-preference){
   html{scroll-behavior:smooth}
   .faq-cta .pulse{animation:ctaPulse 2.2s ease-out infinite}
@@ -823,7 +850,6 @@ section{padding-block:72px;border-top:1px solid var(--line)}
   .contact-pic{justify-self:center;margin-top:-100px;order:-1}
   .contact p.ask{position:static;margin-top:22px;font-size:28px;transform:rotate(-2deg);white-space:normal}
   .contact p.ask + .handle{margin-top:34px}
-  .faq-cta .btn{width:100%}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -1510,14 +1536,14 @@ textarea.ob-input{min-height:130px;resize:vertical}
         <div class="combo-text">
           <span class="tagline">Найвигідніше</span>
           <h3>Повний комплект</h3>
-          <p>Усі чотири послуги разом: в одному стилі, з однією базою клієнтів і одним запуском. Обсяг погоджуємо до старту, ціна фіксована.</p>
+          <p>Усі чотири послуги разом: в одному стилі, з однією базою клієнтів і одним запуском. Ціну рахуємо під ваш бізнес і фіксуємо до старту.</p>
           <ul class="combo-list"><li>Лендінг</li><li>Сайт або магазин</li><li>CRM і автоматизація</li><li>Застосунок в App Store і Google Play</li></ul>
         </div>
         <div class="combo-price">
-          <span class="was">Окремо: 2 246$</span>
-          <b>1 249$</b>
-          <span class="save">економія до 997$</span>
-          <a class="btn primary" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Замовити комплект</a>
+          <span class="was">Ціна під ваш бізнес</span>
+          <b class="ask-price">Індивідуально</b>
+          <span class="save">вигідніше, ніж окремо</span>
+          <a class="btn primary" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Обговорити з менеджером</a>
         </div>
       </div>
     </div>
@@ -1754,9 +1780,28 @@ textarea.ob-input{min-height:130px;resize:vertical}
       <details><summary>Що входить у підтримку після запуску?</summary><p>2 тижні безкоштовних правок: виправлю помилки, поміняю тексти, фото чи кнопки. Нові функції після цього оцінюю окремо.</p></details>
       <details><summary>Чий буде сайт після запуску?</summary><p>Ваш. Код, домен, хостинг і всі доступи оформлюються на вас.</p></details>
     </div>
-    <div class="faq-cta">
-      <a class="btn primary pulse" href="#lead">Записатися безкоштовно на бесіду-аудит</a>
-      <small>30–40 хвилин · дзвінок, зустріч або Telegram · без зобов'язань</small>
+    <div class="faq-cta" id="finalCta">
+      <span class="fc-ghost" aria-hidden="true">30</span>
+      <div class="fc-main">
+        <div class="fc-who"><img src="img/me-circle.webp" width="56" height="56" alt="" loading="lazy"><span><b>Євген Чернов</b><small><i></i>зазвичай відповідаю протягом дня</small></span></div>
+        <h2>30 хвилин, які покажуть, <em>де ваш бізнес втрачає гроші</em></h2>
+        <p>Безкоштовна бесіда-аудит без зобов'язань. Ви розповідаєте, як ідуть заявки й рутина, а я показую, що виправити першим і скільки це коштуватиме.</p>
+        <ol class="fc-steps">
+          <li><b>1</b><span><strong>Сьогодні</strong>залишаєте заявку за 30 секунд</span></li>
+          <li><b>2</b><span><strong>Розмова</strong>30–40 хвилин у зручному форматі</span></li>
+          <li><b>3</b><span><strong>Після неї</strong>план рішень, ціна і терміни</span></li>
+        </ol>
+      </div>
+      <div class="fc-side">
+        <span class="fc-q">Як вам зручніше поговорити?</span>
+        <div class="fc-fmt">
+          <a href="#lead" data-fmt="Дзвінок або відеозв'язок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><b>Дзвінок</b><small>або відеозв'язок</small></span></a>
+          <a href="#lead" data-fmt="Особиста зустріч"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>Зустріч</b><small>особисто</small></span></a>
+          <a href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span><b>Telegram</b><small>листування</small></span></a>
+        </div>
+        <a class="btn primary pulse" href="#lead">Записатися безкоштовно</a>
+        <small class="fc-note">Після заявки напишу в Telegram або подзвоню, щоб узгодити зручний час</small>
+      </div>
     </div>
   </section>
 
@@ -2950,5 +2995,17 @@ html{overflow-x:hidden}
 })();
 </script>
 
+<script>
+/* Фінальний блок: обраний формат розмови переносимо у форму запису */
+(function(){
+  document.querySelectorAll('#finalCta [data-fmt]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var v = a.getAttribute('data-fmt'), r = document.querySelector('.lead-form input[name="format"][value="' + v + '"]');
+      if (r){ r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); var l = r.closest('label'); l.classList.remove('fc-flash'); void l.offsetWidth; l.classList.add('fc-flash'); }
+      setTimeout(function(){ var n = document.querySelector('#lead input[type="text"], #lead input:not([type])'); if (n) try { n.focus({preventScroll: true}); } catch(e){} }, 700);
+    });
+  });
+})();
+</script>
 </body>
 </html>
