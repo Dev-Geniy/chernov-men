@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BlockoApp: сайт у додаток · Євген Чернов</title>
+<meta name="description" content="Безкоштовний сервіс, який перетворює сайт на додаток для Android, Windows, Linux, macOS і iPhone. Працює прямо на цій сторінці.">
+<link rel="canonical" href="https://chernov.men/blocko-app.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600&display=swap">
+<style>
+:root{--bar:#F3F4F1;--ink:#141C18;--muted:#5C6660;--line:#D9DED9;--accent:#2340C8;--signal:#F2C12E;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bar:#0F1412;--ink:#E7ECE9;--muted:#9BA6A0;--line:#2A3430;--accent:#8C9DFF;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:500 15px/1.4 "Golos Text",system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);font-weight:600;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar .t{color:var(--muted);margin-right:auto}
+.bar .t b{color:var(--ink)}
+.bar .cta{background:var(--signal);color:#2B2200;padding:6px 14px;border-radius:999px}
+.bar .cta:hover{text-decoration:none;filter:brightness(1.05)}
+.frame{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1c1c1b}
+.fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);z-index:0}
+iframe{z-index:1}
+@media (max-width:560px){.bar .t span{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="tools.html">← Усі сервіси</a>
+  <span class="t"><b>BlockoApp</b> <span>· безкоштовно, сайт у додаток без водяних знаків</span></span>
+  <a href="https://dev-geniy.github.io/blocko-app/" target="_blank" rel="noopener">На весь екран ↗</a>
+  <a class="cta" href="index.html#lead">Потрібен свій сайт?</a>
+</header>
+<div class="frame">
+  <div class="fb"><p>Завантажую сервіс…<br>Якщо він не з'явився, <a href="https://dev-geniy.github.io/blocko-app/" target="_blank" rel="noopener">відкрийте його в новій вкладці</a>.</p></div>
+  <iframe src="https://dev-geniy.github.io/blocko-app/" title="BlockoApp: сайт у додаток" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+</div>
+</body>
+</html>
