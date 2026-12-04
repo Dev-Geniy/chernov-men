@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Блог партнерів · Chernov Agency</title>
+<link rel="canonical" href="https://chernov.men/partners-blog.html">
 <meta name="description" content="Як заробляти на рекомендаціях: джерела клієнтів, готові скрипти, шаблони розсилок і стандарти якості для партнерів Chernov Agency.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Блог партнерів Chernov Agency">
@@ -644,6 +645,7 @@ button{font:inherit;color:inherit}
   /* ---------- SEO-мітки сторінки ---------- */
   function setMeta(title, desc, url){
     document.title = title;
+    var cn = document.querySelector('link[rel="canonical"]'); if (cn) cn.setAttribute('href', url);
     [['name', 'description', desc], ['property', 'og:title', title], ['property', 'og:description', desc], ['property', 'og:url', url]].forEach(function(m){
       var n = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]'); if (n) n.setAttribute('content', m[2]);
     });
