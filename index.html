@@ -142,14 +142,6 @@ img{max-width:100%}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:0 40px;align-items:end;padding-block:24px 0}
 .hero > *{min-width:0}
 .hero-text{padding-bottom:56px}
-.hero-stage-art{position:absolute;right:-28%;top:-10%;width:min(640px,62vw);height:auto;color:var(--accent);opacity:.22;pointer-events:none;z-index:0;user-select:none;transform:translate3d(calc(var(--pmx,0) * 16px),calc(var(--pmy,0) * 16px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.hero-stage-art svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:900px){
-  .hero-stage-art{right:50%;top:-26px;width:min(440px,92vw);opacity:.16;transform:translate3d(calc(50% + var(--pmx,0) * 10px),calc(var(--pmy,0) * 10px),0)}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero-stage-art{transform:none;transition:none}
-}
 .hero h1{font-size:clamp(28px, 4.2vw, 46px)}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal) 62%, var(--signal) 92%, transparent 92%)}
 .lead{font-size:18px;color:var(--muted);max-width:50ch;margin-top:18px}
@@ -1022,42 +1014,6 @@ textarea.ob-input{min-height:130px;resize:vertical}
     </div>
 
     <div class="portrait">
-      <div data-mode="site" class="hero-stage-art swap" aria-hidden="true">
-        <svg viewBox="0 0 420 340" stroke-width="4.2">
-          <rect x="44" y="42" width="332" height="216" rx="22"/>
-          <path d="M44 92H376"/>
-          <circle cx="78" cy="67" r="5"/>
-          <circle cx="98" cy="67" r="5"/>
-          <circle cx="118" cy="67" r="5"/>
-          <path d="M84 214L168 148L228 176L334 78"/>
-          <path d="M278 78H334V134"/>
-          <path d="M132 288H288M210 258V288" stroke-width="3.5"/>
-          <circle cx="168" cy="148" r="6"/>
-          <circle cx="228" cy="176" r="6"/>
-          <circle cx="334" cy="78" r="7"/>
-        </svg>
-      </div>
-      <div data-mode="ads" class="hero-stage-art swap" aria-hidden="true" hidden>
-        <svg viewBox="0 0 420 340" stroke-width="4.2">
-          <path d="M62 214L154 162L224 186L348 72"/>
-          <path d="M292 72H348V128"/>
-          <path d="M348 168A126 126 0 0 1 222 294" stroke-dasharray="10 10"/>
-          <path d="M348 208A86 86 0 0 1 262 294"/>
-          <rect x="62" y="246" width="54" height="40" rx="10" stroke-width="3.5"/>
-          <rect x="130" y="218" width="54" height="68" rx="10" stroke-width="3.5"/>
-          <rect x="198" y="184" width="54" height="102" rx="10" stroke-width="3.5"/>
-        </svg>
-      </div>
-      <div data-mode="ai" class="hero-stage-art swap" aria-hidden="true" hidden>
-        <svg viewBox="0 0 420 340" stroke-width="4.2">
-          <path d="M242 46C302 52 346 96 352 156C312 180 268 192 224 188L210 124C208 82 220 58 242 46Z"/>
-          <path d="M218 144L152 124L124 158L190 182"/>
-          <path d="M238 188L258 254L224 282L200 216"/>
-          <circle cx="284" cy="114" r="18"/>
-          <path d="M180 204C152 214 130 236 120 264C148 254 170 232 180 204Z"/>
-          <path d="M66 276L108 234M62 218L90 190M132 284L160 256" stroke-dasharray="8 8" stroke-width="3.5"/>
-        </svg>
-      </div>
       <div class="arch"></div>
       <img src="img/portrait.png" width="960" height="792" alt="Євген Чернов">
       <div data-mode="site" class="swap">
@@ -2777,6 +2733,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
 </script>
 <style>
 /* ================= Ефекти сторінки: поява при прокрутці, глибина, паралакс (стиль і кольори ті самі) ================= */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
 html{overflow-x:hidden}
 .fx-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p, 0));pointer-events:none}
 .top{position:sticky;top:0;z-index:45;isolation:isolate;transition:padding .3s}
@@ -2790,6 +2747,14 @@ html{overflow-x:hidden}
 .fx-bg .fx-blob{position:absolute;border-radius:50%;filter:blur(64px);opacity:.75;will-change:transform}
 .fx-bg .b1{width:420px;height:420px;background:var(--accent-soft);right:calc(50% - 560px);top:16%}
 .fx-bg .b2{width:240px;height:240px;background:rgba(242,193,46,.22);right:calc(50% - 160px);top:60%}
+/* велика контурна цифра послуги на фоні, як «25%» на сторінці партнерів */
+.fx-ghost{position:absolute;right:-2%;top:-6px;will-change:transform}
+.fx-ghost span{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(150px, 25vw, 350px);line-height:1;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--line);user-select:none}
+.fx-ghost span.long{font-size:clamp(110px, 19vw, 270px);padding-top:.12em}
+.fx-ghost span.swap{animation:ghostIn 1s var(--ease) both}
+@keyframes ghostIn{from{opacity:0;transform:translate3d(40px,0,0) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:900px){ .fx-ghost{right:-6%;top:-14px} .fx-ghost span{font-size:clamp(120px, 34vw, 230px)} .fx-ghost span.long{font-size:clamp(90px, 25vw, 170px)} }
+@media (prefers-reduced-motion: reduce){ .fx-ghost span.swap{animation:none} }
 .fx-marquee{position:relative;margin:28px -16px 0;padding:18px 0;border-top:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)}
 .fx-mq{display:flex;gap:12px;width:max-content;animation:fxMq 46s linear infinite}
 .fx-mq.rev{animation-direction:reverse;animation-duration:54s;margin-top:12px}
@@ -2802,17 +2767,21 @@ html{overflow-x:hidden}
 .fx-on .fx.fx-in{opacity:1;transform:none}
 .fx-on .hero h1 .fxw{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);filter:blur(6px);transition:opacity .6s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1), filter .6s;transition-delay:calc(var(--i) * 55ms)}
 .fx-on .hero h1.fx-go .fxw{opacity:1;transform:none;filter:none}
-.portrait .chip{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
-.portrait > img,.portrait .arch{transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.fx-on .hero h1 em{background:linear-gradient(var(--signal), var(--signal)) 0 88% / 0% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s var(--ease) .75s}
+.fx-on .hero h1.fx-go em{background-size:100% .3em}
 .fx-on .portrait .arch{animation:fxArch 1.1s cubic-bezier(.2,.8,.2,1) both}
 .fx-on .portrait > img{animation:fxRise 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
-@keyframes fxArch{from{transform:scaleY(.6);transform-origin:50% 100%;opacity:0}to{transform:none;opacity:1}}
+.fx-on .portrait .arch{transform-origin:50% 100%}
+@keyframes fxArch{from{transform:scaleY(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes fxRise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 .fx-spot{position:relative;overflow:hidden}
-.fx-spot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(35,64,200,.09), transparent 60%);opacity:0;transition:opacity .3s;z-index:0}
-:root[data-theme="dark"] .fx-spot::after{background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(140,157,255,.12), transparent 60%)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fx-spot::after{background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(140,157,255,.12), transparent 60%)} }
-.fx-spot:hover::after{opacity:1}
+.fx-spot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(35,64,200,.09), transparent 60%);opacity:0;transition:opacity .3s;z-index:0}
+:root[data-theme="dark"] .fx-spot::before{background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(140,157,255,.12), transparent 60%)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fx-spot::before{background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(140,157,255,.12), transparent 60%)} }
+.fx-spot:hover::before{opacity:1}
+.rv-card::after,.xcard::after{transition:transform .7s var(--ease), opacity .4s}
+.rv-card:hover::after,.xcard:hover::after{transform:scale(1.4);opacity:.85}
+.xcard::after{background:color-mix(in srgb, var(--accent) 24%, transparent)}
 .fx-on .plan,.fx-on .ai-card,.fx-on .crm-fact,.fx-on .metric{transition:opacity .75s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .3s}
 .fx-on .plan.fx-in:hover,.fx-on .ai-card.fx-in:hover,.fx-on .crm-fact.fx-in:hover{transform:translateY(-5px);box-shadow:0 26px 44px -32px rgba(20,28,24,.55)}
 .fx-tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;will-change:transform}
@@ -2834,8 +2803,12 @@ html{overflow-x:hidden}
   /* фон героя і бігучий рядок */
   if (hero){
     var bg = document.createElement('div'); bg.className = 'fx-bg'; bg.setAttribute('aria-hidden', 'true');
-    bg.innerHTML = '<div class="fx-dots"></div><div class="fx-blob b1" data-fxs="-.1" data-fxd="16"></div><div class="fx-blob b2" data-fxs=".07" data-fxd="-12"></div>';
+    bg.innerHTML = '<div class="fx-dots"></div><div class="fx-blob b1" data-fxs="-.1" data-fxd="16"></div><div class="fx-blob b2" data-fxs=".07" data-fxd="-12"></div>' +
+      '<div class="fx-ghost" data-fxs=".2" data-fxd="-10"><span data-mode="site">40+</span><span data-mode="ads" class="long">2,46$</span><span data-mode="ai">24/7</span></div>';
     hero.insertBefore(bg, hero.firstChild);
+    /* показуємо цифру поточної послуги; далі перемикає setMode */
+    var curBtn = document.querySelector('[data-set][aria-pressed="true"]'), cur = curBtn ? curBtn.getAttribute('data-set') : 'site';
+    $q('.fx-ghost [data-mode]', bg).forEach(function(n){ n.hidden = n.getAttribute('data-mode') !== cur; });
     var mq = document.createElement('div'); mq.className = 'fx-marquee'; mq.setAttribute('aria-label', 'Інструменти і платформи');
     var I = {
       tg: '<svg viewBox="0 0 24 24" fill="none" stroke="#229ED9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
@@ -2946,14 +2919,19 @@ html{overflow-x:hidden}
   });
   if (!FINE) return;
   /* глибина героя від курсора */
-  var chips = $q('.portrait .chip'), img = document.querySelector('.portrait > img'), arch = document.querySelector('.portrait .arch'), portraitBox = document.querySelector('.portrait');
+  var chips = $q('.portrait .chip'), img = document.querySelector('.portrait > img'), arch = document.querySelector('.portrait .arch');
+  var tx = 0, ty = 0, raf = 0;
+  function depth(){
+    mx += (tx - mx) * .09; my += (ty - my) * .09;
+    chips.forEach(function(c, i){ var d = i % 2 ? -22 : 26; c.style.translate = (mx * d).toFixed(2) + 'px ' + (my * d).toFixed(2) + 'px'; });
+    if (img) img.style.translate = (mx * -8).toFixed(2) + 'px ' + (my * -5).toFixed(2) + 'px';
+    if (arch) arch.style.translate = (mx * 10).toFixed(2) + 'px ' + (my * 6).toFixed(2) + 'px';
+    onScroll();
+    raf = Math.abs(tx - mx) + Math.abs(ty - my) > .0005 ? requestAnimationFrame(depth) : 0;
+  }
   addEventListener('pointermove', function(e){
-    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
-    chips.forEach(function(c, i){ var d = i % 2 ? -22 : 26; c.style.translate = (mx * d) + 'px ' + (my * d) + 'px'; });
-    if (img) img.style.translate = (mx * -8) + 'px ' + (my * -5) + 'px';
-    if (arch) arch.style.translate = (mx * 10) + 'px ' + (my * 6) + 'px';
-    if (portraitBox){ portraitBox.style.setProperty('--pmx', mx.toFixed(3)); portraitBox.style.setProperty('--pmy', my.toFixed(3)); }
-    if (!tick){ tick = true; requestAnimationFrame(onScroll); }
+    tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(depth);
   }, {passive: true});
   /* 3D-нахил скриншотів кейсів */
   $q('#works .desk, #works .phones, .crm-show .desk, .combo').forEach(function(c){
