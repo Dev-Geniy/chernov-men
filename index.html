@@ -2796,11 +2796,12 @@ html{overflow-x:hidden}
 .fx-bg .b2{width:240px;height:240px;background:rgba(242,193,46,.22);right:calc(50% - 160px);top:60%}
 /* велика контурна цифра послуги на фоні, як «25%» на сторінці партнерів */
 .fx-ghost{position:absolute;right:-2%;top:-6px;will-change:transform}
-.fx-ghost span{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(150px, 25vw, 350px);line-height:1;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--line);user-select:none}
-.fx-ghost span.long{font-size:clamp(110px, 19vw, 270px);padding-top:.12em}
+.fx-ghost span{display:block;user-select:none}
+.fx-ghost svg{display:block;width:clamp(560px, 82vw, 1160px);height:auto;overflow:visible}
+.fx-ghost text{font-family:var(--f-display);font-weight:700;letter-spacing:-.04em;fill:none;stroke:var(--line);stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .fx-ghost span.swap{animation:ghostIn 1s var(--ease) both}
 @keyframes ghostIn{from{opacity:0;transform:translate3d(40px,0,0) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@media (max-width:900px){ .fx-ghost{right:-6%;top:-14px} .fx-ghost span{font-size:clamp(120px, 34vw, 230px)} .fx-ghost span.long{font-size:clamp(90px, 25vw, 170px)} }
+@media (max-width:900px){ .fx-ghost{right:-6%;top:-14px} .fx-ghost svg{width:clamp(380px, 112vw, 760px)} }
 @media (prefers-reduced-motion: reduce){ .fx-ghost span.swap{animation:none} }
 .fx-marquee{position:relative;margin:28px -16px 0;padding:18px 0;border-top:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)}
 .fx-mq{display:flex;gap:12px;width:max-content;animation:fxMq 46s linear infinite}
@@ -2850,8 +2851,10 @@ html{overflow-x:hidden}
   /* фон героя і бігучий рядок */
   if (hero){
     var bg = document.createElement('div'); bg.className = 'fx-bg'; bg.setAttribute('aria-hidden', 'true');
+    /* цифра як SVG: декор не рахується Google як головний елемент екрана (LCP) */
+    function ghostSvg(mode, txt, fs){ return '<span data-mode="' + mode + '"><svg viewBox="0 0 1000 320" preserveAspectRatio="xMaxYMin meet"><text x="1000" y="' + Math.round(fs * .86 + 10) + '" text-anchor="end" font-size="' + fs + '">' + txt + '</text></svg></span>'; }
     bg.innerHTML = '<div class="fx-dots"></div><div class="fx-blob b1" data-fxs="-.1" data-fxd="16"></div><div class="fx-blob b2" data-fxs=".07" data-fxd="-12"></div>' +
-      '<div class="fx-ghost" data-fxs=".2" data-fxd="-10"><span data-mode="site">40+</span><span data-mode="ads" class="long">2,46$</span><span data-mode="ai">24/7</span></div>';
+      '<div class="fx-ghost" data-fxs=".2" data-fxd="-10">' + ghostSvg('site', '40+', 300) + ghostSvg('ads', '2,46$', 205) + ghostSvg('ai', '24/7', 270) + '</div>';
     hero.insertBefore(bg, hero.firstChild);
     /* показуємо цифру поточної послуги; далі перемикає setMode */
     var curBtn = document.querySelector('[data-set][aria-pressed="true"]'), cur = curBtn ? curBtn.getAttribute('data-set') : 'site';
