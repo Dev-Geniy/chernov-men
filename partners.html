@@ -207,6 +207,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .res .year{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08)}
 .res .year b{font-family:var(--f-display);font-size:20px;font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.calc-ask{display:grid;gap:4px;padding:12px 14px;border-radius:14px;border:1.5px dashed currentColor;font-size:13.5px;line-height:1.45}
+.calc-ask b{font-size:14.5px}
+.calc-ask span{opacity:.8}
+.calc-ask a{font-weight:700;color:inherit;justify-self:start}
 .bars li{display:grid;grid-template-columns:minmax(0, 1fr) auto;gap:4px 10px;font-size:13.5px}
 .bars li i{grid-column:1/-1;height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
 .bars li i::before{content:"";display:block;height:100%;width:var(--w, 0%);background:var(--signal);border-radius:inherit;transition:width .8s var(--ease)}
@@ -971,6 +975,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
           <div><small>Ваша винагорода на місяць, до</small><div class="sum" id="calcSum">—</div><div class="permo" id="calcPer"></div></div>
           <div class="year"><span>За рік у такому темпі</span><b id="calcYear">—</b></div>
           <ul class="bars" id="calcList"></ul>
+          <div class="calc-ask" id="calcAsk" hidden><b>+ Повний комплект</b><span>Лендінг, сайт, CRM і застосунок разом. Ціну рахує менеджер під клієнта, ваші 25% — від погодженої суми.</span><a href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Обговорити з менеджером ↗</a></div>
           <a class="btn primary mag" href="#join" style="align-self:flex-start">Почати заробляти <svg class="ic arr" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -1671,24 +1676,27 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     {n: 'ШІ-помічник', p: [149, 699]},
     {n: 'Мобільний застосунок', p: [500, 999]},
     {n: 'Реклама під ключ', p: [379, 379], m: 1},
-    {n: 'Повний комплект', p: [1249, 1249]},
+    {n: 'Повний комплект', p: null, ask: 1},
     {n: 'Реклама Старт', p: [229, 229], m: 1}
   ];
-  var pick = {2: 1, 6: 1}, qty = 2, shown = {lo: 0, hi: 0};
-  function priceLabel(s){ return (s.p[0] === s.p[1] ? nf(s.p[0]) : nf(s.p[0]) + '–' + nf(s.p[1])) + '$' + (s.m ? '/міс' : ''); }
+  var pick = {0: 1, 2: 1}, qty = 2;
+  function priceLabel(s){ if (s.ask) return 'ціна індивідуально'; return (s.p[0] === s.p[1] ? nf(s.p[0]) : nf(s.p[0]) + '–' + nf(s.p[1])) + '$' + (s.m ? '/міс' : ''); }
   /* винагорода рахується від верхньої межі ціни: 79–199$ → 25% від 199$ */
-  function maxShare(s){ return Math.round(s.p[1] * RATE); }
+  function maxShare(s){ return s.ask ? 0 : Math.round(s.p[1] * RATE); }
   function share(s){ return money(maxShare(s)); }
   SVC.forEach(function(s, i){
     var b = el('button', 'svc'); b.type = 'button'; b.setAttribute('aria-pressed', pick[i] ? 'true' : 'false');
-    b.appendChild(el('b', '', s.n)); b.appendChild(el('small', '', priceLabel(s) + (s.p[0] === s.p[1] ? ' → вам ' : ' → вам до ') + share(s)));
+    b.appendChild(el('b', '', s.n)); b.appendChild(el('small', '', s.ask ? 'ціна індивідуально → обговорити з менеджером' : priceLabel(s) + (s.p[0] === s.p[1] ? ' → вам ' : ' → вам до ') + share(s)));
     b.addEventListener('click', function(){ if (pick[i]) delete pick[i]; else pick[i] = 1; b.setAttribute('aria-pressed', pick[i] ? 'true' : 'false'); calc(); });
     $('svcList').appendChild(b);
   });
-  var shownSum = 0;
+  var shownSum = 0, calcTok = 0;
   function clientsWord(n){ var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? 'клієнт' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'клієнти' : 'клієнтів'; }
   function calc(){
-    var ks = Object.keys(pick).map(Number).sort(function(a, b){ return a - b; }), ul = $('calcList'); ul.textContent = '';
+    var all = Object.keys(pick).map(Number).sort(function(a, b){ return a - b; }), ul = $('calcList'); ul.textContent = '';
+    var ks = all.filter(function(i){ return !SVC[i].ask; }), askOn = all.some(function(i){ return SVC[i].ask; });
+    $('calcAsk').hidden = !askOn;
+    calcTok++;
     var perClient = 0, maxRow = 1;
     ks.forEach(function(i){ perClient += maxShare(SVC[i]); maxRow = Math.max(maxRow, maxShare(SVC[i])); });
     ks.forEach(function(i){
@@ -1696,10 +1704,10 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       var bar = el('i'); li.appendChild(bar); ul.appendChild(li);
       requestAnimationFrame(function(){ bar.style.setProperty('--w', (maxShare(s) / maxRow * 100) + '%'); });
     });
-    if (!ks.length){ $('calcSum').textContent = '0$'; $('calcYear').textContent = '0$'; $('calcPer').textContent = 'Оберіть послуги, які потрібні вашим клієнтам'; shownSum = 0; return; }
+    if (!ks.length){ $('calcSum').textContent = askOn ? 'Індивідуально' : '0$'; $('calcYear').textContent = askOn ? '—' : '0$'; $('calcPer').textContent = askOn ? 'Повний комплект рахує менеджер під клієнта' : 'Оберіть послуги, які потрібні вашим клієнтам'; shownSum = 0; return; }
     var total = perClient * qty, from = shownSum; shownSum = total;
     if (RM) $('calcSum').textContent = money(total);
-    else { var t0 = null; (function st(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3); $('calcSum').textContent = money(from + (total - from) * e); if (p < 1) requestAnimationFrame(st); })(performance.now()); }
+    else { var t0 = null, tok = calcTok; (function st(t){ if (tok !== calcTok) return; if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - p, 3); $('calcSum').textContent = money(from + (total - from) * e); if (p < 1) requestAnimationFrame(st); })(performance.now()); }
     $('calcYear').textContent = money(total * 12);
     $('calcPer').textContent = qty + ' ' + clientsWord(qty) + ' × до ' + money(perClient) + ' з кожного' + (ks.length > 1 ? ', якщо кожен замовить усі обрані послуги' : '');
   }
