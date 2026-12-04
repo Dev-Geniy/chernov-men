@@ -49,12 +49,13 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
 .meta{color:var(--muted);font-size:13.5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .tag.free{background:var(--signal);color:var(--signal-ink);border-color:transparent}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s var(--ease), border-color .2s}
 .btn:hover{border-color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.acts .btn{padding:9px 16px;font-size:14.5px}
+.acts .btn{padding:9px 14px;font-size:14.5px}
+.acts .dl{grid-column:1 / -1}
 .card.soon{background:transparent;border-style:dashed}
 .card.soon:hover{transform:none;border-color:var(--line)}
 .card.soon .hd{background:transparent}
@@ -84,11 +85,11 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
 
   <section class="grid" aria-label="Каталог сервісів">
     <article class="card">
-      <div class="hd"><img class="logo" src="img/svc-mono.png" alt="" width="48" height="48"><div><h2>mono</h2><span class="tag free">Безкоштовно</span></div></div>
+      <div class="hd"><img class="logo" src="img/svc-mono.png" alt="" width="48" height="48"><div><h2>MonoPen</h2><span class="tag free">Безкоштовно</span></div></div>
       <div class="bd">
         <p>Редактор одного HTML-файла з ШІ: код і результат поруч, перевірка без ШІ.</p>
         <span class="meta">Браузер · Windows · Linux</span>
-        <div class="acts"><a class="btn primary" id="monoOpen" href="mono-pen.html">Відкрити →</a><a class="btn" href="https://github.com/Dev-Geniy/mono-pen/releases" target="_blank" rel="noopener">Для ПК</a></div>
+        <div class="acts"><a class="btn primary" href="mono-pen.html" id="monoOpen">Відкрити →</a><a class="btn" href="https://dev-geniy.github.io/mono-pen/landing/" target="_blank" rel="noopener">Про сервіс</a><a class="btn dl" href="https://github.com/Dev-Geniy/mono-pen/releases/download/v2.3.1/MonoPen-setup-2.3.1.exe" rel="noopener">↓ Завантажити для Windows</a></div>
       </div>
     </article>
     <article class="card">
@@ -96,15 +97,15 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
       <div class="bd">
         <p>Вставте посилання на сайт і отримайте додаток для Android, Windows, Linux і macOS.</p>
         <span class="meta">Збірка у вашому GitHub</span>
-        <div class="acts"><a class="btn primary" href="blocko-app.html">Відкрити →</a><a class="btn" href="https://dev-geniy.github.io/blocko-app/landing/" target="_blank" rel="noopener">Про проєкт</a></div>
+        <div class="acts"><a class="btn primary" href="blocko-app.html">Відкрити →</a><a class="btn" href="https://dev-geniy.github.io/blocko-app/landing/" target="_blank" rel="noopener">Про сервіс</a><a class="btn dl" href="https://github.com/Dev-Geniy/blocko-app/releases/download/v1.2.0/BlockoApp-setup-1.2.0.exe" rel="noopener">↓ Завантажити для Windows</a></div>
       </div>
     </article>
     <article class="card">
-      <div class="hd"><img class="logo" src="img/svc-blocko.svg" alt="" width="48" height="48"><div><h2>Blocko</h2><span class="tag free">Безкоштовно</span></div></div>
+      <div class="hd"><img class="logo" src="img/svc-blocko.svg" alt="" width="48" height="48"><div><h2>BlockoPro</h2><span class="tag free">Безкоштовно</span></div></div>
       <div class="bd">
         <p>Канбан-дошки для проєктів: колонки, картки, чек-листи, спільна робота за посиланням.</p>
         <span class="meta">Браузер · вхід через Google</span>
-        <div class="acts"><a class="btn primary" href="blocko-cloud.html">Відкрити →</a><a class="btn" href="https://blocko.cloud/" target="_blank" rel="noopener">Нова вкладка</a></div>
+        <div class="acts"><a class="btn primary" href="blocko-cloud.html">Відкрити →</a><a class="btn" href="https://blocko.cloud/" target="_blank" rel="noopener">Про сервіс</a><a class="btn dl" href="https://github.com/Dev-Geniy/blocko/releases/latest/download/Blocko-Setup.exe" rel="noopener">↓ Завантажити для Windows</a></div>
       </div>
     </article>
     <article class="card soon">
