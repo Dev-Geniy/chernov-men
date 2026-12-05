@@ -825,6 +825,19 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--accent);text-decoration:underline}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.foot > span{grid-column:1}
+.foot nav{grid-column:1}
+.wcb{grid-column:2;grid-row:1 / span 2;position:relative;isolation:isolate;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;width:272px;margin-right:64px;padding:12px 20px 12px 12px;color:#fff!important;text-decoration:none!important;transition:transform .25s var(--ease)}
+.wcb:hover{transform:translateY(-2px) rotate(-.6deg)}
+.wcb > svg.s{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wcb .g{position:relative;grid-row:1 / span 2;width:44px;height:44px;display:grid;place-items:center;font:700 22px/1 var(--f-display, sans-serif);color:#0B0B6E}
+.wcb .g svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wcb b{font-size:13.5px;line-height:1.25;color:#fff}
+.wcb small{font-size:11.5px;line-height:1.3;color:#E3E6FF}
+.wcb i{grid-column:1 / -1;position:relative;display:block;height:7px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,#2BEFC0,#5CF86E 20%,#C9F23A 40%,#F6E30A 58%,#F7A70B 74%,#F7600B 86%,#F01818)}
+.wcb i::after{content:"";position:absolute;left:21%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0B0B6E}
+@media (max-width:760px){.foot{grid-template-columns:1fr}.wcb{grid-column:1;grid-row:auto;margin:6px 0 0}}
 
 @media (max-width:900px){
   .hero,.contact{grid-template-columns:1fr}
@@ -1891,12 +1904,20 @@ textarea.ob-input{min-height:130px;resize:vertical}
     <nav aria-label="Додаткові посилання">
       <a href="blog.html">Блог</a>
       <a href="tools.html">Безкоштовні сервіси</a>
+      <a href="carbon.html">Екологічність сайту</a>
       <a href="bio.html">Про мене</a>
       <a href="partners.html">Партнерам</a>
       <a href="privacy.html">Політика конфіденційності</a>
       <a href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Telegram</a>
       <a href="https://www.linkedin.com/in/dev-geniy" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
+    <a class="wcb" href="carbon.html" aria-label="Вуглецевий рейтинг сайту A: чистіший, ніж 87% вебсторінок. Детальніше">
+      <svg class="s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#1717D1" d="M2.4 5.2C16 2.6 31 4.6 47 3.1S80 1.6 97.2 3.4C98.8 22 96.9 41 98.1 60S99.2 88 97 96.4C80 98.4 63 96.2 47 97.7S17 99 3.1 96.9C1.2 78 3.6 59 2.2 40S1.4 15 2.4 5.2Z"/></svg>
+      <span class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#5CF86E" d="M50 4C70 3 93 16 96 41c3 24-9 48-33 54-25 7-52-2-58-27C-1 44 7 21 23 11 31 6 40 4 50 4Z"/></svg>A</span>
+      <b>Цей сайт рейтингу «A»</b>
+      <small>Чистіший, ніж 87% усіх вебсторінок у світі</small>
+      <i aria-hidden="true"></i>
+    </a>
   </footer>
 </div>
 
