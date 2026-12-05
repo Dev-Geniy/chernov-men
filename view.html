@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Відкрито на chernov.men · Євген Чернов</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="img/face.png">
+<link rel="canonical" href="https://chernov.men/learn.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600&display=swap">
+<style>
+:root{--bar:#F3F4F1;--ink:#141C18;--muted:#5C6660;--line:#D9DED9;--accent:#2340C8;--signal:#F2C12E;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bar:#0F1412;--ink:#E7ECE9;--muted:#9BA6A0;--line:#2A3430;--accent:#8C9DFF;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:500 15px/1.4 "Golos Text",system-ui,sans-serif}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);font-weight:600;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar .t{color:var(--muted);margin-right:auto}
+.bar .t b{color:var(--ink)}
+.bar .cta{background:var(--signal);color:#2B2200;padding:6px 14px;border-radius:999px}
+.bar .cta:hover{text-decoration:none;filter:brightness(1.05)}
+.frame{position:relative;flex:1;min-height:0}
+.fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:1}
+@media (max-width:560px){.bar .t span{display:none}}
+</style>
+</head>
+<body>
+<h1 id="h1">Ресурс</h1>
+<header class="bar">
+  <a id="back" href="learn.html">← Назад</a>
+  <span class="t"><b id="name">…</b> <span id="note"></span></span>
+  <a id="full" href="learn.html" target="_blank" rel="noopener">Відкрити на їхньому сайті ↗</a>
+  <a class="cta" href="index.html#lead">Потрібен свій сайт?</a>
+</header>
+<div class="frame">
+  <div class="fb"><p>Завантажую…<br>Якщо сторінка не з'явилася, <a id="fbLink" href="learn.html" target="_blank" rel="noopener">відкрийте її в новій вкладці</a>.</p></div>
+</div>
+<script>
+(function () {
+  // Тільки сайти, які дозволяють показ у рамці (перевірено 6.12.2026). Довільні адреси не відкриваються.
+  var L = { href: 'learn.html', text: '← Усі ресурси' }, C = { href: 'carbon.html', text: '← Екологічність сайту' };
+  var S = {
+    'rs-school':  [L, 'RS School', 'курси від спільноти The Rolling Scopes', 'https://rs.school/'],
+    'code-org':   [L, 'Code.org', 'програмування для школярів', 'https://code.org/uk'],
+    'kottans':    [L, 'Kottans', 'українська спільнота, курси Front-end і Back-end', 'https://kottans.org/'],
+    'diia':       [L, 'Дія.Освіта', 'державна платформа освітніх серіалів', 'https://osvita.diia.gov.ua/'],
+    'git':        [L, 'Learn Git Branching', 'інтерактивний тренажер Git', 'https://learngitbranching.js.org/?locale=uk'],
+    'froggy':     [L, 'Flexbox Froggy', 'гра для вивчення CSS Flexbox', 'https://flexboxfroggy.com/#uk'],
+    'garden':     [L, 'Grid Garden', 'гра для вивчення CSS Grid', 'https://cssgridgarden.com/#uk'],
+    'wc-report':  [C, 'Website Carbon', 'звіт для chernov.men', 'https://www.websitecarbon.com/website/chernov-men/'],
+    'wc-check':   [C, 'Website Carbon', 'калькулятор вуглецевого сліду', 'https://www.websitecarbon.com/'],
+    'wc-how':     [C, 'Website Carbon', 'як працює розрахунок', 'https://www.websitecarbon.com/how-does-it-work/'],
+    'wc-faq':     [C, 'Website Carbon', 'питання й відповіді', 'https://www.websitecarbon.com/faq/']
+  };
+  var key = new URLSearchParams(location.search).get('s'), s = S[key];
+  if (!s) { location.replace('learn.html'); return; }
+  document.title = s[1] + ' · ' + s[2] + ' · chernov.men';
+  document.getElementById('h1').textContent = s[1] + ': ' + s[2];
+  document.getElementById('name').textContent = s[1];
+  document.getElementById('note').textContent = '· ' + s[2];
+  var back = document.getElementById('back'); back.href = s[0].href; back.textContent = s[0].text;
+  document.getElementById('full').href = s[3];
+  document.getElementById('fbLink').href = s[3];
+  var f = document.createElement('iframe');
+  f.src = s[3]; f.title = s[1]; f.allow = 'fullscreen; clipboard-write'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.querySelector('.frame').appendChild(f);
+})();
+</script>
+</body>
+</html>

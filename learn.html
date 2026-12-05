@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Де вчитися програмуванню: школи, курси й тренажери · Євген Чернов</title>
+<meta name="description" content="Добірка перевірених шкіл і тренажерів для навчання програмуванню: RS School, freeCodeCamp, The Odin Project, Prometheus, Kottans, Code.org та інші. Кому підходить і що дає кожна.">
+<link rel="icon" href="img/face.png">
+<link rel="canonical" href="https://chernov.men/learn.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Де вчитися програмуванню: перевірені школи й тренажери">
+<meta property="og:description" content="Кому підходить і що дає кожна школа: від ігор для дітей до програм, після яких шукають першу роботу.">
+<meta property="og:url" content="https://chernov.men/learn.html">
+<meta property="og:image" content="https://chernov.men/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F4F1; --surface:#FFFFFF; --sunken:#E9ECE7; --ink:#141C18; --muted:#5C6660; --line:#D9DED9;
+  --accent:#2340C8; --accent-ink:#FFFFFF; --accent-soft:#E2E7FB; --signal:#F2C12E; --signal-ink:#2B2200;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#0F1412; --surface:#18201C; --sunken:#131A17; --ink:#E7ECE9; --muted:#9BA6A0; --line:#2A3430;
+  --accent:#8C9DFF; --accent-ink:#0F1412; --accent-soft:#1E2749; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding:max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.back{display:block;width:max-content;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:26px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-family:var(--f-display);font-size:clamp(28px, 5.4vw, 48px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--signal) 62% 92%, transparent 92%)}
+.lead{max-width:640px;color:var(--muted);font-size:18px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;align-items:stretch}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s var(--ease), border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hd{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--sunken)}
+.logo{width:48px;height:48px;border-radius:12px;flex:none;display:block;object-fit:cover}
+.hd h2{font-family:var(--f-display);font-size:19px;line-height:1.2;margin:0 0 6px}
+.bd{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1}
+.bd p{margin:0;font-size:15.5px;line-height:1.55}
+.meta{color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.tag.free{background:var(--signal);color:var(--signal-ink);border-color:transparent}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s var(--ease), border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.acts .btn{padding:9px 14px;font-size:14.5px}
+.card.soon{background:transparent;border-style:dashed}
+.card.soon:hover{transform:none;border-color:var(--line)}
+.card.soon .hd{background:transparent}
+.card.soon .logo{display:grid;place-items:center;background:var(--sunken);color:var(--muted);font-family:var(--f-display);font-size:16px}
+.card.soon .bd p{color:var(--muted)}
+.cta{margin-top:44px;display:grid;grid-template-columns:minmax(0, 1.4fr) auto;gap:18px 28px;align-items:center;padding:28px 30px;border-radius:22px;background:var(--ink);color:var(--bg)}
+.cta h2{font-family:var(--f-display);font-size:clamp(19px, 3vw, 24px);line-height:1.25;margin:0 0 6px}
+.cta p{margin:0;opacity:.8}
+.cta .btn{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.foot{margin-top:40px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
+.foot a{color:var(--muted)}
+@media (max-width:920px){.grid{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .cta .btn{justify-self:start}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+.logo.mono{display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:16px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.grp{margin-top:52px}
+.grp h2{font-family:var(--f-display);font-size:clamp(20px,3vw,26px);line-height:1.25;margin:0 0 6px}
+.grp > p{color:var(--muted);margin:0 0 20px;max-width:680px}
+.who{font-size:14px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:600}
+.acts.one{grid-template-columns:1fr}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.path div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;counter-increment:s}
+.path div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;margin-bottom:10px}
+.path h3{margin:0 0 4px;font-size:17px}
+.path p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){.path{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Де вчитися програмуванню","url":"https://chernov.men/learn.html","inLanguage":"uk","isPartOf":{"@id":"https://chernov.men/#web"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code.org","url":"https://code.org/uk"},{"@type":"ListItem","position":2,"name":"Scratch","url":"https://scratch.mit.edu/"},{"@type":"ListItem","position":3,"name":"Flexbox Froggy","url":"https://flexboxfroggy.com/#uk"},{"@type":"ListItem","position":4,"name":"Grid Garden","url":"https://cssgridgarden.com/#uk"},{"@type":"ListItem","position":5,"name":"Learn Git Branching","url":"https://learngitbranching.js.org/?locale=uk"},{"@type":"ListItem","position":6,"name":"RS School","url":"https://rs.school/"},{"@type":"ListItem","position":7,"name":"freeCodeCamp","url":"https://www.freecodecamp.org/"},{"@type":"ListItem","position":8,"name":"The Odin Project","url":"https://www.theodinproject.com/"},{"@type":"ListItem","position":9,"name":"MetaLamp","url":"https://metalamp.io/education"},{"@type":"ListItem","position":10,"name":"Kottans","url":"https://kottans.org/"},{"@type":"ListItem","position":11,"name":"Prometheus","url":"https://prometheus.org.ua/"},{"@type":"ListItem","position":12,"name":"Дія.Освіта","url":"https://osvita.diia.gov.ua/"},{"@type":"ListItem","position":13,"name":"MDN Web Docs","url":"https://developer.mozilla.org/uk/"},{"@type":"ListItem","position":14,"name":"javascript.info","url":"https://uk.javascript.info/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://chernov.men/"},{"@type":"ListItem","position":2,"name":"Навчання програмуванню","item":"https://chernov.men/learn.html"}]}]}</script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← На головну</a>
+  <span class="eyebrow">Навчання</span>
+  <h1>Як навчитися <em>програмувати</em>: перевірені школи й тренажери</h1>
+  <p class="lead">Школи, курси й тренажери, які варто знати кожному, хто починає. Для кожного пишу, кому він підходить і що дає. Частина відкривається просто тут, без переходу на інші сайти.</p>
+
+  <div class="path" aria-label="Як обрати">
+    <div><h3>Спробуйте</h3><p>Пройдіть 2–3 ігри з першого розділу. Якщо цікаво, рухайтесь далі.</p></div>
+    <div><h3>Оберіть програму</h3><p>Одна школа з практикою краще за десять курсів, кинутих на половині.</p></div>
+    <div><h3>Робіть проєкти</h3><p>Роботодавця переконує портфоліо, а не сертифікати. Робіть свої сайти й застосунки з першого місяця.</p></div>
+  </div>
+
+  <section class="grp" aria-labelledby="g-start">
+    <h2 id="g-start">Спробувати й зрозуміти, чи це ваше</h2>
+    <p>Короткі ігри й уроки, після яких стає ясно, чи подобається вам програмування. Підходять і дітям, і дорослим.</p>
+    <div class="grid">
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#6D3FC0" aria-hidden="true">C</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Code.org</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Уроки-ігри</span></div></div></div>
+      <div class="bd">
+        <p>Короткі уроки-ігри, де програму складають із блоків. За годину видно, як працюють цикли, умови й логіка, без жодного налаштування.</p>
+        <span class="who"><b>Кому:</b> дітям, школярам і тим, хто ніколи не писав код</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=code-org">Відкрити тут →</a><a class="btn" href="https://code.org/uk" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#F6A21B" aria-hidden="true">S</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Scratch</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Візуальна мова</span></div></div></div>
+      <div class="bd">
+        <p>Візуальна мова від MIT: діти створюють власні ігри й анімації, перетягуючи блоки, і діляться ними з мільйонною спільнотою.</p>
+        <span class="who"><b>Кому:</b> дітям 8–16 років і батькам</span>
+        <div class="acts one"><a class="btn primary" href="https://scratch.mit.edu/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#3BA55C" aria-hidden="true">FF</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Flexbox Froggy</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Гра · 24 рівні</span></div></div></div>
+      <div class="bd">
+        <p>Розставляєте жабок на лататтях за допомогою CSS. За пів години Flexbox, з яким плутаються навіть досвідчені, стає зрозумілим.</p>
+        <span class="who"><b>Кому:</b> усім, хто почав вчити верстку</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=froggy">Відкрити тут →</a><a class="btn" href="https://flexboxfroggy.com/#uk" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#7A5A2B" aria-hidden="true">GG</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Grid Garden</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Гра · 28 рівнів</span></div></div></div>
+      <div class="bd">
+        <p>Поливаєте город за допомогою CSS Grid. Найшвидший спосіб звикнути до сіток, якими будують сучасні макети.</p>
+        <span class="who"><b>Кому:</b> тим, хто вже знає основи CSS</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=garden">Відкрити тут →</a><a class="btn" href="https://cssgridgarden.com/#uk" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#2F5FD0" aria-hidden="true">Git</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Learn Git Branching</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Тренажер</span></div></div></div>
+      <div class="bd">
+        <p>Бачите дерево комітів і те, як його змінює кожна команда Git. Після цього тренажера робота з гілками перестає лякати.</p>
+        <span class="who"><b>Кому:</b> усім, хто боїться гілок і rebase</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=git">Відкрити тут →</a><a class="btn" href="https://learngitbranching.js.org/?locale=uk" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="grp" aria-labelledby="g-career">
+    <h2 id="g-career">Вивчити професію з нуля</h2>
+    <p>Програми з практикою, перевіркою робіт і спільнотою. Тут ви не просто дивитеся відео, а робите проєкти, які потім можна показати роботодавцю.</p>
+    <div class="grid">
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#111111" aria-hidden="true">RS</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">RS School</h3><div class="chips"><span class="tag">Онлайн</span><span class="tag">Ментори</span></div></div></div>
+      <div class="bd">
+        <p>Курси JavaScript і Front-end, React, Node.js, AWS від спільноти The Rolling Scopes. Ментори, дедлайни, перевірка робіт і сильна спільнота за принципом «передай далі».</p>
+        <span class="who"><b>Кому:</b> тим, хто готовий вчитися регулярно й за графіком</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=rs-school">Відкрити тут →</a><a class="btn" href="https://rs.school/" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#0A0A23" aria-hidden="true">fCC</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">freeCodeCamp</h3><div class="chips"><span class="tag">Англійською</span><span class="tag">У своєму темпі</span></div></div></div>
+      <div class="bd">
+        <p>Велика інтерактивна програма: верстка, JavaScript, бази даних, Python. Код пишете прямо в браузері, робите проєкти й отримуєте сертифікати. Проєкт неприбуткової організації.</p>
+        <span class="who"><b>Кому:</b> тим, хто хоче вчитися у власному темпі</span>
+        <div class="acts one"><a class="btn primary" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#B54B2A" aria-hidden="true">OP</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">The Odin Project</h3><div class="chips"><span class="tag">Англійською</span><span class="tag">Full-stack</span></div></div></div>
+      <div class="bd">
+        <p>Повна програма від налаштування комп’ютера до власних застосунків на JavaScript або Ruby on Rails. Вчить читати документацію, працювати з Git і доводити проєкти до кінця.</p>
+        <span class="who"><b>Кому:</b> тим, хто хоче працювати як справжній розробник</span>
+        <div class="acts one"><a class="btn primary" href="https://www.theodinproject.com/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#E6553A" aria-hidden="true">ML</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">MetaLamp</h3><div class="chips"><span class="tag">Front-end і Haskell</span><span class="tag">Рев’ю коду</span></div></div></div>
+      <div class="bd">
+        <p>Програма студії MetaLamp: верстка, JavaScript і React, back-end на Haskell. Роботи перевіряють інженери компанії, у фіналі командний проєкт за Scrum. У середньому навчання триває 8 місяців.</p>
+        <span class="who"><b>Кому:</b> тим, хто хоче досвід командної роботи</span>
+        <div class="acts one"><a class="btn primary" href="https://metalamp.io/education" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#F2C12E" aria-hidden="true">K</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Kottans</h3><div class="chips"><span class="tag">Спільнота з України</span><span class="tag">Спільнота</span></div></div></div>
+      <div class="bd">
+        <p>Українська спільнота з курсами Front-end і Back-end: структурований план, практичні завдання й допомога від тих, хто вже працює в ІТ.</p>
+        <span class="who"><b>Кому:</b> тим, кому важлива підтримка українських розробників</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=kottans">Відкрити тут →</a><a class="btn" href="https://kottans.org/" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#E2312D" aria-hidden="true">P</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Prometheus</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Відеокурси</span></div></div></div>
+      <div class="bd">
+        <p>Українська платформа курсів від провідних університетів. Тут є гарвардський CS50 українською: найкращий старт, щоб зрозуміти, як працюють програми й комп’ютери.</p>
+        <span class="who"><b>Кому:</b> тим, хто хоче міцну базу комп’ютерних наук</span>
+        <div class="acts one"><a class="btn primary" href="https://prometheus.org.ua/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#000000" aria-hidden="true">Д</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">Дія.Освіта</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Короткі серіали</span></div></div></div>
+      <div class="bd">
+        <p>Державна платформа з короткими освітніми серіалами, зокрема про ІТ-професії й цифрові навички. Зручно, щоб зорієнтуватися, яка роль вам ближча.</p>
+        <span class="who"><b>Кому:</b> тим, хто ще обирає ІТ-професію</span>
+        <div class="acts"><a class="btn primary" href="view.html?s=diia">Відкрити тут →</a><a class="btn" href="https://osvita.diia.gov.ua/" target="_blank" rel="noopener">Їхній сайт ↗</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="grp" aria-labelledby="g-ref">
+    <h2 id="g-ref">Довідники на кожен день</h2>
+    <p>Сюди повертаються розробники будь-якого рівня, коли треба згадати, як працює властивість чи метод.</p>
+    <div class="grid">
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#1B1B1B" aria-hidden="true">MDN</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">MDN Web Docs</h3><div class="chips"><span class="tag">Частково українською</span><span class="tag">Довідник</span></div></div></div>
+      <div class="bd">
+        <p>Головний довідник веброзробника від Mozilla: опис кожного тегу, властивості й методу з прикладами і таблицями підтримки браузерами.</p>
+        <span class="who"><b>Кому:</b> усім, хто пише HTML, CSS і JavaScript</span>
+        <div class="acts one"><a class="btn primary" href="https://developer.mozilla.org/uk/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="hd"><div class="logo mono" style="background:#E3A400" aria-hidden="true">JS</div><div><h3 style="font-family:var(--f-display);font-size:18px;line-height:1.2;margin:0 0 6px">javascript.info</h3><div class="chips"><span class="tag">Українською</span><span class="tag">Підручник</span></div></div></div>
+      <div class="bd">
+        <p>Сучасний підручник JavaScript від основ до складних тем, із задачами після кожного розділу. Є повний український переклад.</p>
+        <span class="who"><b>Кому:</b> тим, хто вчить JavaScript глибоко</span>
+        <div class="acts one"><a class="btn primary" href="https://uk.javascript.info/" target="_blank" rel="noopener">Перейти на сайт ↗</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <aside class="cta" aria-label="Замовити розробку">
+    <div>
+      <h2>Потрібен сайт, CRM або бот уже зараз?</h2>
+      <p>Поки вчитеся, я можу зробити це під ключ. Перша консультація безкоштовна.</p>
+    </div>
+    <a class="btn" href="index.html#lead">Обговорити проєкт</a>
+  </aside>
+
+  <footer class="foot">
+    <span>© 2026 Євген Чернов</span>
+    <a href="index.html">Послуги</a>
+    <a href="tools.html">Сервіси</a>
+    <a href="blog.html">Блог</a>
+    <a href="privacy.html">Політика конфіденційності</a>
+  </footer>
+</main>
+</body>
+</html>
