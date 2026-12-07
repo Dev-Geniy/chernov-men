@@ -1,0 +1,29 @@
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 10.3pt; line-height: 1.45; color: #1d2a33; margin: 0; }
+h1 { font-size: 21pt; color: #0b5d8c; margin: 0 0 4px; line-height: 1.15; }
+.sub { color: #5a6b77; font-size: 10.5pt; margin-bottom: 14px; }
+h2 { font-size: 14pt; color: #fff; background: #0b5d8c; padding: 6px 10px; border-radius: 4px; margin: 20px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #0b5d8c; margin: 14px 0 5px; border-bottom: 1.5px solid #cfe3ef; padding-bottom: 2px; page-break-after: avoid; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+li { margin: 2px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.3pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #e6f1f8; color: #0b5d8c; text-align: left; padding: 5px 6px; border: 1px solid #c3d9e6; }
+td { padding: 5px 6px; border: 1px solid #d6e2ea; vertical-align: top; }
+.box { border-left: 4px solid #0b5d8c; background: #f2f8fc; padding: 8px 11px; margin: 8px 0; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+.warn { border-left-color: #c0392b; background: #fdf1ef; }
+.ok { border-left-color: #1e8e5a; background: #eef8f2; }
+.script { background: #fbfaf3; border: 1px solid #e7e1c4; border-radius: 4px; padding: 8px 11px; margin: 6px 0 10px; page-break-inside: avoid; }
+.script b.r { color: #0b5d8c; }
+.script b.c { color: #8a5a00; }
+.tag { display:inline-block; background:#0b5d8c; color:#fff; font-size:8pt; padding:1px 6px; border-radius:3px; margin-right:4px; }
+.obj { page-break-inside: avoid; border: 1px solid #d6e2ea; border-radius: 4px; margin: 7px 0; }
+.obj .q { background: #fdf1ef; color: #a93226; font-weight: bold; padding: 5px 9px; }
+.obj .a { padding: 6px 9px; }
+.small { font-size: 8.8pt; color: #5a6b77; }
+.cover { border-bottom: 3px solid #0b5d8c; padding-bottom: 10px; margin-bottom: 12px; }
+.grid2 { display: flex; gap: 10px; } .grid2 > div { flex: 1; }
+.pb { page-break-before: always; }
+.check li { list-style: "☐  "; }
