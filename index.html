@@ -914,7 +914,7 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .faq-cta h2{font-size:clamp(26px, 3.4vw, 38px);line-height:1.15}
 .faq-cta h2 em{font-style:normal;color:var(--accent)}
 .fc-main{grid-area:main;display:grid;justify-items:start;max-width:600px}
-.fc-main > p{color:var(--muted);margin-top:14px;max-width:56ch}
+.fc-main > p{color:var(--muted);margin-top:14px;max-width:48ch}
 .fc-steps{width:100%;list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px;counter-reset:none}
 .fc-steps li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--sunken);font-size:13.5px;line-height:1.4;color:var(--muted)}
 .fc-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--accent);color:var(--accent-ink);font-size:13px}
@@ -925,12 +925,32 @@ section{padding-block:72px;border-top:1px solid var(--line)}
   background:radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--accent) 55%, #fff) 0%, var(--accent) 62%, color-mix(in srgb, var(--accent) 80%, #000) 100%);
   box-shadow:0 30px 60px -30px var(--accent), inset 0 -20px 40px rgba(0,0,0,.12)}
 .fc-me{position:absolute;left:50%;bottom:0;width:64%;z-index:1;height:auto;transform:translateX(-50%);filter:drop-shadow(0 22px 22px rgba(0,0,0,.28))}
-.fc-lap{position:absolute;right:-16%;top:12%;width:44%;z-index:2}
-.fc-lap img{display:block;width:100%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 26px 22px rgba(0,0,0,.32))}
-@media (prefers-reduced-motion: no-preference){ .fc-lap{animation:float 5.5s ease-in-out 1s infinite} }
+.fc-obj{position:absolute;z-index:2;will-change:transform}
+.fc-obj svg{display:block;width:100%;height:auto;overflow:visible}
+.fc-lap{left:-17%;top:38%;width:38%}
+.fc-cup{right:-8%;top:5%;width:25%;filter:drop-shadow(0 20px 16px rgba(0,0,0,.22))}
+.fc-clock{right:-6%;top:63%;width:23%;filter:drop-shadow(0 20px 16px rgba(0,0,0,.25))}
+.fc-lap img{display:block;width:100%;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 26px 22px rgba(0,0,0,.32))}
+@keyframes fcLev1{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(3px,-11px) rotate(-2deg)}65%{transform:translate(-2px,-5px) rotate(1.5deg)}}
+@keyframes fcLev2{0%,100%{transform:translate(0,0) rotate(-6deg)}40%{transform:translate(-4px,-9px) rotate(-1deg)}75%{transform:translate(2px,-14px) rotate(-8deg)}}
+@keyframes fcLev3{0%,100%{transform:translate(0,0) rotate(7deg)}50%{transform:translate(3px,-10px) rotate(2deg)}}
+@keyframes fcSteam{0%{transform:translateY(6px);opacity:0}35%{opacity:.85}100%{transform:translateY(-10px);opacity:0}}
+@keyframes fcSec{to{transform:rotate(360deg)}}
+.fc-cup{transform:rotate(-6deg)}.fc-clock{transform:rotate(7deg)}
+.fc-cup .steam path{transform-box:fill-box;opacity:.7}
+.fc-clock .sec{transform-origin:60px 72px}
+@media (prefers-reduced-motion: no-preference){
+  .fc-lap{animation:fcLev1 6.2s ease-in-out .3s infinite}
+  .fc-cup{animation:fcLev2 7.4s ease-in-out 1.6s infinite}
+  .fc-clock{animation:fcLev3 5.3s ease-in-out .9s infinite}
+  .fc-cup .steam path{animation:fcSteam 2.8s ease-out infinite}
+  .fc-cup .steam path:nth-child(2){animation-delay:.9s}
+  .fc-cup .steam path:nth-child(3){animation-delay:1.8s}
+  .fc-clock .sec{animation:fcSec 12s linear infinite}
+}
 .faq-cta .btn{min-width:min(360px, 100%);font-size:18px;padding:18px 40px}
 .fc-note{color:var(--muted);font-size:12.5px;text-align:center}
-@media (max-width:900px){ .faq-cta{grid-template-columns:1fr;grid-template-areas:"main" "vis" "act";padding:30px 20px;gap:22px} .fc-ghost{top:-40px;font-size:200px} .fc-vis{max-width:300px} .fc-lap{right:-4%;width:38%} .fc-act{margin-top:0} .fc-act,.faq-cta .btn{width:100%} }
+@media (max-width:900px){ .faq-cta{grid-template-columns:1fr;grid-template-areas:"main" "vis" "act";padding:30px 20px;gap:22px} .fc-ghost{top:-40px;font-size:200px} .fc-vis{max-width:290px} .fc-lap{left:-10%;width:40%} .fc-cup{right:-2%;width:23%} .fc-clock{right:-2%;width:21%} .fc-act{margin-top:0} .fc-act,.faq-cta .btn{width:100%} }
 .lead-form .fmt label.fc-flash span{animation:fcFlash 1.4s ease-out}
 @keyframes fcFlash{0%,40%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 12px transparent}}
 @media (prefers-reduced-motion: no-preference){
@@ -2005,7 +2025,47 @@ textarea.ob-input{min-height:130px;resize:vertical}
       <div class="fc-vis" aria-hidden="true">
         <span class="fc-orb"></span>
         <img class="fc-me" src="img/me-seated.webp" width="760" height="1684" alt="" loading="lazy" decoding="async">
-        <span class="fc-lap"><img src="img/laptop-float.webp" width="700" height="461" alt="" loading="lazy" decoding="async"></span>
+        <span class="fc-obj fc-lap"><img src="img/laptop-float.webp" width="700" height="461" alt="" loading="lazy" decoding="async"></span>
+        <span class="fc-obj fc-cup"><svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cupBody" x1="0" x2="1"><stop offset="0" stop-color="#E9ECF2"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F1F3F7"/><stop offset="1" stop-color="#C9CFDA"/></linearGradient>
+            <radialGradient id="cupCoffee" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#C98B55"/><stop offset=".45" stop-color="#8A5530"/><stop offset="1" stop-color="#4A2A16"/></radialGradient>
+            <linearGradient id="cupBand" x1="0" x2="1"><stop offset="0" stop-color="#1B2FA0"/><stop offset=".4" stop-color="#3554E6"/><stop offset="1" stop-color="#1B2FA0"/></linearGradient>
+          </defs>
+          <g class="steam" fill="none" stroke="#9AA7C7" stroke-width="4" stroke-linecap="round">
+            <path d="M44 40c-8-8 8-14 0-24"/><path d="M60 38c-8-9 8-15 0-27"/><path d="M76 40c-8-8 8-14 0-24"/>
+          </g>
+          <path d="M98 66c14 0 18 8 18 16s-6 17-22 18" fill="none" stroke="#D4D9E3" stroke-width="9" stroke-linecap="round"/>
+          <path d="M98 66c14 0 18 8 18 16s-6 17-22 18" fill="none" stroke="#F7F8FB" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 54h80l-6 58c-1 9-8 14-17 14H45c-9 0-16-5-17-14z" fill="url(#cupBody)"/>
+          <path d="M25.5 84h73l-1.6 15H27.1z" fill="url(#cupBand)"/>
+          <ellipse cx="62" cy="54" rx="40" ry="10" fill="#F7F8FB" stroke="#D4D9E3" stroke-width="2"/>
+          <ellipse cx="62" cy="55" rx="34" ry="7" fill="url(#cupCoffee)"/>
+          <ellipse cx="55" cy="54" rx="11" ry="2.6" fill="#E8C49A" opacity=".55"/>
+          <path d="M34 62c2 20 3 34 6 46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        </svg></span>
+        <span class="fc-obj fc-clock"><svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="clkBody" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5D78FF"/><stop offset=".55" stop-color="#2340C8"/><stop offset="1" stop-color="#14238A"/></radialGradient>
+            <radialGradient id="clkBell" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE59A"/><stop offset=".6" stop-color="#F2C12E"/><stop offset="1" stop-color="#B8860B"/></radialGradient>
+            <radialGradient id="clkFace" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F6"/></radialGradient>
+          </defs>
+          <path d="M36 112l-10 14M84 112l10 14" stroke="#14238A" stroke-width="7" stroke-linecap="round"/>
+          <path d="M60 14v8" stroke="#B8860B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M14 40a20 20 0 0 1 30-26z" fill="url(#clkBell)"/>
+          <path d="M106 40a20 20 0 0 0-30-26z" fill="url(#clkBell)"/>
+          <circle cx="60" cy="72" r="46" fill="url(#clkBody)"/>
+          <circle cx="60" cy="72" r="37" fill="url(#clkFace)"/>
+          <g stroke="#1B2FA0" stroke-linecap="round">
+            <path d="M60 39v6M60 99v6M27 72h6M87 72h6" stroke-width="4"/>
+            <path d="M76.5 43.4l-2 3.5M88.6 55.5l-3.5 2M88.6 88.5l-3.5-2M76.5 100.6l-2-3.5M43.5 100.6l2-3.5M31.4 88.5l3.5-2M31.4 55.5l3.5 2M43.5 43.4l2 3.5" stroke-width="2.5" opacity=".6"/>
+          </g>
+          <path d="M60 72L47 63" stroke="#141C18" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 72L78 56" stroke="#141C18" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="sec"><path d="M60 80V44" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/></g>
+          <circle cx="60" cy="72" r="4" fill="#E5484D"/>
+          <path d="M30 52a36 36 0 0 1 22-18" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>
+        </svg></span>
       </div>
       <div class="fc-act">
         <a class="btn primary pulse" href="#lead" data-fc-go>Записатися безкоштовно</a>
