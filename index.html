@@ -158,7 +158,7 @@ img{max-width:100%}
 .arch{position:absolute;left:9%;right:9%;top:34%;bottom:0;border-radius:999px 999px 0 0;background:var(--accent);overflow:hidden}
 .arch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.22), transparent 60%)}
 .portrait > img{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:1;filter:drop-shadow(0 18px 24px rgba(20,28,24,.18))}
-.chip{position:absolute;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+.chip{position:absolute;z-index:2;background:color-mix(in srgb, var(--surface) 58%, transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid color-mix(in srgb, #fff 55%, transparent);border-radius:14px;padding:10px 14px;
   box-shadow:0 14px 30px -18px rgba(20,28,24,.45);font-size:14px;line-height:1.35;max-width:62%}
 .chip b{display:block;font-size:15px}
 .chip small{color:var(--muted);font-size:12px}
@@ -894,8 +894,13 @@ section{padding-block:72px;border-top:1px solid var(--line)}
   .top-nav .opt{display:none}
   .top-nav a{padding:8px 14px;border:1.5px solid var(--line);color:var(--ink);font-size:14px}
   .cta-row .btn{flex:1 1 100%}
-  .chip{font-size:13px;padding:8px 11px}
-  .chip.c1{left:0}.chip.c2{right:0}
+  .chip{font-size:11.5px;line-height:1.3;padding:7px 10px;border-radius:12px;max-width:52%}
+  .chip b{font-size:12.5px}
+  .chip small{font-size:10.5px}
+  .chip .big{font-size:17px}
+  .chip.c1{left:-1%;top:9%}
+  .chip.c2{right:-1%;bottom:3%}
+  [data-mode="ads"] > .chip.c1, [data-mode="ai"] > .chip.c1{top:auto;bottom:30%}
 }
 
 /* підказка в формі: крок за кроком */
@@ -2997,12 +3002,12 @@ html{overflow-x:hidden}
   });
   if (!FINE) return;
   /* глибина героя від курсора */
-  var chips = $q('.portrait .chip'), img = document.querySelector('.portrait > img'), arch = document.querySelector('.portrait .arch');
+  var chips = $q('.portrait .chip'), imgs = $q('.portrait > img'), arch = document.querySelector('.portrait .arch');
   var tx = 0, ty = 0, raf = 0;
   function depth(){
     mx += (tx - mx) * .09; my += (ty - my) * .09;
     chips.forEach(function(c, i){ var d = i % 2 ? -22 : 26; c.style.translate = (mx * d).toFixed(2) + 'px ' + (my * d).toFixed(2) + 'px'; });
-    if (img) img.style.translate = (mx * -8).toFixed(2) + 'px ' + (my * -5).toFixed(2) + 'px';
+    imgs.forEach(function(img){ img.style.translate = (mx * -8).toFixed(2) + 'px ' + (my * -5).toFixed(2) + 'px'; });
     if (arch) arch.style.translate = (mx * 10).toFixed(2) + 'px ' + (my * 6).toFixed(2) + 'px';
     onScroll();
     raf = Math.abs(tx - mx) + Math.abs(ty - my) > .0005 ? requestAnimationFrame(depth) : 0;
