@@ -163,6 +163,7 @@ img{max-width:100%}
 .chip b{display:block;font-size:15px}
 .chip small{color:var(--muted);font-size:12px}
 .chip.c1{left:-4%;top:34%}
+[data-mode="ai"] > .chip.c1{left:-13%;top:46%}
 .chip.c2{right:-4%;bottom:12%}
 .chip .big{font-family:var(--f-display);font-size:22px;color:var(--accent)}
 @media (prefers-reduced-motion: no-preference){
@@ -1051,7 +1052,7 @@ section{padding-block:72px;border-top:1px solid var(--line)}
   .chip .big{font-size:17px}
   .chip.c1{left:-1%;top:9%}
   .chip.c2{right:-1%;bottom:3%}
-  [data-mode="ads"] > .chip.c1, [data-mode="ai"] > .chip.c1{top:auto;bottom:30%}
+  [data-mode="ads"] > .chip.c1, [data-mode="ai"] > .chip.c1{top:auto;bottom:30%;left:-1%}
 }
 
 /* підказка в формі: крок за кроком */
@@ -1215,7 +1216,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
       <div class="arch"></div>
       <img data-mode="site" class="swap" src="img/hero-site.webp?v=3" width="1440" height="1188" fetchpriority="high" alt="Євген Чернов: сайти, застосунки й боти">
       <img data-mode="ads" class="swap" src="img/hero-ads.webp?v=3" width="1440" height="1188" decoding="async" alt="Євген Чернов: реклама у Facebook та Instagram" hidden>
-      <img data-mode="ai" class="swap" src="img/hero-ai.webp?v=4" width="1440" height="1188" decoding="async" alt="Євген Чернов: ШІ-автоматизація" hidden>
+      <img data-mode="ai" class="swap" src="img/hero-ai.webp?v=5" width="1440" height="1188" decoding="async" alt="Євген Чернов: ШІ-автоматизація" hidden>
       <div data-mode="site" class="swap">
         <div class="chip c1"><b>Нове замовлення</b>Олена · 2 бутлі · 180 ₴<br><small>Telegram · щойно</small></div>
         <div class="chip c2"><span class="big">40+</span><br>проєктів вже працюють</div>
