@@ -637,6 +637,65 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .plan .why{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .sub-h{font-family:var(--f-body);font-size:19px;font-weight:600;margin-bottom:16px}
 /* quote: розрахунок вартості */
+.q-sample{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:var(--surface);border:1.5px dashed var(--accent);border-radius:16px;padding:12px 16px;transition:transform .2s, box-shadow .2s}
+.q-sample:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(35,64,200,.6)}
+.qs-doc{position:relative;width:46px;height:58px;border-radius:6px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);display:grid;align-content:start;gap:4px;padding:7px 6px;transform:rotate(-4deg)}
+.qs-doc i{display:block;height:3px;border-radius:2px;background:#D9DED9}
+.qs-doc i:nth-child(2){width:70%}
+.qs-doc b{position:absolute;left:5px;right:5px;bottom:6px;font-size:10px;font-weight:700;color:#fff;background:#2340C8;border-radius:3px;text-align:center;padding:1px 0}
+.qs-txt{display:grid;gap:2px}
+.qs-txt b{font-size:15px}
+.qs-txt small{font-size:13px;color:var(--muted)}
+.qs-go{font-size:20px;color:var(--accent)}
+.q-peek{justify-self:center;background:none;border:0;font:inherit;font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0}
+/* зразок розрахунку */
+.sample{border:0;padding:0;background:transparent;max-width:760px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);margin:auto;overflow:visible}
+.sample::backdrop{background:rgba(10,14,12,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sample[open]{animation:zoomin .22s ease-out}
+.sp-doc{position:relative;background:#fff;color:#141C18;border-radius:18px;padding:30px 32px;max-height:calc(100dvh - 24px);overflow:auto;display:grid;gap:22px;font-size:15px;line-height:1.45;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.sp-x{position:sticky;top:0;justify-self:end;margin:-10px -12px -40px 0;width:38px;height:38px;border-radius:50%;border:1px solid #D9DED9;background:#fff;font-size:16px;cursor:pointer;z-index:2}
+.sp-head{display:grid;gap:6px;padding-bottom:18px;border-bottom:2px solid #141C18}
+.sp-label{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#2340C8;background:#E2E7FB;border-radius:999px;padding:4px 10px}
+.sp-head h2{font-family:var(--f-display);font-size:clamp(21px, 3vw, 27px);line-height:1.15;padding-right:36px}
+.sp-head p{font-size:13px;color:#5C6660}
+.sp-sec{display:grid;gap:12px}
+.sp-sec h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5C6660}
+.sp-pains{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px}
+.sp-pains div{display:grid;gap:6px;align-content:start;background:#FFF6DC;border-radius:12px;padding:14px}
+.sp-pains b{font-size:14.5px}
+.sp-pains span{font-size:13.5px;color:#4A5450}
+.sp-tbl{width:100%;border-collapse:collapse}
+.sp-tbl td{padding:11px 0;border-bottom:1px solid #E6E9E6;vertical-align:top}
+.sp-tbl td:last-child{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;padding-left:16px}
+.sp-tbl td b{display:block}
+.sp-tbl td span{display:block;font-size:13.5px;color:#5C6660;margin-top:2px}
+.sp-gift td{background:#EEF1FD}
+.sp-gift td:first-child{padding-left:12px;border-radius:10px 0 0 10px}
+.sp-gift td:last-child{padding-right:12px;border-radius:0 10px 10px 0;color:#2340C8;font-weight:700}
+.sp-sum td{border-bottom:0;padding-top:14px;font-size:20px}
+.sp-sum td:last-child{font-family:var(--f-display);font-size:28px;color:#2340C8}
+.sp-two{grid-template-columns:1fr 1fr;gap:22px}
+.sp-two > div{display:grid;gap:10px;align-content:start}
+.sp-steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.sp-not{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:#4A5450}
+.sp-result p{background:#E7F5EC;border-radius:12px;padding:14px 16px;font-weight:500}
+.sp-foot{display:grid;gap:12px;justify-items:center;text-align:center;padding-top:6px;border-top:1px dashed #D9DED9}
+.sp-foot p{font-size:14px;color:#5C6660}
+.sp-foot .btn{width:100%;max-width:360px}
+/* липка кнопка на телефоні */
+.m-cta{display:none}
+@media (max-width:560px){
+  .m-cta{display:grid;position:fixed;z-index:40;left:12px;right:96px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));justify-items:center;gap:1px;
+    padding:10px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.15;
+    box-shadow:0 14px 30px -12px rgba(35,64,200,.7);transform:translateY(140%);opacity:0;transition:transform .35s ease, opacity .35s ease;pointer-events:none}
+  .m-cta small{font-size:11px;font-weight:500;opacity:.85}
+  .m-cta.on{transform:none;opacity:1;pointer-events:auto}
+  .sp-doc{padding:22px 18px;border-radius:14px;gap:18px}
+  .sp-pains,.sp-two{grid-template-columns:1fr}
+  .sp-x{margin:-4px -4px -40px 0}
+}
 .q-prices .q-plus b{color:var(--accent);font-size:28px}
 .q-prices .q-plus small{line-height:1.4}
 .gift{grid-column:1 / -1;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.5fr;column-gap:32px;row-gap:12px;align-items:start;padding:30px;border-radius:20px;color:#fff;
@@ -696,7 +755,7 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .q-back:hover{color:var(--accent)}
 .q-next{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
 #quoteDone .btn{width:100%}
-@media (max-width:900px){ .quote{grid-template-columns:1fr;gap:16px} .quote-info{display:contents} .quote-box{order:1;margin-top:6px} .gift{order:2;margin-top:8px} .q-why{order:3;margin-top:4px} .gift{grid-template-columns:1fr;padding:22px} .gift > *{grid-column:1!important;grid-row:auto!important} .gift-list{grid-template-columns:1fr} }
+@media (max-width:900px){ .quote{grid-template-columns:1fr;gap:16px} .quote-info{display:contents} .quote-box{order:1;margin-top:6px} .q-sample{order:2} .gift{order:3;margin-top:8px} .q-why{order:4;margin-top:4px} .gift{grid-template-columns:1fr;padding:22px} .gift > *{grid-column:1!important;grid-row:auto!important} .gift-list{grid-template-columns:1fr} }
 @media (max-width:560px){
   .quote-box{padding:18px;border-radius:16px}
   .q-head h3{font-size:19px}
@@ -1615,6 +1674,11 @@ textarea.ob-input{min-height:130px;resize:vertical}
         </ul>
         <p class="q-note swap" data-mode="ai" hidden>Сам сервіс ШІ оплачується окремо, за фактом використання. Для малого бізнесу це зазвичай від кількох до кількох десятків доларів на місяць; у розрахунку назву суму під ваш обсяг.</p>
 
+        <button class="q-sample" type="button" data-open-sample>
+          <span class="qs-doc" aria-hidden="true"><i></i><i></i><i></i><b>269$</b></span>
+          <span class="qs-txt"><b>Ось як виглядає розрахунок</b><small>Приклад: магазин квітів · ціна, терміни, що входить і що ні</small></span>
+          <span class="qs-go" aria-hidden="true">→</span>
+        </button>
         <ul class="q-why">
           <li><span><b>Ціна фіксується в розрахунку</b> і не росте під час роботи.</span></li>
           <li><span><b>Без дзвінків, якщо не хочете:</b> розрахунок прийде в Telegram або Viber.</span></li>
@@ -1670,6 +1734,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
             </div>
             <input class="hp" id="qHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn primary" id="qSubmit" type="submit">Отримати розрахунок</button>
+            <button class="q-peek" type="button" data-open-sample>Як виглядатиме розрахунок? Подивитися приклад</button>
             <p class="q-safe">Безкоштовно, ні до чого не зобов'язує. Без спаму й нав'язливих дзвінків.<br>Бот у подарунок закріплю в розрахунку.</p>
             <button class="q-back" type="button" data-q="back">← Назад</button>
           </fieldset>
@@ -1717,6 +1782,61 @@ textarea.ob-input{min-height:130px;resize:vertical}
         </div>
     </div>
   </section>
+
+  <dialog class="sample" id="sampleDlg" aria-labelledby="sampleTitle">
+    <div class="sp-doc">
+      <button class="sp-x" type="button" data-close-sample aria-label="Закрити">✕</button>
+      <div class="sp-head">
+        <span class="sp-label">Зразок розрахунку · клієнт вигаданий, формат справжній</span>
+        <h2 id="sampleTitle">Інтернет-магазин квітів «Півонія», Дніпро</h2>
+        <p>Розрахунок № 0127 · дійсний 14 днів · Chernov Agency</p>
+      </div>
+
+      <div class="sp-sec">
+        <h3>Що я почув у вашій задачі</h3>
+        <div class="sp-pains">
+          <div><b>«Заявки губляться в Direct і Viber»</b><span>Поки ви збираєте букет, клієнт пише конкурентам. Відповідь через 2 години = втрачене замовлення.</span></div>
+          <div><b>«Оформлення займає 15 хвилин»</b><span>Адресу, листівку й час доставки переписуєте вручну в зошит. Помилки й плутанина у святкові дні.</span></div>
+          <div><b>«Не знаю, скільки заробили за день»</b><span>Рахуєте ввечері по переписках. Не видно, що продається і звідки приходять клієнти.</span></div>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h3>Що зробимо</h3>
+        <table class="sp-tbl">
+          <tr><td><b>Магазин на 60 букетів</b><span>Каталог, фільтри за ціною й приводом, кошик, зручно з телефона</span></td><td>139$</td></tr>
+          <tr><td><b>Оплата карткою онлайн</b><span>monobank або LiqPay, гроші одразу на ваш рахунок</span></td><td>40$</td></tr>
+          <tr><td><b>Доставка на час</b><span>Вибір дати й інтервалу, листівка з текстом, адреса з підказками</span></td><td>35$</td></tr>
+          <tr><td><b>Замовлення в одному місці</b><span>Таблиця зі статусами: прийнято → збирається → доставлено</span></td><td>55$</td></tr>
+          <tr class="sp-gift"><td><b>🎁 Telegram-бот і Mini App</b><span>Сповіщення про кожне замовлення, звіт о 20:00: замовлень, виручка, топ-букети. Подяка клієнту і нагадування перед 8 Березня</span></td><td>подарунок</td></tr>
+          <tr class="sp-sum"><td><b>Разом, ціна фіксована</b></td><td>269$</td></tr>
+        </table>
+      </div>
+
+      <div class="sp-sec sp-two">
+        <div>
+          <h3>Терміни: 12 робочих днів</h3>
+          <ol class="sp-steps"><li><b>3 дні</b> макет головних екранів, правимо разом</li><li><b>7 днів</b> збірка, показую проміжний результат</li><li><b>2 дні</b> тест замовлень і запуск</li></ol>
+        </div>
+        <div>
+          <h3>Чесно про те, що не входить</h3>
+          <ul class="sp-not"><li>Фото букетів: ваші або допоможу з підбором</li><li>Домен: близько 15$ на рік, оплачуєте самі</li><li>Комісія платіжної системи з кожної оплати</li></ul>
+        </div>
+      </div>
+
+      <div class="sp-sec sp-result">
+        <h3>Що зміниться</h3>
+        <p>Замовлення приходять оплаченими й одразу у ваш Telegram. Оформлення займає 0 хвилин замість 15, і ви щовечора бачите виручку без підрахунків.</p>
+      </div>
+
+      <div class="sp-foot">
+        <p>Такий розрахунок я надсилаю під вашу задачу. Безкоштовно і ні до чого не зобов'язує.</p>
+        <button class="btn primary" type="button" data-sample-cta>Отримати свій розрахунок</button>
+      </div>
+    </div>
+  </dialog>
+
+  <a class="m-cta" id="mCta" href="#prices" aria-hidden="true" tabindex="-1"><span>Порахувати вартість</span><small>безкоштовно · 1 хв</small></a>
 
   <section id="process">
     <div class="sec-head"><h2>Як ми працюємо</h2></div>
@@ -1815,14 +1935,14 @@ textarea.ob-input{min-height:130px;resize:vertical}
       </div>
       <div class="audit-box">
         <div class="me"><span class="face" aria-hidden="true"></span><span>Chernov Agency<small>Євген Чернов</small></span></div>
-        <div class="audit-box-head"><h3>Запис на безкоштовний аудит</h3><p>Проведу його особисто: дзвінок, зустріч або листування в Telegram.</p></div>
+        <div class="audit-box-head"><h3>Запис на безкоштовний аудит</h3><p>Лише ім'я і контакт. Формат і зручний час оберете далі, це 2 хвилини.</p></div>
         <form class="lead-form" id="leadForm" novalidate>
           <label for="leadName">Ваше ім'я</label>
           <input id="leadName" name="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Наприклад, Олена">
           <label for="leadContact">Телефон або Telegram</label>
           <input id="leadContact" name="contact" type="text" autocomplete="tel" maxlength="80" placeholder="+380… або @нік">
-          <label for="leadService">Що цікавить</label>
-          <select id="leadService" name="service">
+          <label for="leadService" hidden>Що цікавить</label>
+          <select id="leadService" name="service" hidden>
             <option>Сайт або лендінг</option>
             <option>CRM і автоматизація</option>
             <option>Мобільний застосунок</option>
@@ -1831,8 +1951,8 @@ textarea.ob-input{min-height:130px;resize:vertical}
             <option>Повний комплект</option>
             <option>Ще не знаю, потрібна порада</option>
           </select>
-          <span class="label-like" id="leadFormatLabel">Як зручніше поговорити</span>
-          <div class="fmt" role="radiogroup" aria-labelledby="leadFormatLabel">
+          <span class="label-like" id="leadFormatLabel" hidden>Як зручніше поговорити</span>
+          <div class="fmt" role="radiogroup" aria-labelledby="leadFormatLabel" hidden>
             <label><input type="radio" name="format" value="Дзвінок або відеозв'язок" checked><span><svg class="fmt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Дзвінок</span></label>
             <label><input type="radio" name="format" value="Особиста зустріч"><span><svg class="fmt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Зустріч</span></label>
             <label><input type="radio" name="format" value="Листування в Telegram"><span><svg class="fmt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Telegram</span></label>
@@ -2258,13 +2378,14 @@ textarea.ob-input{min-height:130px;resize:vertical}
                'ШІ-помічник і автоматизація':['ai'], 'Повний комплект':['site','crm','app'], 'Ще не знаю, потрібна порада':['unsure']};
     var FMT = {"Дзвінок або відеозв'язок":'call', 'Особиста зустріч':'meet', 'Листування в Telegram':'tg'};
     var DAYS = ['Сьогодні','Завтра','Цього тижня','Наступного тижня'], TIMES = ['Ранок 9–12','День 12–16','Вечір 16–20'];
+    function syncFmt(){ if (typeof A.fmtq === 'string' && FMT[A.fmtq]){ ctx.format = A.fmtq; ctx.fmt = FMT[A.fmtq]; } }
     function has(k, v){ var x = A[k]; return Array.isArray(x) ? x.indexOf(v) > -1 : x === v; }
     function want(k){ return has('interest', k); }
     function some(){ for (var i = 0; i < arguments.length; i++) if (want(arguments[i])) return true; return false; }
 
     var STEPS = [
       {id:'intro', type:'intro'},
-      {id:'interest', tag:'Ваш запит', q:'Що вас цікавить?', hint:'Я позначив те, що ви обрали у формі. Можна додати ще.', type:'multi', short:'Цікавить', exclusive:'unsure',
+      {id:'interest', tag:'Ваш запит', q:'Що вас цікавить?', hint:'Я позначив те, що підходить під вашу вкладку. Можна змінити або додати.', type:'multi', short:'Цікавить', exclusive:'unsure',
        opts:[['site','Сайт або лендінг'],['shop','Інтернет-магазин'],['crm','CRM і автоматизація процесів'],['app','Мобільний застосунок'],['bot','Telegram-бот'],['ads','Реклама в Facebook і Instagram'],['ai','ШІ-помічник'],['unsure','Ще не знаю, потрібна порада']]},
       {id:'biz', tag:'Про бізнес', q:'Чим займається ваш бізнес?', type:'single', short:'Сфера',
        opts:['Продаж товарів, магазин','Послуги: салон, ремонт, клініка','Доставка, кафе або ресторан','Освіта, курси, тренінги','B2B, виробництво, опт','Фонд, церква або громадський проєкт','Інше'],
@@ -2316,13 +2437,14 @@ textarea.ob-input{min-height:130px;resize:vertical}
       {id:'budget', tag:'Бюджет', q:'Який бюджет на розробку чи впровадження розглядаєте?', hint:'Так я запропоную рішення, яке реально вам підходить.', type:'single', short:'Бюджет',
        when:function(){ return !(A.interest && A.interest.length && A.interest.every(function(x){ return x === 'ads'; })); },
        opts:['До 300$','300–700$','700–1 500$','Понад 1 500$','Не знаю, допоможіть оцінити']},
-      {id:'call', tag:'Дзвінок', q:'Коли вам зручно поговорити?', type:'groups', short:'Дзвінок', when:function(){ return ctx.fmt === 'call'; },
+      {id:'fmtq', tag:'Формат', q:'Як зручніше провести аудит?', type:'single', short:'Формат', opts:["Дзвінок або відеозв'язок",'Особиста зустріч','Листування в Telegram']},
+      {id:'call', tag:'Дзвінок', q:'Коли вам зручно поговорити?', type:'groups', short:'Дзвінок', when:function(){ syncFmt(); return ctx.fmt === 'call'; },
        groups:[{id:'callDay', label:'День', multi:true, opts:DAYS},{id:'callTime', label:'Час', multi:true, opts:TIMES},
                {id:'callHow', label:'Як зручніше', opts:['Звичайний дзвінок','Telegram-дзвінок','Google Meet','Zoom']}]},
-      {id:'meet', tag:'Зустріч', q:'Де і коли зручно зустрітися?', type:'groups', short:'Зустріч', when:function(){ return ctx.fmt === 'meet'; },
+      {id:'meet', tag:'Зустріч', q:'Де і коли зручно зустрітися?', type:'groups', short:'Зустріч', when:function(){ syncFmt(); return ctx.fmt === 'meet'; },
        groups:[{id:'meetDay', label:'День', multi:true, opts:DAYS},{id:'meetTime', label:'Час', multi:true, opts:TIMES}],
        extra:{id:'meetPlace', label:'Місце', ph:'Місто, район або адреса офісу'}},
-      {id:'tg', tag:'Telegram', q:'Куди і коли вам написати?', type:'groups', short:'Telegram', when:function(){ return ctx.fmt === 'tg'; },
+      {id:'tg', tag:'Telegram', q:'Куди і коли вам написати?', type:'groups', short:'Telegram', when:function(){ syncFmt(); return ctx.fmt === 'tg'; },
        groups:[{id:'tgTime', label:'Коли зручно відповідати', multi:true, opts:TIMES}],
        extra:{id:'tgNick', label:'Ваш нік у Telegram', ph:'@нік', req:true}},
       {id:'note', tag:'Наостанок', q:'Що ще мені варто знати перед аудитом?', type:'area', short:'Коментар', ph:'Посилання на конкурентів, які подобаються, ідеї, побажання. Можна пропустити.'},
@@ -2560,7 +2682,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
       lMsg = document.getElementById('leadMsg'), lSubmit = document.getElementById('leadSubmit');
   function leadText(){
     var n = lName.value.trim(), c = lContact.value.trim();
-    return 'Вітаю, Євгене! Хочу записатися на аудит.' + (n ? ' Мене звати ' + n + '.' : '') + (c ? ' Мій контакт: ' + c + '.' : '') + ' Цікавить: ' + lService.value + '. Зручний формат: ' + leadFormat() + '.';
+    return 'Вітаю, Євгене! Хочу записатися на аудит.' + (n ? ' Мене звати ' + n + '.' : '') + (c ? ' Мій контакт: ' + c + '.' : '') + ' Цікавить: ' + lService.value + '.';
   }
   function leadFormat(){ var r = document.querySelector('input[name="format"]:checked'); return r ? r.value : ''; }
   document.querySelectorAll('input[name="format"]').forEach(function(r){ r.addEventListener('change', function(){ buildLead(); }); });
@@ -2586,7 +2708,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
     }
     lSubmit.disabled = true; lSubmit.textContent = 'Надсилаю…'; lMsg.textContent = '';
     api({type:'lead', name: lName.value.trim(), contact: lContact.value.trim(), service: lService.value,
-         comment: 'Аудит процесів · формат: ' + leadFormat() + (window.__crmPick ? ' · Зібрав CRM у калькуляторі (' + (window.__crmPick.from ? 'від ' : '') + window.__crmPick.sum + '$): ' + window.__crmPick.names.join(', ') : ''), format: leadFormat(), mode: curMode,
+         comment: 'Аудит процесів · формат обере в брифі' + (window.__crmPick ? ' · Зібрав CRM у калькуляторі (' + (window.__crmPick.from ? 'від ' : '') + window.__crmPick.sum + '$): ' + window.__crmPick.names.join(', ') : ''), format: leadFormat(), mode: curMode,
          sid: T.sid, ref: T.src.ref || '', us: T.src.us || '', pref: window.__pref ? window.__pref() : '',
          page: location.pathname, hp: document.getElementById('leadHp').value, ms: Date.now() - loadedAt})
       .then(function(j){
@@ -2605,6 +2727,32 @@ textarea.ob-input{min-height:130px;resize:vertical}
       .then(function(){ lSubmit.disabled = false; lSubmit.textContent = 'Записатися на аудит'; });
   });
   buildLead();
+
+  /* ---------- Зразок розрахунку + липка кнопка ---------- */
+  (function(){
+    var dlg = document.getElementById('sampleDlg');
+    if (dlg && dlg.showModal){
+      document.addEventListener('click', function(e){
+        if (e.target.closest('[data-open-sample]')){ dlg.showModal(); if (window.__track) window.__track('sample_open', {}, 'sample_open'); return; }
+        if (e.target.closest('[data-close-sample]') || e.target === dlg){ dlg.close(); return; }
+        if (e.target.closest('[data-sample-cta]')){
+          dlg.close();
+          var box = document.getElementById('quoteBox'); box.scrollIntoView({behavior: 'smooth', block: 'start'});
+          var first = box.querySelector('.q-step:not([hidden]) input, .q-step:not([hidden]) textarea'); if (first) setTimeout(function(){ first.focus({preventScroll: true}); }, 500);
+        }
+      });
+    } else document.querySelectorAll('[data-open-sample]').forEach(function(b){ b.hidden = true; });
+
+    var cta = document.getElementById('mCta'); if (!cta || !('IntersectionObserver' in window)) return;
+    var heroGone = false, near = false;
+    function upd(){ var on = heroGone && !near; cta.classList.toggle('on', on); cta.setAttribute('aria-hidden', on ? 'false' : 'true'); cta.tabIndex = on ? 0 : -1; }
+    var hero = document.querySelector('.portrait');
+    if (hero) new IntersectionObserver(function(es){ es.forEach(function(e){ heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }); }).observe(hero);
+    var seen = {};
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ seen[e.target.id] = e.isIntersecting; }); near = Object.keys(seen).some(function(k){ return seen[k]; }); upd(); });
+    ['prices', 'lead', 'contact'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+    cta.addEventListener('click', function(){ if (window.__track) window.__track('m_cta', {}, 'm_cta'); });
+  })();
 
   /* ---------- Розрахунок вартості: 3 кроки ---------- */
   (function(){
@@ -2693,7 +2841,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
   })();
 
   /* ---------- Підказка: підсвічуємо поля по черзі ---------- */
-  var guideOff = false, gOn = false, gSvc = false, gFmt = false, gTimer = null, gCur = -1;
+  var guideOff = false, gOn = false, gSvc = true, gFmt = true, gTimer = null, gCur = -1;
   var gLabels = [document.querySelector('label[for="leadName"]'), document.querySelector('label[for="leadContact"]'),
                  document.querySelector('label[for="leadService"]'), document.getElementById('leadFormatLabel')];
   var gTargets = [lName, lContact, lService, document.querySelector('.fmt'), lSubmit];
