@@ -637,6 +637,24 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .plan .why{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .sub-h{font-family:var(--f-body);font-size:19px;font-weight:600;margin-bottom:16px}
 /* quote: розрахунок вартості */
+.q-prices .q-plus b{color:var(--accent);font-size:28px}
+.q-prices .q-plus small{line-height:1.4}
+.gift{grid-column:1 / -1;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.5fr;column-gap:32px;row-gap:12px;align-items:start;padding:30px;border-radius:20px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(242,193,46,.38), transparent 55%), linear-gradient(140deg, #2340C8, #13238a 70%);
+  box-shadow:0 28px 50px -30px rgba(35,64,200,.8)}
+.gift::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.07);pointer-events:none}
+.gift-top{grid-column:1;display:flex;align-items:center;gap:10px}
+.gift-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--signal);color:#2B2200;flex:none}
+.gift-ico svg{width:22px;height:22px}
+.gift-tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--signal)}
+.gift h3{grid-column:1;font-family:var(--f-display);font-size:clamp(20px, 2.2vw, 24px);line-height:1.2;color:#fff}
+.gift-sub{grid-column:1;font-size:14px;color:rgba(255,255,255,.78)}
+.gift-list{grid-column:2;grid-row:1 / span 4;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.86)}
+.gift-list li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.gift-list li::before{content:"✦";color:var(--signal);font-size:13px;line-height:1.6}
+.gift-list b{color:#fff;font-weight:600}
+.gift-out{grid-column:1;font-size:14.5px;font-weight:600;color:#fff;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.q-giftnote{display:inline-block;justify-self:start;margin-top:4px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:13px!important;font-weight:600}
 .quote{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}
 .quote > *{min-width:0}
 .quote-info{display:grid;gap:16px;align-content:start}
@@ -678,7 +696,7 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .q-back:hover{color:var(--accent)}
 .q-next{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
 #quoteDone .btn{width:100%}
-@media (max-width:900px){ .quote{grid-template-columns:1fr;gap:16px} .quote-info{display:contents} .quote-box{order:1;margin-top:6px} .q-why{order:2;margin-top:8px} }
+@media (max-width:900px){ .quote{grid-template-columns:1fr;gap:16px} .quote-info{display:contents} .quote-box{order:1;margin-top:6px} .gift{order:2;margin-top:8px} .q-why{order:3;margin-top:4px} .gift{grid-template-columns:1fr;padding:22px} .gift > *{grid-column:1!important;grid-row:auto!important} .gift-list{grid-template-columns:1fr} }
 @media (max-width:560px){
   .quote-box{padding:18px;border-radius:16px}
   .q-head h3{font-size:19px}
@@ -1586,7 +1604,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
         <ul class="q-prices swap" data-mode="ads" hidden>
           <li><span>Старт</span><b>229$</b><small>на місяць · бюджет до 300$</small></li>
           <li><span>Під ключ</span><b>379$</b><small>на місяць · бюджет від 500$</small></li>
-          <li><span>Лендінг під рекламу</span><b>79$</b><small>3–5 днів, якщо сайту немає</small></li>
+          <li class="q-plus"><span>Немає лендінгу? Зробимо</span><b>+</b><small>для прийому заявок з реклами, і Telegram-бот у подарунок: сповіщення про кожне замовлення у ваш Telegram</small></li>
         </ul>
         <p class="q-note swap" data-mode="ads" hidden>Бюджет на саму рекламу окремо: ви поповнюєте його в кабінеті Meta. У розрахунку підкажу, скільки закладати під вашу нішу й місто.</p>
 
@@ -1608,6 +1626,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
         <div class="q-head">
           <h3>Безкоштовний розрахунок вартості</h3>
           <p><span id="qStepTxt">Крок 1 з 3</span> · близько хвилини</p>
+          <p class="q-giftnote">🎁 + Telegram-бот і Mini App у подарунок до замовлення</p>
           <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
         </div>
         <form class="lead-form q-form" id="quoteForm" novalidate>
@@ -1651,7 +1670,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
             </div>
             <input class="hp" id="qHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn primary" id="qSubmit" type="submit">Отримати розрахунок</button>
-            <p class="q-safe">Безкоштовно, ні до чого не зобов'язує. Без спаму й нав'язливих дзвінків.</p>
+            <p class="q-safe">Безкоштовно, ні до чого не зобов'язує. Без спаму й нав'язливих дзвінків.<br>Бот у подарунок закріплю в розрахунку.</p>
             <button class="q-back" type="button" data-q="back">← Назад</button>
           </fieldset>
           <p class="lead-msg" id="qMsg" aria-live="polite"></p>
@@ -1668,6 +1687,34 @@ textarea.ob-input{min-height:130px;resize:vertical}
           <a class="btn" id="qDoneTg" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Написати в Telegram</a>
         </div>
       </div>
+        <div class="gift">
+          <div class="gift-top">
+            <span class="gift-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="gift-tag">Подарунок до кожного замовлення</span>
+          </div>
+          <h3>Telegram-бот і Mini App під ваш бізнес. Безкоштовно</h3>
+          <p class="gift-sub">Не шаблон: збираю під ваші процеси, під ключ, і він працює на вас з першого дня.</p>
+
+          <ul class="gift-list swap" data-mode="site">
+            <li><span><b>Щоденний звіт у вибраний час:</b> відвідування, нові клієнти, оплати, покупки, реєстрації, партнери. Тільки ті цифри, які важливі вам.</span></li>
+            <li><span><b>Контакт клієнта одним натиском,</b> коли треба зв'язатися.</span></li>
+            <li><span><b>Сам дякує після покупки</b> і пропонує вітрину супутніх товарів: допродажі без вашої участі.</span></li>
+            <li><span><b>Mini App прямо в Telegram:</b> каталог, замовлення, статуси.</span></li>
+          </ul>
+          <ul class="gift-list swap" data-mode="ads" hidden>
+            <li><span><b>Кожна заявка з реклами миттєво</b> у вашому Telegram, з контактом клієнта.</span></li>
+            <li><span><b>Дзвоните одним натиском,</b> поки клієнт ще гарячий.</span></li>
+            <li><span><b>Щоденний звіт:</b> скільки заявок прийшло і скільки коштувала кожна.</span></li>
+            <li><span><b>Mini App у Telegram:</b> усі заявки й статуси під рукою.</span></li>
+          </ul>
+          <ul class="gift-list swap" data-mode="ai" hidden>
+            <li><span><b>Усі діалоги як на долоні:</b> скільки їх було, з ким і про що питав кожен клієнт.</span></li>
+            <li><span><b>Хоче менеджера?</b> Бот знайде вільного, сповістить і передасть діалог.</span></li>
+            <li><span><b>Хоче купити?</b> Продасть, внесе клієнта в CRM і сам надішле ТТН Нової пошти.</span></li>
+            <li><span><b>Mini App у Telegram:</b> клієнти, замовлення й аналітика в одному місці.</span></li>
+          </ul>
+          <p class="gift-out swap" data-mode="ai" hidden>Вам лишається тільки отримати оплату. Решту зробить ШІ-менеджер з продажу, навчений на вашій базі знань.</p>
+        </div>
     </div>
   </section>
 
