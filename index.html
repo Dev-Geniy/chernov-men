@@ -636,6 +636,74 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .price.range{font-size:24px}
 .plan .why{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .sub-h{font-family:var(--f-body);font-size:19px;font-weight:600;margin-bottom:16px}
+/* quote: розрахунок вартості */
+.q-prices .q-plus b{color:var(--accent);font-size:28px}
+.q-prices .q-plus small{line-height:1.4}
+.gift{grid-column:1 / -1;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.5fr;column-gap:32px;row-gap:12px;align-items:start;padding:30px;border-radius:20px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(242,193,46,.38), transparent 55%), linear-gradient(140deg, #2340C8, #13238a 70%);
+  box-shadow:0 28px 50px -30px rgba(35,64,200,.8)}
+.gift::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.07);pointer-events:none}
+.gift-top{grid-column:1;display:flex;align-items:center;gap:10px}
+.gift-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--signal);color:#2B2200;flex:none}
+.gift-ico svg{width:22px;height:22px}
+.gift-tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--signal)}
+.gift h3{grid-column:1;font-family:var(--f-display);font-size:clamp(20px, 2.2vw, 24px);line-height:1.2;color:#fff}
+.gift-sub{grid-column:1;font-size:14px;color:rgba(255,255,255,.78)}
+.gift-list{grid-column:2;grid-row:1 / span 4;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.86)}
+.gift-list li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.gift-list li::before{content:"✦";color:var(--signal);font-size:13px;line-height:1.6}
+.gift-list b{color:#fff;font-weight:600}
+.gift-out{grid-column:1;font-size:14.5px;font-weight:600;color:#fff;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.q-giftnote{display:inline-block;justify-self:start;margin-top:4px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:13px!important;font-weight:600}
+.quote{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}
+.quote > *{min-width:0}
+.quote-info{display:grid;gap:16px;align-content:start}
+.q-eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.q-prices{list-style:none;padding:0;margin:0;display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.q-prices li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p";column-gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.q-prices li:first-child{border-top:0}
+.q-prices span{grid-area:n;font-weight:600}
+.q-prices small{grid-area:t;font-size:13px;color:var(--muted)}
+.q-prices b{grid-area:p;align-self:center;font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.q-note{font-size:14px;color:var(--muted);line-height:1.5}
+.q-why{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px;font-size:15px}
+.q-why li{display:grid;grid-template-columns:18px 1fr;gap:8px;color:var(--muted)}
+.q-why li::before{content:"✓";color:var(--accent);font-weight:700}
+.q-why b{color:var(--ink);font-weight:600}
+.quote-box{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;gap:16px;box-shadow:0 30px 60px -36px rgba(35,64,200,.45)}
+.q-head{display:grid;gap:6px}
+.q-head h3{font-family:var(--f-display);font-size:22px}
+.q-head p{font-size:14px;color:var(--muted)}
+.q-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.q-bar i{display:block;height:100%;width:33.4%;background:var(--accent);border-radius:4px;transition:width .35s ease}
+.q-step{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+.q-step legend{font-size:17px;font-weight:600;padding:0;margin-bottom:6px;outline:none}
+.q-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q-chips label{margin:0!important;font-weight:500!important;cursor:pointer}
+.q-chips .wide{grid-column:1 / -1}
+.q-chips input{position:absolute;opacity:0;pointer-events:none}
+.q-chips span{display:flex;align-items:center;min-height:54px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;line-height:1.25;transition:border-color .2s, background .2s}
+.q-chips label:hover input:not(:checked) + span{border-color:var(--muted)}
+.q-chips input:checked + span{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.q-chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.q-hint{font-size:13px;color:var(--muted);line-height:1.45}
+.q-form .label-like{font-size:15px;font-weight:600;margin-top:8px}
+.q-nav{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:6px}
+.q-nav .btn{margin-top:0;width:auto}
+.q-nav .btn.primary{width:100%}
+.q-safe{font-size:13px;color:var(--muted);text-align:center}
+.q-back{justify-self:start;background:none;border:0;padding:4px 0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.q-back:hover{color:var(--accent)}
+.q-next{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
+#quoteDone .btn{width:100%}
+@media (max-width:900px){ .quote{grid-template-columns:1fr;gap:16px} .quote-info{display:contents} .quote-box{order:1;margin-top:6px} .gift{order:2;margin-top:8px} .q-why{order:3;margin-top:4px} .gift{grid-template-columns:1fr;padding:22px} .gift > *{grid-column:1!important;grid-row:auto!important} .gift-list{grid-template-columns:1fr} }
+@media (max-width:560px){
+  .quote-box{padding:18px;border-radius:16px}
+  .q-head h3{font-size:19px}
+  .q-chips span{min-height:48px;font-size:14px;padding:8px 12px}
+  .q-prices li{padding:12px 16px}
+  .q-prices b{font-size:22px}
+}
 .combo{margin-top:20px;background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:32px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
 .combo > *{min-width:0}
 .combo-text{display:grid;gap:12px}
@@ -1511,144 +1579,142 @@ textarea.ob-input{min-height:130px;resize:vertical}
 
   <section id="prices">
     <div class="sec-head">
-      <h2>Ціни</h2>
-      <p>Точну вартість називаю після короткої розмови. Ціна фіксується до старту.</p>
+      <h2>Скільки коштує</h2>
+      <p>Назву точну ціну під вашу задачу. Безкоштовно і ні до чого не зобов'язує.</p>
     </div>
-    <div class="seg price-seg" role="group" aria-label="Ціни на послугу">
+    <div class="seg price-seg" role="group" aria-label="Оберіть послугу">
       <span class="seg-thumb" aria-hidden="true"></span>
       <button type="button" id="sw2-site" data-set="site" aria-pressed="true" class="on"><svg class="sw-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="sw-t">Розробка</span><small>лендінг від 79$</small></button>
       <button type="button" id="sw2-ads" data-set="ads" aria-pressed="false"><svg class="sw-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span class="sw-t">Реклама</span><small>від 229$ на місяць</small></button>
       <button type="button" id="sw2-ai" data-set="ai" aria-pressed="false"><svg class="sw-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="sw-t">ШІ-помічник</span><small>від 149$</small></button>
     </div>
 
-    <div data-mode="site" class="swap">
-      <h3 class="sub-h">Окремі послуги</h3>
-      <div class="plans">
-        <div class="plan">
-          <h3>Лендінг</h3>
-          <div class="price range">79–199$</div>
-          <div class="term">3–5 днів</div>
-          <ul><li>Одна сторінка під вашу послугу</li><li>Зручно з телефона</li><li>Заявки в Telegram</li></ul>
-          <p class="why">Ціна залежить від кількості блоків, текстів і анімацій.</p>
-        </div>
-        <div class="plan">
-          <h3>Сайт або магазин</h3>
-          <div class="price range">139–449$</div>
-          <div class="term">1–3 тижні</div>
-          <ul><li>Каталог і кошик</li><li>Замовлення в таблицю</li><li>Повідомлення в Telegram</li></ul>
-          <p class="why">Ціна залежить від кількості сторінок, товарів і оплати онлайн.</p>
-        </div>
-        <div class="plan">
-          <h3>CRM і автоматизація</h3>
-          <div class="price range">218–599$</div>
-          <div class="term">1–3 тижні</div>
-          <ul><li>Статуси заявок</li><li>База клієнтів</li><li>Доступи для менеджерів</li></ul>
-          <p class="why">Ціна залежить від кількості ролей, звітів та інтеграцій.</p>
-        </div>
-        <div class="plan">
-          <h3>Мобільний застосунок</h3>
-          <div class="price range">500–999$</div>
-          <div class="term">під ключ</div>
-          <ul><li>Прототип</li><li>iOS і Android</li><li>Публікація в App Store і Google Play</li></ul>
-          <p class="why">Ціна залежить від кількості екранів і функцій.</p>
-        </div>
+    <div class="quote">
+      <div class="quote-info">
+        <p class="q-eyebrow">Реальні ціни, а не «від» для торгу</p>
+
+        <ul class="q-prices swap" data-mode="site">
+          <li><span>Лендінг</span><b>79$</b><small>3–5 днів</small></li>
+          <li><span>Сайт або магазин</span><b>139$</b><small>1–3 тижні</small></li>
+          <li><span>CRM і автоматизація</span><b>218$</b><small>1–3 тижні</small></li>
+          <li><span>Мобільний застосунок</span><b>500$</b><small>під ключ</small></li>
+        </ul>
+        <p class="q-note swap" data-mode="site">За цими цінами я роблю більшість проєктів. Дорожче буває лише через специфіку: онлайн-оплата, складні інтеграції, нестандартні технології. Це ви побачите в розрахунку до старту, а не після.</p>
+
+        <ul class="q-prices swap" data-mode="ads" hidden>
+          <li><span>Старт</span><b>229$</b><small>на місяць · бюджет до 300$</small></li>
+          <li><span>Під ключ</span><b>379$</b><small>на місяць · бюджет від 500$</small></li>
+          <li class="q-plus"><span>Немає лендінгу? Зробимо</span><b>+</b><small>для прийому заявок з реклами, і Telegram-бот у подарунок: сповіщення про кожне замовлення у ваш Telegram</small></li>
+        </ul>
+        <p class="q-note swap" data-mode="ads" hidden>Бюджет на саму рекламу окремо: ви поповнюєте його в кабінеті Meta. У розрахунку підкажу, скільки закладати під вашу нішу й місто.</p>
+
+        <ul class="q-prices swap" data-mode="ai" hidden>
+          <li><span>ШІ-консультант</span><b>149$</b><small>разово · 5–10 днів</small></li>
+          <li><span>ШІ в процеси</span><b>299$</b><small>разово · 2–4 тижні</small></li>
+          <li><span>Супровід</span><b>49$</b><small>на місяць, за бажанням</small></li>
+        </ul>
+        <p class="q-note swap" data-mode="ai" hidden>Сам сервіс ШІ оплачується окремо, за фактом використання. Для малого бізнесу це зазвичай від кількох до кількох десятків доларів на місяць; у розрахунку назву суму під ваш обсяг.</p>
+
+        <ul class="q-why">
+          <li><span><b>Ціна фіксується в розрахунку</b> і не росте під час роботи.</span></li>
+          <li><span><b>Без дзвінків, якщо не хочете:</b> розрахунок прийде в Telegram або Viber.</span></li>
+          <li><span><b>Немає ТЗ? Не страшно.</b> Вистачить двох-трьох речень, решту уточню сам.</span></li>
+        </ul>
       </div>
 
-      <div class="combo">
-        <div class="combo-text">
-          <span class="tagline">Найвигідніше</span>
-          <h3>Повний комплект</h3>
-          <p>Усі чотири послуги разом: в одному стилі, з однією базою клієнтів і одним запуском. Ціну рахуємо під ваш бізнес і фіксуємо до старту.</p>
-          <ul class="combo-list"><li>Лендінг</li><li>Сайт або магазин</li><li>CRM і автоматизація</li><li>Застосунок в App Store і Google Play</li></ul>
+      <div class="quote-box" id="quoteBox">
+        <div class="q-head">
+          <h3>Безкоштовний розрахунок вартості</h3>
+          <p><span id="qStepTxt">Крок 1 з 3</span> · близько хвилини</p>
+          <p class="q-giftnote">🎁 + Telegram-бот і Mini App у подарунок до замовлення</p>
+          <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
         </div>
-        <div class="combo-price">
-          <span class="was">Ціна під ваш бізнес</span>
-          <b class="ask-price">Індивідуально</b>
-          <span class="save">вигідніше, ніж окремо</span>
-          <a class="btn primary" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Обговорити з менеджером</a>
-        </div>
-      </div>
-    </div>
+        <form class="lead-form q-form" id="quoteForm" novalidate>
+          <fieldset class="q-step" data-step="1">
+            <legend tabindex="-1">Що потрібно зробити?</legend>
+            <div class="q-chips" role="radiogroup">
+              <label><input type="radio" name="qsvc" value="Лендінг"><span>Лендінг</span></label>
+              <label><input type="radio" name="qsvc" value="Сайт або магазин"><span>Сайт або магазин</span></label>
+              <label><input type="radio" name="qsvc" value="CRM і автоматизація"><span>CRM і автоматизація</span></label>
+              <label><input type="radio" name="qsvc" value="Мобільний застосунок"><span>Мобільний застосунок</span></label>
+              <label><input type="radio" name="qsvc" value="Реклама в Facebook і Instagram"><span>Реклама в Facebook і Instagram</span></label>
+              <label><input type="radio" name="qsvc" value="ШІ-помічник і автоматизація"><span>ШІ-помічник</span></label>
+              <label class="wide"><input type="radio" name="qsvc" value="Кілька послуг разом"><span>Кілька послуг разом</span></label>
+            </div>
+          </fieldset>
 
-    <div data-mode="ads" class="swap" hidden>
-      <div class="plans three">
-        <div class="plan">
-          <h3>Старт</h3>
-          <div class="price">229$ <small>на місяць</small></div>
-          <div class="term">для бюджету до 300$ на рекламу</div>
-          <ul>
-            <li>Одна рекламна кампанія</li>
-            <li>Тексти оголошень</li>
-            <li>Креативи ваші або прості шаблонні</li>
-            <li>Налаштування кабінету і пікселя</li>
-            <li>Заявки одразу в Telegram</li>
-          </ul>
-        </div>
-        <div class="plan feat">
-          <h3>Під ключ</h3>
-          <div class="price">379$ <small>на місяць</small></div>
-          <div class="term">для бюджету від 500$ на рекламу</div>
-          <ul>
-            <li>Розбір ніші й конкурентів</li>
-            <li>Банери, відео для сторіс, тексти</li>
-            <li>Кілька кампаній: дзвінки, заявки</li>
-            <li>Щоденна оптимізація</li>
-            <li>Аналітика в Microsoft Clarity</li>
-            <li>Звіт щотижня</li>
-          </ul>
-        </div>
-        <div class="side">
-          <div class="plan">
-            <h3>Немає сайту?</h3>
-            <p>Зберу лендінг від 79$ за 3–5 днів, і реклама піде одразу на нього.</p>
-          </div>
-          <div class="plan">
-            <h3>Бюджет на рекламу окремо</h3>
-            <p>Ви поповнюєте його самі в кабінеті Meta. Суму підбираємо під нішу й місто.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+          <fieldset class="q-step" data-step="2" hidden>
+            <legend tabindex="-1">Коротко про задачу</legend>
+            <textarea id="qTask" maxlength="1500" rows="4" placeholder="Наприклад: магазин дитячого одягу, ~200 товарів, оплата карткою, заявки в Telegram"></textarea>
+            <p class="q-hint">Можна вставити посилання на ТЗ, Google Doc або сайт, який подобається. Не знаєте, що писати? Пропустіть, уточню сам.</p>
+            <span class="label-like" id="qWhenLabel">Коли потрібно?</span>
+            <div class="fmt q-when" role="radiogroup" aria-labelledby="qWhenLabel">
+              <label><input type="radio" name="qwhen" value="Якнайшвидше"><span>Якнайшвидше</span></label>
+              <label><input type="radio" name="qwhen" value="Протягом місяця" checked><span>За місяць</span></label>
+              <label><input type="radio" name="qwhen" value="Не горить"><span>Не горить</span></label>
+            </div>
+            <div class="q-nav"><button class="btn" type="button" data-q="back">← Назад</button><button class="btn primary" type="button" data-q="next">Далі</button></div>
+          </fieldset>
 
-    <div data-mode="ai" class="swap" hidden>
-      <div class="plans three">
-        <div class="plan">
-          <h3>ШІ-консультант</h3>
-          <div class="price range">149–349$</div>
-          <div class="term">5–10 днів · разова оплата</div>
-          <ul>
-            <li>Один канал: Telegram, Instagram або сайт</li>
-            <li>База знань з ваших цін і відповідей</li>
-            <li>Складні питання передає менеджеру</li>
-            <li>Заявки в Telegram або таблицю</li>
-          </ul>
-          <p class="why">Ціна залежить від обсягу бази знань і кількості сценаріїв.</p>
-        </div>
-        <div class="plan feat">
-          <h3>ШІ в процеси</h3>
-          <div class="price range">299–699$</div>
-          <div class="term">2–4 тижні · разова оплата</div>
-          <ul>
-            <li>Кілька каналів одночасно</li>
-            <li>Запис і заявки прямо в CRM</li>
-            <li>Розбір вхідних листів і заявок</li>
-            <li>Чернетки відповідей для менеджерів</li>
-            <li>Щоденний звіт у Telegram</li>
-            <li>Навчання вашої команди</li>
-          </ul>
-          <p class="why">Ціна залежить від кількості процесів та інтеграцій.</p>
-        </div>
-        <div class="side">
-          <div class="plan">
-            <h3>Супровід · 49$ на місяць</h3>
-            <p>Оновлюю базу знань, переглядаю діалоги й покращую відповіді помічника. За бажанням.</p>
-          </div>
-          <div class="plan">
-            <h3>Оплата ШІ окремо</h3>
-            <p>Сервіс ШІ оплачується за фактом використання. Для малого бізнесу це зазвичай від кількох до кількох десятків доларів на місяць, порахуємо під ваш обсяг.</p>
-          </div>
+          <fieldset class="q-step" data-step="3" hidden>
+            <legend tabindex="-1">Куди надіслати розрахунок?</legend>
+            <label for="qName">Ваше ім'я</label>
+            <input id="qName" type="text" autocomplete="given-name" maxlength="80" placeholder="Наприклад, Олена">
+            <label for="qContact">Телефон або Telegram</label>
+            <input id="qContact" type="text" autocomplete="tel" maxlength="80" placeholder="+380… або @нік">
+            <span class="label-like" id="qViaLabel">Як отримати</span>
+            <div class="fmt" role="radiogroup" aria-labelledby="qViaLabel">
+              <label><input type="radio" name="qvia" value="Telegram" checked><span>Telegram</span></label>
+              <label><input type="radio" name="qvia" value="Viber"><span>Viber</span></label>
+              <label><input type="radio" name="qvia" value="Дзвінок"><span>Дзвінок</span></label>
+            </div>
+            <input class="hp" id="qHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn primary" id="qSubmit" type="submit">Отримати розрахунок</button>
+            <p class="q-safe">Безкоштовно, ні до чого не зобов'язує. Без спаму й нав'язливих дзвінків.<br>Бот у подарунок закріплю в розрахунку.</p>
+            <button class="q-back" type="button" data-q="back">← Назад</button>
+          </fieldset>
+          <p class="lead-msg" id="qMsg" aria-live="polite"></p>
+          <a class="lead-tg" id="qTg" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Або написати одразу в Telegram ↗</a>
+        </form>
+        <div class="lead-done" id="quoteDone" hidden>
+          <div class="done-ico" aria-hidden="true">✓</div>
+          <h3 id="qDoneTitle">Дякую! Заявку на розрахунок отримав</h3>
+          <ol class="q-next">
+            <li>Подивлюсь задачу сьогодні.</li>
+            <li>Якщо чогось бракує, поставлю одне коротке питання.</li>
+            <li>Надішлю ціну, терміни і що входить, протягом дня.</li>
+          </ol>
+          <a class="btn" id="qDoneTg" href="https://t.me/me_evgen_chernov" target="_blank" rel="noopener">Написати в Telegram</a>
         </div>
       </div>
+        <div class="gift">
+          <div class="gift-top">
+            <span class="gift-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="gift-tag">Подарунок до кожного замовлення</span>
+          </div>
+          <h3>Telegram-бот і Mini App під ваш бізнес. Безкоштовно</h3>
+          <p class="gift-sub">Не шаблон: збираю під ваші процеси, під ключ, і він працює на вас з першого дня.</p>
+
+          <ul class="gift-list swap" data-mode="site">
+            <li><span><b>Щоденний звіт у вибраний час:</b> відвідування, нові клієнти, оплати, покупки, реєстрації, партнери. Тільки ті цифри, які важливі вам.</span></li>
+            <li><span><b>Контакт клієнта одним натиском,</b> коли треба зв'язатися.</span></li>
+            <li><span><b>Сам дякує після покупки</b> і пропонує вітрину супутніх товарів: допродажі без вашої участі.</span></li>
+            <li><span><b>Mini App прямо в Telegram:</b> каталог, замовлення, статуси.</span></li>
+          </ul>
+          <ul class="gift-list swap" data-mode="ads" hidden>
+            <li><span><b>Кожна заявка з реклами миттєво</b> у вашому Telegram, з контактом клієнта.</span></li>
+            <li><span><b>Дзвоните одним натиском,</b> поки клієнт ще гарячий.</span></li>
+            <li><span><b>Щоденний звіт:</b> скільки заявок прийшло і скільки коштувала кожна.</span></li>
+            <li><span><b>Mini App у Telegram:</b> усі заявки й статуси під рукою.</span></li>
+          </ul>
+          <ul class="gift-list swap" data-mode="ai" hidden>
+            <li><span><b>Усі діалоги як на долоні:</b> скільки їх було, з ким і про що питав кожен клієнт.</span></li>
+            <li><span><b>Хоче менеджера?</b> Бот знайде вільного, сповістить і передасть діалог.</span></li>
+            <li><span><b>Хоче купити?</b> Продасть, внесе клієнта в CRM і сам надішле ТТН Нової пошти.</span></li>
+            <li><span><b>Mini App у Telegram:</b> клієнти, замовлення й аналітика в одному місці.</span></li>
+          </ul>
+          <p class="gift-out swap" data-mode="ai" hidden>Вам лишається тільки отримати оплату. Решту зробить ШІ-менеджер з продажу, навчений на вашій базі знань.</p>
+        </div>
     </div>
   </section>
 
@@ -1999,6 +2065,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
     syncSegs();
     var svc = document.getElementById('leadService');
     if (svc && !svc.dataset.touched){ svc.value = SERVICE[mode]; if (window.__buildLead) window.__buildLead(); }
+    if (window.__quoteMode) window.__quoteMode(mode);
     if (updateHash){ if (nudge){ nudge = false; syncSegs(); } try { history.replaceState(null, '', '#' + HASH[mode]); } catch(e){} if (window.__track) window.__track('mode', {mode: mode}, 'mode_' + mode); }
   }
 
@@ -2539,6 +2606,92 @@ textarea.ob-input{min-height:130px;resize:vertical}
   });
   buildLead();
 
+  /* ---------- Розрахунок вартості: 3 кроки ---------- */
+  (function(){
+    var form = document.getElementById('quoteForm'); if (!form) return;
+    var steps = form.querySelectorAll('.q-step'), bar = document.getElementById('qBar'), stepTxt = document.getElementById('qStepTxt'),
+        msg = document.getElementById('qMsg'), task = document.getElementById('qTask'), qName = document.getElementById('qName'),
+        qContact = document.getElementById('qContact'), submit = document.getElementById('qSubmit'), tg = document.getElementById('qTg');
+    var BY_MODE = {ads: 'Реклама в Facebook і Instagram', ai: 'ШІ-помічник і автоматизація'};
+    var PH = {
+      'Лендінг': 'Наприклад: лендінг для курсу манікюру, запис через форму в Telegram',
+      'Сайт або магазин': 'Наприклад: магазин дитячого одягу, ~200 товарів, оплата карткою, заявки в Telegram',
+      'CRM і автоматизація': 'Наприклад: 3 менеджери, заявки з сайту й Instagram, потрібні статуси і звіт за день',
+      'Мобільний застосунок': 'Наприклад: застосунок для запису в барбершоп, iOS і Android, оплата онлайн',
+      'Реклама в Facebook і Instagram': 'Наприклад: стоматологія в Дніпрі, хочу 30–50 заявок на місяць, сайт є',
+      'ШІ-помічник і автоматизація': 'Наприклад: бот в Instagram, що відповідає про ціни й записує на прийом',
+      'Кілька послуг разом': 'Наприклад: сайт + CRM + реклама для студії ремонту, старт за місяць'
+    };
+    var cur = 1, touched = false, started = false;
+    function val(n){ var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
+    function go(n, focus){
+      cur = n;
+      [].forEach.call(steps, function(s){ s.hidden = +s.getAttribute('data-step') !== n; });
+      bar.style.width = (n / 3 * 100) + '%'; stepTxt.textContent = 'Крок ' + n + ' з 3';
+      msg.textContent = '';
+      if (focus !== false){ var lg = form.querySelector('.q-step[data-step="' + n + '"] legend'); if (lg) lg.focus({preventScroll: true}); }
+      if (focus !== false){ var bx = document.getElementById('quoteBox').getBoundingClientRect(); if (bx.top < 70) window.scrollBy({top: bx.top - 80, behavior: 'smooth'}); }
+      if (n > 1 && window.__track) window.__track('quote_step', {step: n}, 'quote_step_' + n);
+    }
+    function text(){
+      var n = qName.value.trim(), c = qContact.value.trim(), t = task.value.trim();
+      return 'Вітаю, Євгене! Хочу розрахунок вартості.' + (val('qsvc') ? ' Потрібно: ' + val('qsvc') + '.' : '') + (t ? ' Задача: ' + t + '.' : '') +
+             (val('qwhen') ? ' Терміни: ' + val('qwhen') + '.' : '') + (n ? ' Мене звати ' + n + '.' : '') + (c ? ' Контакт: ' + c + '.' : '');
+    }
+    function syncTg(){ var h = 'https://t.me/me_evgen_chernov?text=' + encodeURIComponent(text()); tg.href = h; document.getElementById('qDoneTg').href = h; }
+    function pickService(v){
+      var r = form.querySelector('input[name="qsvc"][value="' + v + '"]'); if (r) r.checked = true;
+      task.placeholder = PH[v] || task.placeholder; syncTg();
+    }
+    window.__quoteMode = function(mode){ if (touched || cur !== 1) return;
+      var v = BY_MODE[mode]; [].forEach.call(form.querySelectorAll('input[name="qsvc"]'), function(r){ r.checked = r.value === v; });
+      if (v) task.placeholder = PH[v]; };
+    window.__quoteMode(curMode);
+
+    form.addEventListener('change', function(e){
+      if (!started){ started = true; if (window.__track) window.__track('quote_start', {}, 'quote_start'); }
+      if (e.target.name === 'qsvc'){ touched = true; pickService(e.target.value); setTimeout(function(){ go(2); }, 220); }
+      else syncTg();
+    });
+    form.addEventListener('click', function(e){
+      var b = e.target.closest('[data-q]'); if (!b) return;
+      if (b.getAttribute('data-q') === 'back') go(Math.max(1, cur - 1));
+      else go(cur + 1);
+    });
+    [task, qName, qContact].forEach(function(el){ el.addEventListener('input', function(){ el.removeAttribute('aria-invalid'); msg.textContent = ''; syncTg(); }); });
+    task.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); go(3); } });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (cur !== 3){ go(cur === 1 && !val('qsvc') ? 1 : cur + 1); return; }
+      if (!val('qsvc')){ go(1); msg.textContent = 'Оберіть, що потрібно зробити.'; return; }
+      var bad = [qName, qContact].filter(function(el){ return !el.value.trim(); });
+      if (bad.length){
+        bad.forEach(function(el){ el.setAttribute('aria-invalid', 'true'); });
+        msg.textContent = 'Вкажіть ім\'я і телефон або Telegram, щоб я знав, куди надіслати розрахунок.';
+        bad[0].focus(); return;
+      }
+      if (!API){ msg.textContent = 'Форма ще налаштовується. Натисніть «Або написати одразу в Telegram», повідомлення вже готове.'; return; }
+      submit.disabled = true; submit.textContent = 'Надсилаю…'; msg.textContent = '';
+      var t = task.value.trim();
+      api({type:'lead', name: qName.value.trim(), contact: qContact.value.trim(), service: val('qsvc'),
+           comment: 'Розрахунок вартості · терміни: ' + val('qwhen') + ' · відповідь: ' + val('qvia') + (t ? ' · задача: ' + t : ' · задачу не описав'),
+           format: 'Розрахунок · ' + val('qvia'), mode: curMode,
+           sid: T.sid, ref: T.src.ref || '', us: T.src.us || '', pref: window.__pref ? window.__pref() : '',
+           page: location.pathname, hp: document.getElementById('qHp').value, ms: Date.now() - loadedAt})
+        .then(function(){
+          T.send('lead', {kind: 'quote'}, 'lead_quote');
+          try { if (window.clarity) window.clarity('event', 'quote_sent'); } catch(err){}
+          document.getElementById('qDoneTitle').textContent = 'Дякую, ' + qName.value.trim() + '! Заявку на розрахунок отримав';
+          form.hidden = true; document.querySelector('#quoteBox .q-head').hidden = true;
+          var d = document.getElementById('quoteDone'); d.hidden = false;
+        })
+        .catch(function(){ msg.textContent = 'Не вдалося надіслати. Напишіть мені в Telegram, повідомлення вже готове.'; })
+        .then(function(){ submit.disabled = false; submit.textContent = 'Отримати розрахунок'; });
+    });
+    go(1, false); syncTg();
+  })();
+
   /* ---------- Підказка: підсвічуємо поля по черзі ---------- */
   var guideOff = false, gOn = false, gSvc = false, gFmt = false, gTimer = null, gCur = -1;
   var gLabels = [document.querySelector('label[for="leadName"]'), document.querySelector('label[for="leadContact"]'),
@@ -2966,7 +3119,7 @@ html{overflow-x:hidden}
 
   /* поява при прокрутці з каскадом */
   var SEL = ['.sec-head', '.picker', '.flow .step', '.case', '.xcard', '.adcase', '.metric', '.proof figure', '.story', '.clarity', '.nda', '.ai-card', '.ai-steps button',
-    '.crm-tabs', '.crm-show', '.crm-cap', '.crm-fact', '.calc', '.rv-head', '.plan', '.combo', '.sub-h', '.process li', '.learn-pic', '.learn-text', '.cert', '.path',
+    '.crm-tabs', '.crm-show', '.crm-cap', '.crm-fact', '.calc', '.rv-head', '.plan', '.combo', '.quote-box', '.sub-h', '.process li', '.learn-pic', '.learn-text', '.cert', '.path',
     '.audit-main > *', '.audit-box', '.faq details', '.faq-cta'];
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('fx-in'); io.unobserve(e.target); if (e.target.__fx) e.target.__fx(); } }); }, {threshold: .12, rootMargin: '0px 0px -5% 0px'});
   var seen = [];
@@ -2975,7 +3128,7 @@ html{overflow-x:hidden}
       if (seen.indexOf(n) > -1 || n.closest('.ob, .modal, .lightbox')) return; seen.push(n);
       var sib = [].slice.call(n.parentNode.children).filter(function(x){ return x.matches(sel); });
       n.classList.add('fx'); n.style.setProperty('--fxd', Math.min(sib.indexOf(n), 6) * .07 + 's');
-      if (n.matches('.learn-pic')) n.classList.add('fx-l'); if (n.matches('.learn-text, .audit-box')) n.classList.add('fx-r'); if (n.matches('.combo, .calc, .crm-show')) n.classList.add('fx-s');
+      if (n.matches('.learn-pic')) n.classList.add('fx-l'); if (n.matches('.learn-text, .audit-box, .quote-box')) n.classList.add('fx-r'); if (n.matches('.combo, .calc, .crm-show')) n.classList.add('fx-s');
       io.observe(n);
     });
   });
