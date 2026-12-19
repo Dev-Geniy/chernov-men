@@ -809,3 +809,47 @@ map: {
 "Форма ще налаштовується. Напишіть мені в Telegram: @me_evgen_chernov": "The form is still being set up. Message me on Telegram: @me_evgen_chernov"
 }
 });
+/* Блок цін: відео біля цін і нова форма розрахунку (грудень 2026) */
+I18N.add({
+map: {
+"Коротко у відео": "Watch the short version",
+"Відео: розробка сайту під ваш бізнес": "Video: building a website for your business",
+"Відео: бізнес працює як система": "Video: your business runs as a system",
+"Відео: ШІ-помічник 24/7": "Video: an AI assistant 24/7",
+"Дивитися відео": "Watch the video",
+"Подивитися відео": "Watch the video",
+"Порахую таку ж ціну під вашу задачу": "I'll price your project the same way",
+"Порахувати вартість ↓": "Get my estimate ↓",
+"↻ Подивитися ще раз": "↻ Watch again",
+"Закрити": "Close",
+"Як я роблю сайт під ваш бізнес і що ви отримаєте за ці гроші": "How I build a website for your business and what you get for the money",
+"Як реклама, сайт, CRM і ШІ працюють разом, щоб заявки йшли щодня": "How ads, a website, CRM and AI work together so leads come in every day",
+"Як ШІ-помічник відповідає клієнтам 24/7, поки ви спите": "How an AI assistant answers your customers 24/7 while you sleep",
+"<span>Безкоштовний розрахунок вартості</span><span class=\"q-giftnote\">🎁 + Telegram-бот і Mini App у подарунок до замовлення</span>": "<span>Free cost estimate</span><span class=\"q-giftnote\">🎁 + a Telegram bot and Mini App free with your order</span>",
+"Скільки коштуватиме саме ваш проєкт?": "How much will your project cost?",
+"Оберіть, що потрібно. Ціну, терміни і що входить надішлю протягом дня.": "Pick what you need. I'll send the price, timeline and what's included within a day.",
+"<b>1</b><span>Що потрібно</span>": "<b>1</b><span>What you need</span>",
+"<b>2</b><span>Про задачу</span>": "<b>2</b><span>About the task</span>",
+"<b>3</b><span>Куди надіслати</span>": "<b>3</b><span>Where to send it</span>",
+"<b>Лендінг</b><small>79$ · 3–5 днів</small>": "<b>Landing page</b><small>$79 · 3–5 days</small>",
+"<b>Сайт або магазин</b><small>139$ · 1–3 тижні</small>": "<b>Website or store</b><small>$139 · 1–3 weeks</small>",
+"<b>CRM і автоматизація</b><small>218$ · 1–3 тижні</small>": "<b>CRM and automation</b><small>$218 · 1–3 weeks</small>",
+"<b>Мобільний застосунок</b><small>500$ · під ключ</small>": "<b>Mobile app</b><small>$500 · turnkey</small>",
+"<b>Реклама · Старт</b><small>229$ на місяць · бюджет до 300$</small>": "<b>Ads · Start</b><small>$229 a month · budget up to $300</small>",
+"<b>Реклама · Під ключ</b><small>379$ на місяць · бюджет від 500$</small>": "<b>Ads · Turnkey</b><small>$379 a month · budget from $500</small>",
+"<b>Реклама + лендінг</b><small>немає сайту для заявок</small>": "<b>Ads + landing page</b><small>no website for leads yet</small>",
+"<b>ШІ-консультант</b><small>149$ · 5–10 днів</small>": "<b>AI consultant</b><small>$149 · 5–10 days</small>",
+"<b>ШІ в процеси</b><small>299$ · 2–4 тижні</small>": "<b>AI in your processes</b><small>$299 · 2–4 weeks</small>",
+"<b>Супровід</b><small>49$ на місяць</small>": "<b>Support</b><small>$49 a month</small>",
+"<b>Кілька послуг разом</b><small>порахую комплект</small>": "<b>Several services together</b><small>I'll price the bundle</small>",
+"Інша послуга? Показати всі варіанти": "Something else? Show all options",
+"Наприклад: мережа з 3 салонів, хочу стабільний потік заявок, бюджет від 500$": "For example: a chain of 3 salons, I want a steady flow of leads, budget from $500",
+"Наприклад: ремонт квартир у Києві, сайту немає, заявки хочу в Telegram": "For example: apartment renovation in Kyiv, no website yet, I want leads in Telegram",
+"Наприклад: ШІ сортує заявки, відповідає в Viber і вносить клієнтів у CRM": "For example: AI sorts leads, replies in Viber and adds customers to the CRM",
+"Наприклад: ШІ-помічник уже є, потрібно оновлювати базу знань і стежити за відповідями": "For example: I already have an AI assistant, it needs knowledge base updates and answer checks"
+},
+phrases: [
+  ['Реклама · Старт', 'Ads · Start'], ['Реклама · Під ключ', 'Ads · Turnkey'], ['Реклама + лендінг', 'Ads + landing page'],
+  ['ШІ-консультант', 'AI consultant'], ['ШІ в процеси', 'AI in your processes'], ['Супровід ШІ', 'AI support']
+]
+});
