@@ -522,6 +522,7 @@ map2: {"Сайти, CRM, Telegram-боти і застосунки під клю
 "Що ми зробили і що це змінило у вашій роботі?": "What did we do and how did it change your work?",
 "Тут з'являться відгуки моїх клієнтів. Працювали зі мною? Поділіться враженнями, це дуже допоможе.": "My clients' reviews will appear here. Have you worked with me? Share your impressions, it helps a lot.",
 "Надсилаю…": "Sending…",
+"Надсилаю відповіді…": "Sending your answers…",
 "Надіслати ✓": "Send ✓",
 "Готово": "Done",
 "Почати →": "Start →",

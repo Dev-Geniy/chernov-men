@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Партнерська програма · 25% від чеку · Chernov Agency</title>
 <link rel="canonical" href="https://chernov.men/partners.html">
+<link rel="alternate" hreflang="uk" href="https://chernov.men/partners.html">
+<link rel="alternate" hreflang="en" href="https://chernov.men/partners.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://chernov.men/partners.html">
+<script src="i18n.js?v=2" data-dict="partners" data-v="2"></script>
 <meta name="description" content="Рекомендуйте Chernov Agency: сайти, CRM, реклама і ШІ-помічники. Ви отримуєте 25% від суми кожної угоди одним платежем, щойно клієнт розрахувався.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Партнерська програма Chernov Agency · 25% від чеку">
@@ -884,6 +888,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 @media (max-width:620px){
   .pcalc-win{right:12px;bottom:12px;width:calc(100vw - 24px)}
 }
+@media (max-width:520px){ .top .me>span:not(.face){display:none} }
 </style>
 </head>
 <body>
@@ -895,7 +900,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     <div class="top-r">
       <a class="ghost" href="partners-blog.html">Блог партнерів</a>
       <a class="ghost" href="index.html">Послуги агентства</a>
-      <a class="btn small outline" id="topCab" href="#" hidden>Мій кабінет</a>
+      <div class="lang-sw" role="group" aria-label="Мова сайту / Language"><a href="?lang=uk" data-lang="uk" hreflang="uk" lang="uk">UA</a><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a></div>
+    <a class="btn small outline" id="topCab" href="#" hidden>Мій кабінет</a>
       <a class="btn small primary" id="topJoin" href="#join">Стати партнером</a>
     </div>
   </header>
@@ -1127,7 +1133,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   </main>
 
   <!-- ================= КАБІНЕТ ================= -->
-  <main id="cabinet" hidden>
+  <main id="cabinet" hidden data-i18n-skip>
     <div class="loading" id="cabLoad"><i></i>Відкриваю кабінет…</div>
     <div class="cab" id="cabBody" hidden>
       <div class="cab-h">
@@ -1416,6 +1422,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 </aside>
 <div class="toast" id="toast" hidden></div>
 
+<script>window.I18N&&I18N.run()</script>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -1576,7 +1583,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       {s: 'ШІ-помічник для клініки: Telegram і сайт', p: 349}
     ];
     var i = 0, timer = null, dots = $('rcDots'), stepsEl = [].slice.call($('rcSteps').children);
-    EX.forEach(function(x, k){ var d = el('button'); d.type = 'button'; d.setAttribute('aria-label', 'Приклад ' + (k + 1)); d.addEventListener('click', function(){ show(k, true); }); dots.appendChild(d); });
+    EX.forEach(function(x, k){ var d = el('button'); d.type = 'button'; d.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Example ' : 'Приклад ') + (k + 1)); d.addEventListener('click', function(){ show(k, true); }); dots.appendChild(d); });
     function tween(node, from, to){
       if (RM){ node.textContent = money(to); return; }
       var t0 = null; function st(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3); node.textContent = money(from + (to - from) * e); if (p < 1) requestAnimationFrame(st); } requestAnimationFrame(st);
@@ -1643,7 +1650,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 
   /* ШІ друкує у прев'ю кабінету */
   (function(){
-    var box = $('aiTyping'), txt = 'Понеділок: напишіть 5 знайомим з бізнесом. Середа: сторіс з кейсом. П\'ятниця: подивимось аналітику ✓';
+    var box = $('aiTyping'), txt = (document.documentElement.lang === 'en') ? 'Monday: message 5 business owners you know. Wednesday: a story with a case study. Friday: check the analytics ✓' : 'Понеділок: напишіть 5 знайомим з бізнесом. Середа: сторіс з кейсом. П\'ятниця: подивимось аналітику ✓';
     watch($('mockWrap'), function(){
       $('mock').classList.add('in');
       if (RM){ box.textContent = txt; return; }
@@ -2837,7 +2844,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         if (Date.now() - new Date(p.date).getTime() < 7 * 864e5) cv.appendChild(el('span', 'new', 'Нове'));
         a.appendChild(cv);
         var bd = el('div', 'bd'), m = el('div', 'bmeta');
-        m.innerHTML = '<span>' + bsvg('cal') + new Date(p.date).toLocaleDateString('uk-UA', {day: 'numeric', month: 'long'}) + '</span><span>' + bsvg('clock') + (p.mins || 2) + ' хв читання</span>';
+        m.innerHTML = '<span>' + bsvg('cal') + new Date(p.date).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'uk-UA', {day: 'numeric', month: 'long'}) + '</span><span>' + bsvg('clock') + (p.mins || 2) + ' хв читання</span>';
         bd.appendChild(m); bd.appendChild(el('b', '', p.title)); if (p.desc) bd.appendChild(el('p', '', p.desc));
         var mr = el('span', 'more', 'Читати'); mr.insertAdjacentHTML('beforeend', bsvg('arr')); bd.appendChild(mr);
         a.appendChild(bd);
