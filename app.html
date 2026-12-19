@@ -953,6 +953,39 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
 })();
 </script>
 <script>
+/* Статистика відвідувань для CRM, як на головній: анонімна сесія, джерело, перегляд, переходи в Telegram і заявки.
+   Без неї ця сторінка не видна в аналітиці адмінки. */
+(function(){
+  var API = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  window.__track = function(){};
+  if (!API || navigator.webdriver) return;
+  var sid = null, src = null, tgApp = !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData);
+  try { sid = sessionStorage.getItem('sid'); src = JSON.parse(sessionStorage.getItem('src') || 'null'); } catch(e){}
+  if (!sid){
+    sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    try {
+      var qs = new URLSearchParams(location.search), r = document.referrer ? new URL(document.referrer) : null;
+      src = {ref: r && r.host !== location.host ? r.host : '', us: qs.get('utm_source') || (tgApp ? 'telegram' : ''), uc: qs.get('utm_campaign') || ''};
+      sessionStorage.setItem('sid', sid); sessionStorage.setItem('src', JSON.stringify(src));
+    } catch(e){}
+  }
+  src = src || {};
+  var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent), dev = mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd', once = {};
+  function send(ev){
+    if (once[ev]) return; once[ev] = 1;
+    var d = {type: 'hit', ev: ev, sid: sid, page: location.pathname, dev: dev, lang: (navigator.language || '').slice(0, 5),
+             w: window.innerWidth, ref: src.ref || '', us: src.us || '', uc: src.uc || ''};
+    if (window.__pref && window.__pref()){ d.pref = window.__pref(); d.psid = window.__psid ? window.__psid() : ''; }
+    var body = JSON.stringify(d);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], {type: 'text/plain'}))) return; } catch(e){}
+    try { fetch(API, {method: 'POST', body: body, keepalive: true, mode: 'no-cors'}); } catch(e){}
+  }
+  window.__track = send;
+  send('view');
+  document.addEventListener('click', function(e){ var a = e.target && e.target.closest ? e.target.closest('a[href*="t.me/"]') : null; if (a) send('tg'); }, true);
+})();
+</script>
+<script>
 (function(){
   var tg = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? window.Telegram.WebApp : null;
   var API = ((window.SITE_CONFIG || {}).API_URL || '').trim();
@@ -1135,6 +1168,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
       (function(){
         document.getElementById('doneTitle').textContent = 'Дякую, ' + fName.value.trim() + '! Заявку отримав';
         document.getElementById('leadCard').hidden = true; document.getElementById('leadDone').hidden = false;
+        window.__track('lead');
         if (tgUser && tgUser.id) document.getElementById('remindHere').hidden = false;
         else if (j.id){ var rl = document.getElementById('remindLink'); rl.href = 'https://t.me/chernov_agency_bot?start=' + encodeURIComponent(j.id); rl.hidden = false; }
         window.scrollTo(0, 0);
@@ -1199,7 +1233,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
       chatBusy = false; chatSend.disabled = false;
       if (!j || !j.reply){ addMsg('err', 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену: @me_evgen_chernov\n(код: ' + (code || (j && j.error) || 'empty') + ')'); return; }
       addMsg('ai', j.reply);
-      if (j.lead){ addMsg('sys', '✅ Заявку на безкоштовний аудит передано Євгену'); haptic('ok'); }
+      if (j.lead){ addMsg('sys', '✅ Заявку на безкоштовний аудит передано Євгену'); haptic('ok'); window.__track('lead'); }
       else haptic();
     }
     apiCall({type:'chat', sid: chatSid, text: text, page: tg ? 'Mini App' : '/app.html',

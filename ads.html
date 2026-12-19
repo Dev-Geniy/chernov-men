@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="uk" href="https://chernov.men/ads.html">
 <link rel="alternate" hreflang="en" href="https://chernov.men/ads.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://chernov.men/ads.html">
-<script src="i18n.js?v=1" data-dict="service ads" data-v="1"></script>
+<script src="i18n.js?v=2" data-dict="service ads" data-v="1"></script>
 <meta name="description" content="Реклама в Facebook і Instagram, яка приводить дзвінки й заявки. Реальний кейс: 90 звернень за місяць, дзвінок по 2,46$. Від 229$ на місяць.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Реклама в Facebook і Instagram · від 229$/міс · Chernov Agency">
@@ -797,10 +797,17 @@ section{padding-block:68px;border-top:1px solid var(--line)}
   var qs = new URLSearchParams(location.search), ref = '';
   try { if (document.referrer){ var r = new URL(document.referrer); if (r.host !== location.host) ref = r.host; } } catch(e){}
   var us = qs.get('utm_source') || '';
-  if (API && !navigator.webdriver){
-    var body = JSON.stringify({type:'hit', ev:'view', sid:sid, page:location.pathname, dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'m':'d', w:innerWidth, ref:ref, us:us, pref:window.__pref?window.__pref():''});
+  /* Статистика для CRM: перегляд, форма на екрані, початок заповнення і заявка (рахуються в конверсії й воронці) */
+  var hitDone = {};
+  function hit(ev){
+    if (!API || navigator.webdriver || hitDone[ev]) return; hitDone[ev] = 1;
+    var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    var body = JSON.stringify({type:'hit', ev:ev, sid:sid, page:location.pathname, dev: mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd', w:innerWidth, ref:ref, us:us,
+      uc: qs.get('utm_campaign') || '', lang: (navigator.language || '').slice(0, 5), pref:window.__pref?window.__pref():'', psid: window.__psid ? window.__psid() : ''});
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], {type:'text/plain'})))) fetch(API, {method:'POST', body:body, keepalive:true, mode:'no-cors'}); } catch(e){}
   }
+  hit('view');
+  if (!window.__track) window.__track = function(ev){ hit(ev); };   /* заявка через ШІ-чат (chat.js) теж рахується */
 
   var form = document.getElementById('leadForm'), lName = document.getElementById('lName'), lContact = document.getElementById('lContact'), lCom = document.getElementById('lCom'), lMsg = document.getElementById('lMsg'), lSubmit = document.getElementById('lSubmit'), lTg = document.getElementById('lTg');
   var gLabels = [document.querySelector('label[for="lName"]'), document.querySelector('label[for="lContact"]'), document.querySelector('label[for="lCom"]')], gTargets = [lName, lContact, lCom, lSubmit], gOn = false;
@@ -827,6 +834,12 @@ section{padding-block:68px;border-top:1px solid var(--line)}
   });
   syncTg(); guide();
 
+  if ('IntersectionObserver' in window){
+    var fo = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ hit('form_view'); fo.disconnect(); } }, {threshold: .3});
+    fo.observe(form);
+  }
+  form.addEventListener('input', function(){ hit('form_start'); });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!lName.value.trim() || !lContact.value.trim()){ lMsg.textContent = 'Вкажіть ім\'я і телефон або Telegram.'; return; }
@@ -836,9 +849,11 @@ section{padding-block:68px;border-top:1px solid var(--line)}
       type:'lead', name: lName.value.trim(), contact: lContact.value.trim(), service: 'Реклама в Facebook і Instagram',
       comment: lCom.value.trim() || 'Заявка зі сторінки ads.html', mode: 'site',
       sid: sid, ref: ref, us: us, pref: window.__pref ? window.__pref() : '',
-      page: location.pathname, hp: document.getElementById('lHp').value, ms: Date.now() - loadedAt
+      page: location.pathname, hp: document.getElementById('lHp').value, ms: Date.now() - loadedAt,
+      lang: (window.I18N && I18N.lang) || 'uk'
     })}).then(function(r){ return r.json(); }).then(function(j){
       if (!j || !j.ok) throw new Error();
+      hit('lead');
       form.hidden = true; document.getElementById('lDone').hidden = false;
     }).catch(function(){
       lMsg.textContent = 'Не вдалося надіслати. Напишіть у Telegram — повідомлення вже готове.';

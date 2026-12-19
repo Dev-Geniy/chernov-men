@@ -241,6 +241,17 @@
     W.confirm = function (m) { return oc.call(W, I.t(m)); };
   }
 
+  /* Посилання на клієнтського бота з англійської версії: ?start=en, щоб бот одразу говорив англійською.
+     Посилання, що вже мають start (номер заявки, код партнера), не чіпаємо. */
+  function botLinks() {
+    D.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="t.me/chernov_agency_bot"]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/[?&]start=/.test(h)) return;
+      a.setAttribute('href', h.replace(/\/?(#.*)?$/, '') + (h.indexOf('?') > -1 ? '&' : '?') + 'start=en');
+    }, true);
+  }
   function run() {
     if (ran) return; ran = true;
     if (W.__i18nCollect) I.pre = I.collect();
@@ -249,6 +260,7 @@
       walk(D.body, false);
       observe();
       reveal();
+      botLinks();
     }
     wireSwitch();
     restoreScroll();
