@@ -161,7 +161,7 @@
     '<header class="aic-h"><span class="ava"><i></i></span>' +
       '<div class="tt"><b>ШІ-консультант</b><small><span class="st">онлайн · відповідає за секунди</span><span class="st-dots"><i></i><i></i><i></i></span></small></div>' +
       '<button type="button" class="aic-hb" data-min aria-label="Згорнути чат">' + I.down + '</button></header>' +
-    '<div class="aic-log" aria-live="polite"></div>' +
+    '<div class="aic-log" aria-live="polite" data-i18n-skip></div>' +
     '<div class="aic-chips"></div>' +
     '<form class="aic-f"><input class="aic-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<textarea rows="1" maxlength="700" placeholder="Напишіть питання…" aria-label="Ваше питання"></textarea>' +
@@ -179,9 +179,13 @@
   var src = {}; try { src = JSON.parse(ss('src') || 'null') || {}; } catch(e){}
   var msgs = []; try { msgs = JSON.parse(ss('aic_log') || '[]'); } catch(e){}
   var isOpen = false, busy = false, rendered = false;
-  var HELLO = 'Вітаю! Я ШІ-консультант Євгена Чернова. Підкажу ціни й терміни і що підійде саме вашому бізнесу: сайт, CRM, реклама чи ШІ-помічник.\n\nПро що хочете дізнатися?';
-  var PEEK = 'Привіт! Підкажу ціни й терміни за хвилину. Що вас цікавить?';
-  var CHIPS = ['Скільки коштує сайт?', 'Що вміє ШІ-помічник?', 'Потрібна CRM для заявок', 'Як проходить безкоштовний аудит?'];
+  /* англійська версія сайту (i18n.js ставить lang="en" ще до завантаження чату) */
+  var EN = document.documentElement.lang === 'en';
+  var HELLO = EN ? 'Hi! I\'m Evgen Chernov\'s AI consultant. I\'ll tell you about prices and timelines and what fits your business best: a website, CRM, ads or an AI assistant.\n\nWhat would you like to know?'
+    : 'Вітаю! Я ШІ-консультант Євгена Чернова. Підкажу ціни й терміни і що підійде саме вашому бізнесу: сайт, CRM, реклама чи ШІ-помічник.\n\nПро що хочете дізнатися?';
+  var PEEK = EN ? 'Hi! I\'ll tell you prices and timelines in a minute. What are you interested in?' : 'Привіт! Підкажу ціни й терміни за хвилину. Що вас цікавить?';
+  var CHIPS = EN ? ['How much does a website cost?', 'What can the AI assistant do?', 'I need a CRM for leads', 'How does the free audit work?']
+    : ['Скільки коштує сайт?', 'Що вміє ШІ-помічник?', 'Потрібна CRM для заявок', 'Як проходить безкоштовний аудит?'];
 
   /* ================= безпечний Markdown ================= */
   function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -234,13 +238,13 @@
   function showTyping(){
     if (typingEl) typingEl.remove();
     typingEl = document.createElement('div'); typingEl.className = 'aic-m ai typing new';
-    typingEl.innerHTML = '<span class="aic-dots" aria-label="Консультант друкує"><i></i><i></i><i></i></span>';
+    typingEl.innerHTML = '<span class="aic-dots" aria-label="' + (EN ? 'The consultant is typing' : 'Консультант друкує') + '"><i></i><i></i><i></i></span>';
     log.appendChild(typingEl); log.scrollTop = log.scrollHeight;
   }
   function setBusy(v){
     busy = v;
     root.classList.toggle('busy', v); box.classList.toggle('busy', v);
-    stTxt.textContent = v ? 'друкує' : 'онлайн · відповідає за секунди';
+    stTxt.textContent = v ? (EN ? 'typing' : 'друкує') : (EN ? 'online · replies in seconds' : 'онлайн · відповідає за секунди');
     if (!v && typingEl){ typingEl.remove(); typingEl = null; }
   }
 
@@ -294,7 +298,7 @@
     msgs.push({ r: 'me', t: text }); save(); bubble('me', text, '', true);
     ta.value = ''; grow(); send.disabled = true;
     setBusy(true); showTyping();
-    var body = JSON.stringify({ type: 'chat', sid: sid, text: text, page: location.pathname, ref: src.ref || '', us: src.us || '', hp: hp.value, pref: window.__pref ? window.__pref() : '' });
+    var body = JSON.stringify({ type: 'chat', sid: sid, text: text, page: location.pathname, ref: src.ref || '', us: src.us || '', hp: hp.value, pref: window.__pref ? window.__pref() : '', lang: EN ? 'en' : 'uk' });
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 45000);
     fetch(API, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctrl ? ctrl.signal : undefined })
@@ -312,7 +316,7 @@
       .catch(function(){
         setBusy(false);
         if (!isOpen) open(false);
-        bubble('ai', 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену в Telegram: @' + OWNER, 'err', true);
+        bubble('ai', (EN ? 'Couldn\'t get a reply. Try again or message Evgen on Telegram: @' : 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену в Telegram: @') + OWNER, 'err', true);
       })
       .then(function(){ clearTimeout(timer); send.disabled = !ta.value.trim(); if (isOpen && !mobile()) ta.focus(); });
   }
