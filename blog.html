@@ -378,6 +378,30 @@ button{font:inherit;color:inherit}
 <div class="toast" id="toast" hidden></div>
 
 <script src="config.js?v=20261112"></script>
+<script>
+/* Партнерська програма: код партнера в блозі передається як ?r=КОД (бо ?p= тут — адреса статті).
+   Зберігається на 60 днів, як ?p= на головній: перший перехід важливіший. Далі код іде в заявки, чат і аналітику партнера. */
+(function(){
+  var K = 'ca_pref', D = 60 * 864e5, s = null, q = '', first = false;
+  try { s = JSON.parse(localStorage.getItem(K) || 'null'); } catch(e){}
+  if (s && !(Date.now() - s.t < D)) s = null;
+  try { q = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch(e){}
+  if (q && !s){ s = {c: q, t: Date.now()}; first = true; try { localStorage.setItem(K, JSON.stringify(s)); } catch(e){} }
+  window.__pref = function(){ return s ? s.c : ''; };
+  var psid = '';
+  if (s){ try { psid = sessionStorage.getItem('ca_psid') || ''; if (!psid){ psid = 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sessionStorage.setItem('ca_psid', psid); } } catch(e){ psid = 'p' + Math.random().toString(36).slice(2, 12); } }
+  window.__psid = function(){ return psid; };
+  var A = ((window.SITE_CONFIG || {}).API_URL || '').trim();
+  if (s && A && !navigator.webdriver){
+    var ref = ''; try { if (document.referrer){ var r = new URL(document.referrer); if (r.host !== location.host) ref = r.host; } } catch(e){}
+    var us = ''; try { us = new URLSearchParams(location.search).get('utm_source') || ''; } catch(e){}
+    var mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    var b = JSON.stringify({type: 'pvisit', pref: s.c, psid: psid, first: first, page: location.pathname, ref: ref, us: us,
+      dev: mob ? (Math.min(screen.width, screen.height) >= 600 ? 't' : 'm') : 'd'});
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(A, new Blob([b], {type: 'text/plain'})))) fetch(A, {method: 'POST', body: b, mode: 'no-cors', keepalive: true}); } catch(e){}
+  }
+})();
+</script>
 <script src="chat.js?v=20261219" defer></script>
 <script>
 (function(){
@@ -626,7 +650,9 @@ button{font:inherit;color:inherit}
     return function(ev, page, onceKey){
       if (!API || navigator.webdriver) return;
       if (onceKey){ if (once[onceKey]) return; once[onceKey] = 1; }
-      var body = JSON.stringify({type:'hit', ev: ev, sid: sid, page: page, dev: dev, lang: (navigator.language || '').slice(0, 5), w: window.innerWidth, ref: src.ref || '', us: src.us || '', uc: src.uc || ''});
+      var d = {type:'hit', ev: ev, sid: sid, page: page, dev: dev, lang: (navigator.language || '').slice(0, 5), w: window.innerWidth, ref: src.ref || '', us: src.us || '', uc: src.uc || ''};
+      if (window.__pref && window.__pref()){ d.pref = window.__pref(); d.psid = window.__psid ? window.__psid() : ''; }
+      var body = JSON.stringify(d);
       try { if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], {type: 'text/plain'}))) return; } catch(e){}
       try { fetch(API, {method: 'POST', body: body, keepalive: true, mode: 'no-cors'}); } catch(e){}
     };
