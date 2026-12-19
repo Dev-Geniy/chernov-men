@@ -13,6 +13,7 @@
   var me = D.currentScript;
   var dicts = ((me && me.getAttribute('data-dict')) || '').split(/[\s,]+/).filter(Boolean);
   var VER = (me && me.getAttribute('data-v')) || '1';
+  var BASE = me && me.src ? me.src.replace(/i18n\.js[^/]*$/, '') : '';
 
   function read() { try { var s = localStorage.getItem(KEY); return s === 'en' || s === 'uk' ? s : ''; } catch (e) { return ''; } }
   function save(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
@@ -64,17 +65,18 @@
 
   /* перемикач UA / EN: стилі спільні для всіх сторінок */
   var css = '.lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1.5px solid var(--line,#D9DED9);border-radius:999px;background:var(--surface,#fff);flex:none}' +
-    '.lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:999px;font:600 13px/1 var(--f-body,system-ui,sans-serif);letter-spacing:.02em;text-decoration:none;color:var(--muted,#5C6660)}' +
+    '.lang-sw a{margin:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:999px;font:600 13px/1 var(--f-body,system-ui,sans-serif);letter-spacing:.02em;text-decoration:none;color:var(--muted,#5C6660)}' +
     '.lang-sw a:hover{color:var(--ink,#141C18)}' +
     '.lang-sw a[aria-current="true"]{background:var(--ink,#141C18);color:var(--bg,#fff)}' +
+    '.lang-sw.float{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));z-index:60}' +
     'html.i18n-wait body{opacity:0}';
   D.write('<style id="i18n-css">' + css + '</style>');
 
   if (lang === 'en') {
     H.lang = 'en';
     H.classList.add('i18n-wait');
-    D.write('<script src="lang/en-common.js?v=' + VER + '"><\/script>');
-    for (var i = 0; i < dicts.length; i++) D.write('<script src="lang/en-' + dicts[i] + '.js?v=' + VER + '"><\/script>');
+    D.write('<script src="' + BASE + 'lang/en-common.js?v=' + VER + '"><\/script>');
+    for (var i = 0; i < dicts.length; i++) D.write('<script src="' + BASE + 'lang/en-' + dicts[i] + '.js?v=' + VER + '"><\/script>');
     setTimeout(reveal, 2500);
   }
 
@@ -115,9 +117,10 @@
 
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, TEMPLATE: 1 };
   var INLINE = { B: 1, STRONG: 1, I: 1, EM: 1, SMALL: 1, BR: 1, SUP: 1, SUB: 1, U: 1, MARK: 1, SPAN: 1, A: 1, CODE: 1, S: 1, ABBR: 1, TIME: 1, Q: 1, WBR: 1, KBD: 1 };
-  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'data-tip', 'label', 'aria-description', 'data-title'];
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'data-tip', 'label', 'aria-description', 'data-title', 'data-q', 'data-chat-ask', 'data-ask', 'data-msg'];
 
   function skipEl(el) { return SKIP[el.nodeName] || (el.hasAttribute && (el.hasAttribute('data-i18n-skip') || el.isContentEditable)); }
+  function inSkip(n) { var e = n.nodeType === 1 ? n : n.parentElement; return !!(e && e.closest && e.closest('[data-i18n-skip]')); }
   function inlineOnly(el) {
     for (var c = el.firstChild; c; c = c.nextSibling) {
       if (c.nodeType === 1) { if (!INLINE[c.nodeName] || c.hasAttribute('data-i18n-skip') || !inlineOnly(c)) return false; }
@@ -226,11 +229,12 @@
         if (r.type === 'childList') {
           for (var j = 0; j < r.addedNodes.length; j++) {
             var n = r.addedNodes[j];
+            if (inSkip(n)) continue;
             if (n.nodeType === 3) doText(n, true); else if (n.nodeType === 1) walk(n, true);
           }
-        } else if (r.type === 'characterData') doText(r.target, true);
+        } else if (r.type === 'characterData') { if (!inSkip(r.target)) doText(r.target, true); }
         else if (r.type === 'attributes') {
-          if (r.target.nodeName === 'TITLE') continue;
+          if (r.target.nodeName === 'TITLE' || inSkip(r.target)) continue;
           doAttrs(r.target);
         }
       }

@@ -7,6 +7,10 @@
 <meta name="description" content="Безкоштовний онлайн-редактор одного HTML-файла: код і результат поруч, перевірка без ШІ, ШІ з вашим ключем. Працює прямо на цій сторінці.">
 <link rel="icon" href="img/face.png">
 <link rel="canonical" href="https://chernov.men/mono-pen.html">
+<link rel="alternate" hreflang="uk" href="https://chernov.men/mono-pen.html">
+<link rel="alternate" hreflang="en" href="https://chernov.men/mono-pen.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://chernov.men/mono-pen.html">
+<script src="i18n.js?v=2" data-dict="mono-pen" data-v="2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600&display=swap">
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -42,11 +46,13 @@ iframe{z-index:1}
   <a href="tools.html">← Усі сервіси</a>
   <span class="t"><b>MonoPen</b> <span>· безкоштовно, проекти зберігаються у вашому браузері</span></span>
   <a href="https://dev-geniy.github.io/mono-pen/" target="_blank" rel="noopener">На весь екран ↗</a>
+  <div class="lang-sw" role="group" aria-label="Мова сайту / Language"><a href="?lang=uk" data-lang="uk" hreflang="uk" lang="uk">UA</a><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a></div>
   <a class="cta" href="index.html#lead">Потрібен свій сайт?</a>
 </header>
 <div class="frame">
   <div class="fb"><p>Завантажую редактор…<br>Якщо він не з'явився, <a href="https://dev-geniy.github.io/mono-pen/" target="_blank" rel="noopener">відкрийте його в новій вкладці</a>.</p></div>
   <iframe src="https://dev-geniy.github.io/mono-pen/" title="MonoPen: редактор одного HTML-файла" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
 </div>
+<script>window.I18N&&I18N.run()</script>
 </body>
 </html>

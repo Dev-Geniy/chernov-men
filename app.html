@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script src="i18n.js?v=2" data-dict="app" data-v="2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chernov Agency · застосунок</title>
 <meta name="description" content="Сайти, CRM, реклама і ШІ-помічники для бізнесу. Послуги, кейси, ціни і контакти Євгена Чернова в одному застосунку.">
@@ -425,6 +426,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
   <header class="top">
     <span class="face" role="img" aria-label="Фото Євгена"></span>
     <div class="who"><b>Chernov Agency</b><small>Євген Чернов · сайти, CRM, реклама, ШІ</small></div>
+    <div class="lang-sw" role="group" aria-label="Мова сайту / Language"><a href="?lang=uk" data-lang="uk" hreflang="uk" lang="uk">UA</a><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a></div>
     <button class="hdr-lead" id="hdrLead" type="button" data-go="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Заявка</button>
   </header>
 
@@ -911,7 +913,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
       <div><b id="chatTitle">ШІ-помічник Євгена</b><small>онлайн · відповідає за кілька секунд</small></div>
       <button class="x" type="button" data-close aria-label="Закрити">×</button>
     </div>
-    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-log" id="chatLog" aria-live="polite" data-i18n-skip></div>
     <div class="chat-quick" id="chatQuick">
       <button type="button" data-q="Хочу більше заявок для свого бізнесу. З чого почати?">📈 Більше заявок</button>
       <button type="button" data-q="Що вміє ШІ-помічник і скільки коштує впровадження?">✨ ШІ-помічник</button>
@@ -926,6 +928,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
   </div>
 </div>
 
+<script>window.I18N&&I18N.run()</script>
 <script src="config.js"></script>
 <script>
 /* Партнерська програма: код ?p=… зберігається на 60 днів (перший перехід важливіший), додається до заявок і чату,
@@ -1203,6 +1206,7 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
   }
   function greet(){
     var n = tgUser && tgUser.first_name ? ', ' + tgUser.first_name : '';
+    if (document.documentElement.lang === 'en') return 'Hi' + n + '! I\'m Evgen\'s AI assistant 👋\n\nI\'ll help you find the right solution for your business: **an AI assistant and automation**, **a website or CRM** or **Instagram and Facebook ads**.\n\nWhat does your business do and what would you like to improve?';
     return 'Привіт' + n + '! Я ШІ-помічник Євгена 👋\n\nДопоможу підібрати рішення для вашого бізнесу: **ШІ-помічник і автоматизація**, **сайт чи CRM** або **реклама в Instagram і Facebook**.\n\nЧим ви займаєтесь і що хотіли б покращити?';
   }
   function initChat(){
@@ -1224,20 +1228,20 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%, var(--signal
     chatQuick.hidden = true;
     addMsg('me', text);
     chatInput.value = ''; autosize();
-    if (!API){ addMsg('err', 'Чат ще налаштовується. Напишіть Євгену: @me_evgen_chernov'); return; }
+    if (!API){ addMsg('err', (document.documentElement.lang === 'en' ? 'The chat is still being set up. Message Evgen: ' : 'Чат ще налаштовується. Напишіть Євгену: ') + '@me_evgen_chernov'); return; }
     chatBusy = true; chatSend.disabled = true;
     var typing = document.createElement('div'); typing.className = 'typing'; typing.innerHTML = '<i></i><i></i><i></i>';
     chatLog.appendChild(typing); chatLog.scrollTop = chatLog.scrollHeight;
     function done(j, code){
       if (typing.parentNode) typing.parentNode.removeChild(typing);
       chatBusy = false; chatSend.disabled = false;
-      if (!j || !j.reply){ addMsg('err', 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену: @me_evgen_chernov\n(код: ' + (code || (j && j.error) || 'empty') + ')'); return; }
+      if (!j || !j.reply){ addMsg('err', (document.documentElement.lang === 'en' ? 'Couldn\'t get a reply. Try again or message Evgen: @me_evgen_chernov\n(code: ' : 'Не вдалося отримати відповідь. Спробуйте ще раз або напишіть Євгену: @me_evgen_chernov\n(код: ') + (code || (j && j.error) || 'empty') + ')'); return; }
       addMsg('ai', j.reply);
-      if (j.lead){ addMsg('sys', '✅ Заявку на безкоштовний аудит передано Євгену'); haptic('ok'); window.__track('lead'); }
+      if (j.lead){ addMsg('sys', document.documentElement.lang === 'en' ? '✅ Your free audit request has been passed to Evgen' : '✅ Заявку на безкоштовний аудит передано Євгену'); haptic('ok'); window.__track('lead'); }
       else haptic();
     }
     apiCall({type:'chat', sid: chatSid, text: text, page: tg ? 'Mini App' : '/app.html',
-      initData: tg ? tg.initData : '', ref: document.referrer || '', hp: '', pref: window.__pref ? window.__pref() : ''}, done);
+      initData: tg ? tg.initData : '', ref: document.referrer || '', hp: '', pref: window.__pref ? window.__pref() : '', lang: document.documentElement.lang === 'en' ? 'en' : 'uk'}, done);
   }
   function autosize(){ chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight + 2, 120) + 'px'; }
   chatInput.addEventListener('input', autosize);

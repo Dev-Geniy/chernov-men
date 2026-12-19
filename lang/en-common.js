@@ -17,5 +17,9 @@ I18N.add({ map: {
 "Відповідає ШІ і може помилятися · <a href=\"https://t.me/me_evgen_chernov\" target=\"_blank\" rel=\"noopener\">написати Євгену</a>": "Answers come from AI and may contain mistakes · <a href=\"https://t.me/me_evgen_chernov\" target=\"_blank\" rel=\"noopener\">message Evgen</a>",
 "Відповідає ШІ і може помилятися ·": "Answers come from AI and may contain mistakes ·",
 "написати Євгену": "message Evgen",
+"Хочу більше заявок для свого бізнесу. З чого почати?": "I want more leads for my business. Where do I start?",
+"Що вміє ШІ-помічник і скільки коштує впровадження?": "What can the AI assistant do and how much does it cost to set up?",
+"Скільки коштує сайт або лендінг?": "How much does a website or landing page cost?",
+"Хочу записатися на безкоштовну консультацію-аудит": "I'd like to book a free consultation and audit",
 "Закрити": "Close"
 } });
