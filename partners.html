@@ -1200,11 +1200,12 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
                 <div><span class="lbl">Сайт агентства</span><div class="linkbox"><code id="lSite"></code><button class="btn small" type="button" data-copy="lSite">Копіювати</button></div></div>
                 <div><span class="lbl">Telegram-бот (ціни, кейси, ШІ-консультант)</span><div class="linkbox"><code id="lBot"></code><button class="btn small" type="button" data-copy="lBot">Копіювати</button></div></div>
                 <div><span class="lbl">Сторінка «Про мене» для соцмереж</span><div class="linkbox"><code id="lBio"></code><button class="btn small" type="button" data-copy="lBio">Копіювати</button></div></div>
+                <div><span class="lbl">Блог агентства (статті для клієнтів)</span><div class="linkbox"><code id="lBlog"></code><button class="btn small" type="button" data-copy="lBlog">Копіювати</button></div></div>
                 <div class="utm">
                   <b style="font-size:14.5px">Посилання для каналу</b>
                   <span style="font-size:13.5px;color:var(--muted)">Окреме посилання для кожного каналу — і в «Аналітиці» видно, що реально приводить людей.</span>
                   <div class="chips" id="utmCh"></div>
-                  <div class="row"><select id="utmTo" aria-label="Куди веде"><option value="site">на сайт агентства</option><option value="bio">на сторінку «Про мене»</option></select></div>
+                  <div class="row"><select id="utmTo" aria-label="Куди веде"><option value="site">на сайт агентства</option><option value="bio">на сторінку «Про мене»</option><option value="blog">на блог агентства</option></select></div>
                   <div class="linkbox"><code id="lUtm"></code><button class="btn small" type="button" data-copy="lUtm">Копіювати</button></div>
                 </div>
                 <div class="share">
@@ -1912,7 +1913,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   var UTM = ['instagram', 'tiktok', 'telegram', 'facebook', 'youtube', 'threads', 'viber', 'linkedin'], utmSel = 'instagram';
   function renderUtm(){
     if (!data) return;
-    var base = $('utmTo').value === 'bio' ? data.links.bio : data.links.site;
+    var to = $('utmTo').value;
+    var base = to === 'bio' ? data.links.bio : to === 'blog' ? (data.links.blog || data.links.site.replace(/\/\?p=/, '/blog.html?r=')) : data.links.site;
     $('lUtm').textContent = base + (base.indexOf('?') > -1 ? '&' : '?') + 'utm_source=' + utmSel;
   }
   UTM.forEach(function(u){ var b = el('button', 'chip', u.charAt(0).toUpperCase() + u.slice(1)); b.type = 'button'; b.setAttribute('aria-pressed', u === utmSel ? 'true' : 'false');
@@ -1941,6 +1943,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     kpi(k, 'Нових переходів', nf(p.clicks), {num: p.clicks, sub: 'людей уперше за посиланням'});
     $('cCode').textContent = p.code; $('cDays').textContent = data.days || 60;
     $('lSite').textContent = L.site; $('lBot').textContent = L.bot; $('lBio').textContent = L.bio;
+    $('lBlog').textContent = L.blog || L.site.replace(/\/\?p=/, '/blog.html?r=');
     renderUtm();
     var txt = 'Раджу Євгена Чернова і Chernov Agency: сайти, CRM, реклама в Facebook і Instagram, ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна. ' + L.site;
     $('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(L.site) + '&text=' + encodeURIComponent('Раджу Chernov Agency: сайти, CRM, реклама і ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна.');
