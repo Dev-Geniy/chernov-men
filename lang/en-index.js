@@ -791,3 +791,20 @@ map2: {"Сайти, CRM, Telegram-боти і застосунки під клю
 }
 
 });
+
+/* Спливаюче вікно запису на аудит (головна) */
+I18N.add({
+map: {
+"<span class=\"face\" aria-hidden=\"true\"></span><span>Євген Чернов<small>Chernov Agency</small></span>": "<span class=\"face\" aria-hidden=\"true\"></span><span>Evgen Chernov<small>Chernov Agency</small></span>",
+"Безкоштовно · 30 хвилин": "Free · 30 minutes",
+"Розберу ваш сайт і заявки за 30 хвилин": "I'll review your website and leads in 30 minutes",
+"Розберу вашу рекламу і заявки за 30 хвилин": "I'll review your ads and leads in 30 minutes",
+"Покажу, яку рутину забере ШІ, за 30 хвилин": "In 30 minutes I'll show you which routine AI can take over",
+"Аудит без зобов'язань: покажу, де ви втрачаєте клієнтів, що виправити першим і скільки це коштуватиме.": "A no-obligation audit: I'll show you where you lose customers, what to fix first and what it will cost.",
+"Записатися безкоштовно": "Book a free audit",
+"Напишу вам протягом дня. Без спаму.": "I'll get back to you within a day. No spam.",
+"Дивитися далі": "Keep browsing",
+"Не вдалося надіслати. Напишіть мені в Telegram: @me_evgen_chernov": "Couldn't send it. Message me on Telegram: @me_evgen_chernov",
+"Форма ще налаштовується. Напишіть мені в Telegram: @me_evgen_chernov": "The form is still being set up. Message me on Telegram: @me_evgen_chernov"
+}
+});
