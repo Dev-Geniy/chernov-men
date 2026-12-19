@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="uk" href="https://chernov.men/">
 <link rel="alternate" hreflang="en" href="https://chernov.men/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://chernov.men/">
-<script src="i18n.js?v=2" data-dict="index" data-v="1"></script>
+<script src="i18n.js?v=2" data-dict="index" data-v="2"></script>
 <meta name="description" content="Сайти, CRM, Telegram-боти і застосунки під ключ. Реклама в Facebook і Instagram, яка приводить заявки. ШІ-помічник, який відповідає клієнтам 24/7. Євген Чернов.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Євген Чернов · сайти, CRM, реклама і ШІ">
@@ -1073,6 +1073,29 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 @keyframes gbtn{0%{box-shadow:0 0 0 0 var(--accent)}70%,100%{box-shadow:0 0 0 12px transparent}}
 .lead-done .btn{width:100%}
 
+/* спливаюче вікно: запис на аудит (тільки на головній) */
+.ap{position:fixed;inset:0;z-index:85;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:rgba(8,12,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));overscroll-behavior:contain}
+.ap-panel{position:relative;min-width:0;background:var(--bg);border-radius:24px;width:min(440px, 100%);max-height:100%;overflow:auto;padding:26px 26px 18px;display:grid;gap:14px;box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+.ap-panel h2{font-size:24px;line-height:1.2}
+.ap-panel .ap-sub{color:var(--muted);font-size:15px}
+.ap-gift{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 12px;justify-self:start}
+.ap .lead-form{gap:6px}
+.ap .lead-form label{margin-top:4px}
+.ap .lead-form .btn{margin-top:10px}
+.ap-note{font-size:13px;color:var(--muted);text-align:center}
+.ap .lead-msg:empty{display:none}
+.ap-later{font:inherit;font-size:15px;font-weight:600;background:none;border:0;color:var(--muted);padding:10px;cursor:pointer;justify-self:center;border-radius:10px}
+.ap-later:hover,.ap-later:focus-visible{color:var(--ink)}
+@media (prefers-reduced-motion: no-preference){ .ap:not([hidden]) .ap-panel{animation:zoomin .25s ease-out} }
+@media (max-width:560px){
+  .ap{place-items:end center;padding:0}
+  .ap-panel{width:100%;border-radius:22px 22px 0 0;padding:22px 20px calc(10px + env(safe-area-inset-bottom, 0px))}
+  .ap-panel h2{font-size:21px}
+  @media (prefers-reduced-motion: no-preference){ .ap:not([hidden]) .ap-panel{animation:apUp .3s ease-out} }
+}
+@keyframes apUp{from{transform:translateY(100%)}to{transform:none}}
+
 /* онбординг: повноекранна модалка-бриф */
 html.ob-lock body{position:fixed;left:0;right:0;overflow:hidden}
 .ob{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(8,12,10,.5);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
@@ -2071,6 +2094,28 @@ textarea.ob-input{min-height:130px;resize:vertical}
     </div>
   </div>
 
+  <div class="ap" id="ap" role="dialog" aria-modal="true" aria-label="Запис на безкоштовний аудит" hidden>
+    <div class="ap-panel">
+      <div class="me"><span class="face" aria-hidden="true"></span><span>Євген Чернов<small>Chernov Agency</small></span></div>
+      <span class="ap-gift">Безкоштовно · 30 хвилин</span>
+      <h2 data-mode="site" class="swap">Розберу ваш сайт і заявки за 30 хвилин</h2>
+      <h2 data-mode="ads" class="swap" hidden>Розберу вашу рекламу і заявки за 30 хвилин</h2>
+      <h2 data-mode="ai" class="swap" hidden>Покажу, яку рутину забере ШІ, за 30 хвилин</h2>
+      <p class="ap-sub">Аудит без зобов'язань: покажу, де ви втрачаєте клієнтів, що виправити першим і скільки це коштуватиме.</p>
+      <form class="lead-form" id="apForm" novalidate>
+        <label for="apName">Ваше ім'я</label>
+        <input id="apName" name="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Наприклад, Олена">
+        <label for="apContact">Телефон або Telegram</label>
+        <input id="apContact" name="contact" type="text" autocomplete="tel" maxlength="80" placeholder="+380… або @нік">
+        <input class="hp" id="apHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="apSubmit" type="submit">Записатися безкоштовно</button>
+        <p class="lead-msg" id="apMsg" aria-live="polite"></p>
+      </form>
+      <p class="ap-note">Напишу вам протягом дня. Без спаму.</p>
+      <button type="button" class="ap-later" id="apLater">Дивитися далі</button>
+    </div>
+  </div>
+
   <div class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="obQ" hidden>
     <div class="ob-panel">
       <div class="ob-top">
@@ -2709,6 +2754,18 @@ textarea.ob-input{min-height:130px;resize:vertical}
   [lName, lContact].forEach(function(el){ el.addEventListener('input', function(){ el.removeAttribute('aria-invalid'); lMsg.textContent = ''; buildLead(); }); });
   lService.addEventListener('change', function(){ lService.dataset.touched = '1'; buildLead(); });
   lSend.addEventListener('click', function(){ buildLead(); });
+  /* заявка вже є (з форми чи з вікна): форма внизу показує «Дякую», вікно більше не з'являється */
+  function leadSent(j, name, contact){
+    try { localStorage.setItem('ca_lead_sent', String(Date.now())); } catch(e){}
+    if (!lName.value.trim()) lName.value = name;
+    if (!lContact.value.trim()) lContact.value = contact;
+    buildLead();
+    document.getElementById('leadDoneTitle').textContent = 'Дякую, ' + name + '! Заявку отримав';
+    document.getElementById('leadForm').hidden = true;
+    document.getElementById('leadDone').hidden = false;
+    if (j && j.id){ var rm = document.getElementById('leadRemind'); rm.href = 'https://t.me/chernov_agency_bot?start=' + encodeURIComponent(j.id); rm.hidden = false; }
+    guideOff = true; guide();
+  }
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
     var bad = [lName, lContact].filter(function(el){ return !el.value.trim(); });
@@ -2728,11 +2785,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
          page: location.pathname, hp: document.getElementById('leadHp').value, ms: Date.now() - loadedAt})
       .then(function(j){
         T.send('lead', {}, 'lead');
-        document.getElementById('leadDoneTitle').textContent = 'Дякую, ' + lName.value.trim() + '! Заявку отримав';
-        document.getElementById('leadForm').hidden = true;
-        document.getElementById('leadDone').hidden = false;
-        if (j && j.id){ var rm = document.getElementById('leadRemind'); rm.href = 'https://t.me/chernov_agency_bot?start=' + encodeURIComponent(j.id); rm.hidden = false; }
-        guideOff = true; guide();
+        leadSent(j, lName.value.trim(), lContact.value.trim());
         try { if (window.clarity) window.clarity('event', 'lead_sent'); } catch(err){}
         setTimeout(function(){ OB.open({leadId: (j && j.id) || '', name: lName.value.trim(), contact: lContact.value.trim(), service: lService.value, format: leadFormat(), mode: curMode}); }, 450);
       })
@@ -2742,6 +2795,117 @@ textarea.ob-input{min-height:130px;resize:vertical}
       .then(function(){ lSubmit.disabled = false; lSubmit.textContent = 'Записатися на аудит'; });
   });
   buildLead();
+
+  /* ---------- Спливаюче вікно: запис на аудит ----------
+     Показ: 35 с активного часу на сторінці (телефон 45 с) і прокрутка хоча б третини сторінки;
+     на комп'ютері ще й коли курсор іде до закриття вкладки, але не раніше 15 с.
+     Не заважає: не з'являється, коли видно форму запису, відкриті чат, бриф чи інше вікно, або людина щось друкує.
+     Частота: раз за візит; після закриття 7 днів тиші; після заявки більше ніколи. */
+  (function(){
+    var ap = document.getElementById('ap'), form = document.getElementById('apForm');
+    if (!ap || !form) return;
+    var aName = document.getElementById('apName'), aContact = document.getElementById('apContact'),
+        aMsg = document.getElementById('apMsg'), aSubmit = document.getElementById('apSubmit');
+    var phone = window.matchMedia('(max-width: 560px), (pointer: coarse)').matches;
+    var NEED = phone ? 45 : 35, EXIT_MIN = 15, SCROLL = 0.3, QUIET_DAYS = 7;
+    var active = 0, maxScroll = 0, shown = false, done = false, leadInView = false, lastFocus = null, timer = null;
+    function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+    function allowed(){
+      if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent || '')) return false;
+      if (ls('ca_lead_sent')) return false;
+      var c = +ls('ca_pop_closed') || 0; if (c && Date.now() - c < QUIET_DAYS * 864e5) return false;
+      try { if (sessionStorage.getItem('ca_pop_shown')) return false; } catch(e){}
+      return true;
+    }
+    if (!allowed()) return;
+    function isOpen(id){ var el = document.getElementById(id); return el && !el.hidden; }
+    function busy(){
+      if (leadInView || !document.getElementById('leadDone').hidden) return true;
+      if (isOpen('ob') || isOpen('rvAll') || isOpen('rvForm') || isOpen('lightbox')) return true;
+      if (document.querySelector('.aic.open, dialog[open]')) return true;
+      var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+      return false;
+    }
+    function scrolled(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var r = h > 0 ? window.scrollY / h : 1; if (r > maxScroll) maxScroll = r;
+      return maxScroll;
+    }
+    var box = document.querySelector('#lead .audit-box');
+    if (box && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ leadInView = es[0].isIntersecting; }, {threshold: 0.2}).observe(box);
+    }
+    window.addEventListener('scroll', scrolled, {passive: true});
+    function tick(){
+      if (document.visibilityState === 'visible') active++;
+      if (active >= NEED && scrolled() >= SCROLL && !busy()) show('time');
+    }
+    timer = setInterval(tick, 1000);
+    if (!phone){
+      document.addEventListener('mouseout', function(e){
+        if (!shown && !e.relatedTarget && e.clientY <= 0 && active >= EXIT_MIN && !busy()) show('exit');
+      });
+    }
+    function show(why){
+      if (shown || done) return;
+      shown = true; clearInterval(timer);
+      try { sessionStorage.setItem('ca_pop_shown', '1'); } catch(e){}
+      lastFocus = document.activeElement;
+      ap.hidden = false;
+      if (!phone) setTimeout(function(){ aName.focus({preventScroll: true}); }, 60);
+      else document.getElementById('apLater').focus({preventScroll: true});
+      T.send('popup_show', {why: why, mode: curMode, sec: active}, 'popup_show');
+      try { if (window.clarity) window.clarity('event', 'popup_show'); } catch(err){}
+    }
+    function close(how){
+      if (ap.hidden) return;
+      ap.hidden = true;
+      if (!done){ try { localStorage.setItem('ca_pop_closed', String(Date.now())); } catch(e){} T.send('popup_close', {how: how}, 'popup_close'); }
+      if (lastFocus && lastFocus.focus) try { lastFocus.focus({preventScroll: true}); } catch(e){}
+    }
+    document.getElementById('apLater').addEventListener('click', function(){ close('later'); });
+    ap.addEventListener('click', function(e){ if (e.target === ap) close('outside'); });
+    document.addEventListener('keydown', function(e){
+      if (ap.hidden) return;
+      if (e.key === 'Escape'){ e.preventDefault(); close('esc'); return; }
+      if (e.key === 'Tab'){ /* фокус лишається у вікні */
+        var f = [].filter.call(ap.querySelectorAll('input:not(.hp), button'), function(el){ return !el.disabled && el.offsetParent; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+      }
+    });
+    [aName, aContact].forEach(function(el){ el.addEventListener('input', function(){ el.removeAttribute('aria-invalid'); aMsg.textContent = ''; }); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var bad = [aName, aContact].filter(function(el){ return !el.value.trim(); });
+      if (bad.length){
+        bad.forEach(function(el){ el.setAttribute('aria-invalid', 'true'); });
+        aMsg.textContent = 'Вкажіть ім\'я і телефон або Telegram, щоб я знав, кому відповісти.';
+        bad[0].focus(); return;
+      }
+      if (!API){ aMsg.textContent = 'Форма ще налаштовується. Напишіть мені в Telegram: @me_evgen_chernov'; return; }
+      var name = aName.value.trim(), contact = aContact.value.trim(), service = SERVICE[curMode] || lService.value;
+      aSubmit.disabled = true; aSubmit.textContent = 'Надсилаю…'; aMsg.textContent = '';
+      api({type:'lead', name: name, contact: contact, service: service,
+           comment: 'Аудит · заявка зі спливаючого вікна · формат обере в брифі', format: '', mode: curMode,
+           sid: T.sid, ref: T.src.ref || '', us: T.src.us || '', pref: window.__pref ? window.__pref() : '',
+           page: location.pathname + ' · вікно', hp: document.getElementById('apHp').value, ms: Date.now() - loadedAt})
+        .then(function(j){
+          done = true;
+          T.send('lead', {via: 'popup'}, 'lead');
+          T.send('popup_lead', {mode: curMode}, 'popup_lead');
+          try { if (window.clarity) window.clarity('event', 'lead_sent'); } catch(err){}
+          leadSent(j, name, contact);
+          ap.hidden = true;
+          setTimeout(function(){ OB.open({leadId: (j && j.id) || '', name: name, contact: contact, service: service, format: '', mode: curMode}); }, 150);
+        })
+        .catch(function(){
+          aMsg.textContent = 'Не вдалося надіслати. Напишіть мені в Telegram: @me_evgen_chernov';
+        })
+        .then(function(){ aSubmit.disabled = false; aSubmit.textContent = 'Записатися безкоштовно'; });
+    });
+  })();
 
   /* ---------- Зразок розрахунку + липка кнопка ---------- */
   (function(){
@@ -3132,6 +3296,7 @@ textarea.ob-input{min-height:130px;resize:vertical}
 /* ================= Ефекти сторінки: поява при прокрутці, глибина, паралакс (стиль і кольори ті самі) ================= */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 html{overflow-x:hidden}
+body{overflow-x:clip}
 .fx-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p, 0));pointer-events:none}
 .top{position:sticky;top:0;z-index:45;isolation:isolate;transition:padding .3s}
 .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:color-mix(in srgb, var(--bg) 84%, transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .3s;pointer-events:none}
