@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="uk" href="https://chernov.men/partners.html">
 <link rel="alternate" hreflang="en" href="https://chernov.men/partners.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://chernov.men/partners.html">
-<script src="i18n.js?v=2" data-dict="partners" data-v="2"></script>
+<script src="i18n.js?v=2" data-dict="partners" data-v="3"></script>
 <meta name="description" content="Рекомендуйте Chernov Agency: сайти, CRM, реклама і ШІ-помічники. Ви отримуєте 25% від суми кожної угоди одним платежем, щойно клієнт розрахувався.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Партнерська програма Chernov Agency · 25% від чеку">
@@ -1133,7 +1133,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   </main>
 
   <!-- ================= КАБІНЕТ ================= -->
-  <main id="cabinet" hidden data-i18n-skip>
+  <main id="cabinet" hidden>
     <div class="loading" id="cabLoad"><i></i>Відкриваю кабінет…</div>
     <div class="cab" id="cabBody" hidden>
       <div class="cab-h">
@@ -1171,7 +1171,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
               <span>Рекомендація ШІ</span>
               <button class="btn tiny" type="button" id="pcalcCopyBtn">Копіювати</button>
             </div>
-            <div class="pcalc-res-txt" id="pcalcOut"></div>
+            <div class="pcalc-res-txt" id="pcalcOut" data-i18n-skip></div>
           </div>
         </div>
       </div>
@@ -1419,7 +1419,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     <button class="btn small" type="button" id="docSave">Зберегти як план</button>
     <button class="ai-ib" type="button" id="docWide" aria-label="На всю ширину" title="На всю ширину"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
     <button class="np-x" type="button" id="docX" aria-label="Закрити документ">×</button></div>
-  <div class="docp-b" id="docScroll"><h1 class="docp-title" id="docH"></h1><div class="docp-meta" id="docM"></div><div class="md" id="docB"></div></div>
+  <div class="docp-b" id="docScroll"><h1 class="docp-title" id="docH" data-i18n-skip></h1><div class="docp-meta" id="docM"></div><div class="md" id="docB" data-i18n-skip></div></div>
 </aside>
 <div class="toast" id="toast" hidden></div>
 
@@ -1430,13 +1430,16 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   var CFG = window.SITE_CONFIG || {};
   var API = (CFG.API_URL || '').trim();
   var RATE = 0.25, KEY_LS = 'ca_pk';
-  function pctTxt(r){ return (Math.round(r * 1000) / 10).toLocaleString('uk-UA') + '%'; }
+  var EN = document.documentElement.lang === 'en', LOC = EN ? 'en-US' : 'uk-UA';
+  function LN(uk, en){ return EN ? en : uk; }
+  function tx(s){ return EN && s && window.I18N ? I18N.t(s) : s; }
+  function pctTxt(r){ return (Math.round(r * 1000) / 10).toLocaleString(LOC) + '%'; }
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia && matchMedia('(pointer: fine)').matches;
   if (RM) document.documentElement.classList.add('rm');
   var $ = function(id){ return document.getElementById(id); };
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function nf(n){ return Math.round(n).toLocaleString('uk-UA'); }
+  function nf(n){ return Math.round(n).toLocaleString(LOC); }
   function money(n){ return nf(n) + '$'; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function toast(t){ var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(x._t); x._t = setTimeout(function(){ x.hidden = true; }, 2600); }
@@ -1879,7 +1882,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     opt = opt || {};
     var k = el('div', 'kpi' + (opt.hero ? ' main' : '')); k.appendChild(el('span', '', label));
     var b = el('b', '', value); k.appendChild(b);
-    if (opt.num != null && !RM){ var to = opt.num, suf = opt.suf || '', t0 = null; b.textContent = '0' + suf; (function st(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3); b.textContent = (opt.pct ? (Math.round(to * e * 10) / 10).toLocaleString('uk-UA') : nf(to * e)) + suf; if (p < 1) requestAnimationFrame(st); })(performance.now()); }
+    if (opt.num != null && !RM){ var to = opt.num, suf = opt.suf || '', t0 = null; b.textContent = '0' + suf; (function st(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3); b.textContent = (opt.pct ? (Math.round(to * e * 10) / 10).toLocaleString(LOC) : nf(to * e)) + suf; if (p < 1) requestAnimationFrame(st); })(performance.now()); }
     if (opt.delta) k.appendChild(opt.delta);
     if (opt.sub) k.appendChild(el('small', '', opt.sub));
     box.appendChild(k); return k;
@@ -1924,14 +1927,14 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   function renderCabinet(){
     var p = data.partner, L = data.links, T = data.totals;
     $('cabBody').hidden = false;
-    $('cName').textContent = 'Вітаю, ' + p.name.split(' ')[0] + '!';
+    $('cName').textContent = LN('Вітаю, ', 'Hi, ') + p.name.split(' ')[0] + '!';
     var st = $('cStatus'); st.className = 'badge ' + stageBadge(p.status); st.textContent = p.status === 'Нова заявка' ? 'Заявка на розгляді' : p.status;
     var note = $('cNote');
     if (p.status === 'Нова заявка'){ note.hidden = false; note.textContent = 'Євген перевіряє вашу заявку. Посилання вже працює: клієнти, які прийдуть за ним, закріплюються за вами.'; }
-    else if (p.status === 'Пауза' || p.status === 'Відхилено'){ note.hidden = false; note.textContent = 'Участь у програмі зараз ' + (p.status === 'Пауза' ? 'на паузі' : 'не підтверджена') + ': нові клієнти за посиланням не закріплюються. Питання? Напишіть Євгену: @me_evgen_chernov'; }
+    else if (p.status === 'Пауза' || p.status === 'Відхилено'){ note.hidden = false; note.textContent = EN ? 'Your participation in the program is ' + (p.status === 'Пауза' ? 'paused' : 'not confirmed') + ': new clients from your link are not assigned to you right now. Questions? Message Evgen: @me_evgen_chernov' : 'Участь у програмі зараз ' + (p.status === 'Пауза' ? 'на паузі' : 'не підтверджена') + ': нові клієнти за посиланням не закріплюються. Питання? Напишіть Євгену: @me_evgen_chernov'; }
     else note.hidden = true;
     RATE = p.rate || data.rate || .25;
-    $('cRate').textContent = 'Ставка ' + pctTxt(RATE);
+    $('cRate').textContent = LN('Ставка ', 'Rate ') + pctTxt(RATE);
     document.querySelectorAll('.rateTxt').forEach(function(x){ x.textContent = pctTxt(RATE); });
     renderNotes();
     renderPay();
@@ -1945,17 +1948,17 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     $('lSite').textContent = L.site; $('lBot').textContent = L.bot; $('lBio').textContent = L.bio;
     $('lBlog').textContent = L.blog || L.site.replace(/\/\?p=/, '/blog.html?r=');
     renderUtm();
-    var txt = 'Раджу Євгена Чернова і Chernov Agency: сайти, CRM, реклама в Facebook і Instagram, ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна. ' + L.site;
-    $('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(L.site) + '&text=' + encodeURIComponent('Раджу Chernov Agency: сайти, CRM, реклама і ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна.');
+    var txt = LN('Раджу Євгена Чернова і Chernov Agency: сайти, CRM, реклама в Facebook і Instagram, ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна. ', 'I recommend Evgen Chernov and Chernov Agency: websites, CRM, Facebook and Instagram ads, AI assistants for business. The first consultation and audit is free. ') + L.site;
+    $('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(L.site) + '&text=' + encodeURIComponent(LN('Раджу Chernov Agency: сайти, CRM, реклама і ШІ-помічники для бізнесу. Перша консультація-аудит безкоштовна.', 'I recommend Chernov Agency: websites, CRM, ads and AI assistants for business. The first consultation and audit is free.'));
     $('shText').onclick = function(){ copy(txt, 'Текст із посиланням скопійовано'); };
     $('cTgCard').hidden = !!p.tgLinked; $('cTg').href = L.connect;
     var box = $('cLeads'); box.textContent = '';
     if (!data.leads.length){ box.appendChild(el('p', 'empty', 'Поки немає клієнтів. Поділіться посиланням або передайте контакт через форму праворуч. Не знаєте, з чого почати? Відкрийте вкладку «ШІ-помічник».')); }
     data.leads.forEach(function(l){
       var r = el('div', 'lr');
-      var a = el('div'); a.appendChild(el('b', '', l.name)); a.appendChild(el('small', '', (l.service || 'Послуга уточнюється') + ' · ' + new Date(l.date).toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'}))); r.appendChild(a);
+      var a = el('div'); a.appendChild(el('b', '', l.name)); a.appendChild(el('small', '', (l.service || 'Послуга уточнюється') + ' · ' + new Date(l.date).toLocaleDateString(LOC, {day: 'numeric', month: 'short'}))); r.appendChild(a);
       r.appendChild(el('div', 'amt', l.commission ? money(l.commission) : '—'));
-      r.appendChild(el('small', '', 'Етап: ' + l.stage + (l.amount ? ' · угода ' + money(l.amount) : '')));
+      r.appendChild(el('small', '', LN('Етап: ', 'Stage: ') + tx(l.stage) + (l.amount ? LN(' · угода ', ' · deal ') + money(l.amount) : '')));
       r.appendChild(el('span', 'pill ' + l.pay, l.payLabel));
       box.appendChild(r);
     });
@@ -1967,22 +1970,22 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   }
   function renderPlan(){
     var body = $('planBody'); body.textContent = '';
-    $('planAt').textContent = data.plan && data.planAt ? 'оновлено ' + new Date(data.planAt).toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'}) : '';
+    $('planAt').textContent = data.plan && data.planAt ? LN('оновлено ', 'updated ') + new Date(data.planAt).toLocaleDateString(LOC, {day: 'numeric', month: 'short'}) : '';
     if (data.plan){
-      var t = el('div', 'plan-txt bub ai'); t.style.cssText = 'max-width:none;animation:none;background:none;border:0;padding:0'; t.classList.add('md'); t.innerHTML = md(stripDocs(data.plan)); body.appendChild(t);
+      var t = el('div', 'plan-txt bub ai'); t.style.cssText = 'max-width:none;animation:none;background:none;border:0;padding:0'; t.classList.add('md'); t.setAttribute('data-i18n-skip', ''); t.innerHTML = md(stripDocs(data.plan)); body.appendChild(t);
       var a = el('div', 'share'); a.style.marginTop = '12px';
-      var u = el('button', 'btn small', 'Оновити з ШІ'); u.type = 'button'; u.addEventListener('click', function(){ setTab('ai'); askAi('Онови мій план з урахуванням поточних цифр кабінету. Мій збережений план:\n' + data.plan.slice(0, 1200), {fresh: true, title: 'Оновлення плану'}); }); a.appendChild(u);
+      var u = el('button', 'btn small', 'Оновити з ШІ'); u.type = 'button'; u.addEventListener('click', function(){ setTab('ai'); askAi(LN('Онови мій план з урахуванням поточних цифр кабінету. Мій збережений план:\n', 'Update my plan based on my current cabinet numbers. My saved plan:\n') + data.plan.slice(0, 1200), {fresh: true, title: LN('Оновлення плану', 'Plan update')}); }); a.appendChild(u);
       var d = el('button', 'btn small', 'Видалити'); d.type = 'button'; d.addEventListener('click', function(){ savePlan(''); }); a.appendChild(d);
       body.appendChild(a);
     } else {
       body.appendChild(el('p', 'sub', 'Попросіть ШІ-помічника скласти план під вашу аудиторію і збережіть його тут — він завжди буде під рукою.'));
       var b = el('button', 'btn primary small', '✦ Скласти план на 30 днів'); b.type = 'button';
-      b.addEventListener('click', function(){ setTab('ai'); askAi('Склади мені персональний план на 30 днів по тижнях: з урахуванням моєї анкети, каналів і цифр кабінету. Додай цілі в цифрах і чек-лист.', {fresh: true, title: 'План на 30 днів'}); });
+      b.addEventListener('click', function(){ setTab('ai'); askAi(LN('Склади мені персональний план на 30 днів по тижнях: з урахуванням моєї анкети, каналів і цифр кабінету. Додай цілі в цифрах і чек-лист.', 'Make me a personal 30-day plan by week, based on my profile, channels and cabinet numbers. Add goals in numbers and a checklist.'), {fresh: true, title: LN('План на 30 днів', '30-day plan')}); });
       body.appendChild(b);
     }
   }
   function savePlan(text){
-    apiCall({type: 'partner_plan', key: key, text: text}, function(j){
+    apiCall({type: 'partner_plan', key: key, text: text, lang: EN ? 'en' : 'uk'}, function(j){
       if (!j || !j.ok){ toast('Не вдалося зберегти план. Спробуйте ще раз.'); return; }
       data.plan = j.plan; data.planAt = j.planAt; renderPlan(); toast(text ? 'План збережено на вкладці «Огляд»' : 'План видалено');
     });
@@ -2012,8 +2015,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 
 
   /* ================= ЗАПРОШЕННЯ ПАРТНЕРІВ ================= */
-  function money2(n){ return (Math.round((n || 0) * 100) / 100).toLocaleString('uk-UA', {maximumFractionDigits: 2}) + '$'; }
-  function plural(n, a, b, c){ var m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
+  function money2(n){ return (Math.round((n || 0) * 100) / 100).toLocaleString(LOC, {maximumFractionDigits: 2}) + '$'; }
+  function plural(n, a, b, c){ if (EN) return n + ' ' + tx(n === 1 ? a : c); var m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
   function refAct(act, btn){
     if (btn) btn.disabled = true;
     apiCall({type: 'partner_ref', key: key, act: act}, function(j){
@@ -2030,14 +2033,14 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var pct = pctTxt(R.rate), mon = plural(R.months, 'місяць', 'місяці', 'місяців');
     if (R.state === 'hidden'){
       var m = el('div', 'rc-mini');
-      m.innerHTML = '<span style="font-size:22px">🤝</span><span><b>Запрошення партнерів</b><small>' + pct + ' від винагороди колег, яких ви запросите · приховано</small></span>';
+      m.innerHTML = '<span style="font-size:22px">🤝</span><span><b>Запрошення партнерів</b><small>' + pct + LN(' від винагороди колег, яких ви запросите · приховано', ' of the reward of colleagues you invite · hidden') + '</small></span>';
       var o = el('button', 'btn small', 'Розгорнути'); o.type = 'button'; o.addEventListener('click', function(){ refAct('show', o); }); m.appendChild(o);
       c.appendChild(m); return;
     }
     if (R.state === 'offer'){
       c.appendChild(el('span', 'rc-new', '✨ Відкрито за ваше перше завершене замовлення'));
       c.appendChild(el('h2', '', 'Запрошуйте колег у партнерську програму'));
-      c.appendChild(el('p', 'sub', 'Знаєте людей, яким теж зручно рекомендувати агентство: маркетологів, дизайнерів, бухгалтерів, підприємців? Запросіть їх — і отримуйте ' + pct + ' від їхньої винагороди протягом ' + mon + '.'));
+      c.appendChild(el('p', 'sub', EN ? 'Know people who could also recommend the agency: marketers, designers, accountants, business owners? Invite them and get ' + pct + ' of their reward for ' + mon + '.' : 'Знаєте людей, яким теж зручно рекомендувати агентство: маркетологів, дизайнерів, бухгалтерів, підприємців? Запросіть їх — і отримуйте ' + pct + ' від їхньої винагороди протягом ' + mon + '.'));
       var ul = el('ul', 'rc-pts');
       [['💰', 'Бонус платить агентство зі своєї частки. Колега отримує свої 25% повністю.'],
        ['1️⃣', 'Лише один рівень: бонус тільки за тих, кого запросили саме ви. Ніякої «мережі».'],
@@ -2050,14 +2053,14 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       c.appendChild(sh); return;
     }
     var T = R.totals;
-    var hd = el('div', 'card-h'); hd.appendChild(el('h2', '', 'Запрошені партнери')); hd.appendChild(el('small', '', pct + ' від їхньої винагороди · ' + mon)); c.appendChild(hd);
-    c.appendChild(el('p', 'sub', 'Надішліть це посилання колезі, який хоче рекомендувати агентство. Після реєстрації ви отримуватимете ' + pct + ' від його винагороди.'));
+    var hd = el('div', 'card-h'); hd.appendChild(el('h2', '', 'Запрошені партнери')); hd.appendChild(el('small', '', pct + LN(' від їхньої винагороди · ', ' of their reward · ') + mon)); c.appendChild(hd);
+    c.appendChild(el('p', 'sub', EN ? 'Send this link to a colleague who wants to recommend the agency. After they sign up, you\'ll get ' + pct + ' of their reward.' : 'Надішліть це посилання колезі, який хоче рекомендувати агентство. Після реєстрації ви отримуватимете ' + pct + ' від його винагороди.'));
     var lb = el('div', 'linkbox'); var cd = el('code', '', R.link); cd.id = 'lRef'; lb.appendChild(cd);
     var cb = el('button', 'btn small', 'Копіювати'); cb.type = 'button'; cb.setAttribute('data-copy', 'lRef'); lb.appendChild(cb); c.appendChild(lb);
     var sh2 = el('div', 'share'); sh2.style.marginTop = '10px';
-    var it = 'Я партнер Chernov Agency: рекомендую сайти, CRM, рекламу і ШІ-помічників для бізнесу й отримую 25% від кожного чеку. Якщо теж маєте знайомих підприємців — приєднуйтесь: ' + R.link;
+    var it = LN('Я партнер Chernov Agency: рекомендую сайти, CRM, рекламу і ШІ-помічників для бізнесу й отримую 25% від кожного чеку. Якщо теж маєте знайомих підприємців — приєднуйтесь: ', 'I\'m a Chernov Agency partner: I recommend websites, CRM, ads and AI assistants for business and get 25% of every deal. If you also know business owners, join here: ') + R.link;
     var tb = el('button', 'btn small', 'Копіювати запрошення з текстом'); tb.type = 'button'; tb.addEventListener('click', function(){ copy(it, 'Текст запрошення скопійовано'); }); sh2.appendChild(tb);
-    var ta = el('a', 'btn small', 'Надіслати в Telegram'); ta.target = '_blank'; ta.rel = 'noopener'; ta.href = 'https://t.me/share/url?url=' + encodeURIComponent(R.link) + '&text=' + encodeURIComponent('Приєднуйтесь до партнерської програми Chernov Agency: 25% від кожного чеку за рекомендацію.'); sh2.appendChild(ta);
+    var ta = el('a', 'btn small', 'Надіслати в Telegram'); ta.target = '_blank'; ta.rel = 'noopener'; ta.href = 'https://t.me/share/url?url=' + encodeURIComponent(R.link) + '&text=' + encodeURIComponent(LN('Приєднуйтесь до партнерської програми Chernov Agency: 25% від кожного чеку за рекомендацію.', 'Join the Chernov Agency partner program: 25% of every deal you recommend.')); sh2.appendChild(ta);
     c.appendChild(sh2);
     var k = el('div', 'rc-kpi');
     [['Партнерів', nf(T.partners)], ['Їхніх замовлень', nf(T.orders)], ['Очікується', money2(T.expected)], ['Ваш дохід', money2(T.due + T.req + T.paid), 'hl']].forEach(function(x){ var d = el('div', x[2] || ''); d.appendChild(el('span', '', x[0])); d.appendChild(el('b', '', x[1])); k.appendChild(d); });
@@ -2067,9 +2070,9 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     R.list.forEach(function(x){
       var r = el('div', 'rc-row');
       r.appendChild(el('i', '', x.n));
-      r.appendChild(el('b', '', 'Партнер ' + x.n));
-      var a2 = el('div', 'amt', money2(x.earned)); if (x.expected) a2.appendChild(el('small', '', '+' + money2(x.expected) + ' очікується')); r.appendChild(a2);
-      r.appendChild(el('small', '', 'з ' + new Date(x.since).toLocaleDateString('uk-UA', {month: 'short', year: 'numeric'}) + ' · ' + plural(x.orders, 'завершене замовлення', 'завершені замовлення', 'завершених замовлень') + (x.active ? '' : ' · ще не підтверджений')));
+      r.appendChild(el('b', '', LN('Партнер ', 'Partner ') + x.n));
+      var a2 = el('div', 'amt', money2(x.earned)); if (x.expected) a2.appendChild(el('small', '', '+' + money2(x.expected) + LN(' очікується', ' expected'))); r.appendChild(a2);
+      r.appendChild(el('small', '', LN('з ', 'since ') + new Date(x.since).toLocaleDateString(LOC, {month: 'short', year: 'numeric'}) + ' · ' + plural(x.orders, 'завершене замовлення', 'завершені замовлення', 'завершених замовлень') + (x.active ? '' : LN(' · ще не підтверджений', ' · not confirmed yet'))));
       list.appendChild(r);
     });
     c.appendChild(list);
@@ -2082,34 +2085,34 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     c.hidden = !P; if (!P) return;
     c.appendChild(el('h2', '', 'Виплата'));
     if (P.pending){
-      var st = el('div', 'po-st'); st.innerHTML = '<span>⏳</span><span>Запит на <b>' + money2(P.pending.sum) + '</b> надіслано ' + new Date(P.pending.t).toLocaleDateString('uk-UA', {day: 'numeric', month: 'long'}) + '. Євген переказує зазвичай протягом 1–3 робочих днів — прийде сповіщення.</span>';
+      var st = el('div', 'po-st'); st.innerHTML = EN ? '<span>⏳</span><span>Your request for <b>' + money2(P.pending.sum) + '</b> was sent on ' + new Date(P.pending.t).toLocaleDateString(LOC, {day: 'numeric', month: 'long'}) + '. Evgen usually transfers within 1–3 business days, and you\'ll get a notification.</span>' : '<span>⏳</span><span>Запит на <b>' + money2(P.pending.sum) + '</b> надіслано ' + new Date(P.pending.t).toLocaleDateString(LOC, {day: 'numeric', month: 'long'}) + '. Євген переказує зазвичай протягом 1–3 робочих днів — прийде сповіщення.</span>';
       c.appendChild(st);
     } else if (P.last && P.last.status === 'Відхилено'){
-      var sb = el('div', 'po-st bad'); sb.innerHTML = '<span>⚠️</span><span>Останній запит не виконано' + (P.last.note ? ': ' + esc(P.last.note) : '') + '. Питання — Євгену: @me_evgen_chernov</span>'; c.appendChild(sb);
+      var sb = el('div', 'po-st bad'); sb.innerHTML = '<span>⚠️</span><span>' + LN('Останній запит не виконано', 'Your last request was not completed') + (P.last.note ? ': ' + esc(P.last.note) : '') + LN('. Питання — Євгену: @me_evgen_chernov', '. Questions? Message Evgen: @me_evgen_chernov') + '</span>'; c.appendChild(sb);
     }
     c.appendChild(el('div', 'po-sum', money2(P.available)));
     var br = [];
-    if (P.commission) br.push('винагорода за клієнтів ' + money2(P.commission));
-    if (P.bonus) br.push('бонус за запрошених партнерів ' + money2(P.bonus));
-    c.appendChild(el('p', 'po-br', P.available ? 'Доступно до виплати: ' + br.join(' + ') : P.pending ? 'Нових нарахувань до виплати поки немає.' : 'Тут з\'явиться сума, щойно клієнт повністю розрахується за завершену роботу.'));
+    if (P.commission) br.push(LN('винагорода за клієнтів ', 'reward for clients ') + money2(P.commission));
+    if (P.bonus) br.push(LN('бонус за запрошених партнерів ', 'bonus for invited partners ') + money2(P.bonus));
+    c.appendChild(el('p', 'po-br', P.available ? LN('Доступно до виплати: ', 'Available for payout: ') + br.join(' + ') : P.pending ? 'Нових нарахувань до виплати поки немає.' : 'Тут з\'явиться сума, щойно клієнт повністю розрахується за завершену роботу.'));
     if (P.available > 0 && !P.pending){
       if (!P.hasDetails){
         c.appendChild(el('p', 'sub', 'Щоб замовити виплату, вкажіть нижче, куди переказати гроші.'));
         var g = el('button', 'btn small', 'Заповнити дані для виплат ↓'); g.type = 'button'; g.addEventListener('click', function(){ $('payForm').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'}); setTimeout(function(){ $('payDet').focus(); }, 400); }); c.appendChild(g);
       } else {
-        var b = el('button', 'btn primary', 'Замовити виплату ' + money2(P.available)); b.type = 'button';
+        var b = el('button', 'btn primary', LN('Замовити виплату ', 'Request payout ') + money2(P.available)); b.type = 'button';
         b.addEventListener('click', function(){
-          if (!confirm('Замовити виплату ' + money2(P.available) + '?\n\nКуди: ' + (data.partner.payout || '') + (data.partner.details ? ' · ' + data.partner.details : ''))) return;
+          if (!confirm(LN('Замовити виплату ', 'Request payout ') + money2(P.available) + LN('?\n\nКуди: ', '?\n\nTo: ') + (data.partner.payout || '') + (data.partner.details ? ' · ' + data.partner.details : ''))) return;
           b.disabled = true; b.innerHTML = '<span class="spin"></span>Надсилаю…';
           apiCall({type: 'partner_payout', key: key}, function(j){
-            if (!j || !j.ok){ b.disabled = false; b.textContent = 'Замовити виплату ' + money2(P.available); toast(j && j.error === 'pending' ? 'Запит уже надіслано' : j && j.error === 'no_details' ? 'Спершу заповніть дані для виплат' : 'Не вдалося. Спробуйте ще раз.'); return; }
+            if (!j || !j.ok){ b.disabled = false; b.textContent = LN('Замовити виплату ', 'Request payout ') + money2(P.available); toast(j && j.error === 'pending' ? 'Запит уже надіслано' : j && j.error === 'no_details' ? 'Спершу заповніть дані для виплат' : 'Не вдалося. Спробуйте ще раз.'); return; }
             toast('Запит на виплату надіслано 💸'); openCabinet(true); try { confetti(); } catch(e){}
           });
         });
         c.appendChild(b);
       }
     }
-    if (P.last && P.last.status === 'Виплачено') c.appendChild(el('p', 'rc-foot', 'Остання виплата: ' + money2(P.last.sum) + ' · ' + new Date(P.last.t).toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'})));
+    if (P.last && P.last.status === 'Виплачено') c.appendChild(el('p', 'rc-foot', LN('Остання виплата: ', 'Last payout: ') + money2(P.last.sum) + ' · ' + new Date(P.last.t).toLocaleDateString(LOC, {day: 'numeric', month: 'short'})));
   }
   /* ================= АНАЛІТИКА ================= */
   var anLoaded = false, anDays = 30, ST = null;
@@ -2128,7 +2131,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       ST = j; renderStats();
     });
   }
-  function dshort(k){ var d = new Date(k + 'T12:00:00'); return d.toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'}); }
+  function dshort(k){ var d = new Date(k + 'T12:00:00'); return d.toLocaleDateString(LOC, {day: 'numeric', month: 'short'}); }
   function niceMax(v){ if (v <= 4) return 4; var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
   function svgEl(tag, attrs){ var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function tipAt(box, x, y, html){ var t = box.querySelector('.ctip'); if (!t){ t = el('div', 'ctip'); box.appendChild(t); } t.innerHTML = html; t.hidden = false; var w = box.clientWidth, half = t.offsetWidth / 2; t.style.left = Math.max(half, Math.min(w - half, x)) + 'px'; t.style.top = y + 'px'; }
@@ -2202,7 +2205,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var base = Math.max.apply(null, steps.map(function(s){ return s.n; }).concat([1]));
     steps.forEach(function(s, i){
       var row = el('div', 'fs'), l = el('div', 'fs-l', s.name);
-      l.appendChild(el('small', '', i && steps[i - 1].n ? Math.round(s.n / steps[i - 1].n * 100) + '% від попереднього' : i ? '—' : '100%'));
+      l.appendChild(el('small', '', i && steps[i - 1].n ? Math.round(s.n / steps[i - 1].n * 100) + LN('% від попереднього', '% of previous') : i ? '—' : '100%'));
       var b = el('div', 'fs-b'), bar = el('i'), w = s.n / base * 100;
       bar.style.width = '0%'; bar.style.setProperty('--o', String(1 - i * .14));
       var v = el('span', w > 18 ? 'in' : '', nf(s.n)); if (w <= 18) v.style.left = 'calc(' + w + '% + 10px)';
@@ -2220,16 +2223,16 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       wrap.appendChild(tp);
     }
     var kp = el('div', 'kpis');
-    kpi(kp, 'Відвідувачі', nf(k.visitors), {num: k.visitors, delta: delta(k.visitors, k.visitorsPrev), sub: nf(k.views) + ' переглядів'});
-    kpi(kp, 'Заявки', nf(k.leads), {hero: true, num: k.leads, delta: delta(k.leads, k.leadsPrev), sub: 'попер. період: ' + nf(k.leadsPrev)});
-    kpi(kp, 'Конверсія', (Math.round(k.conv * 10) / 10).toLocaleString('uk-UA') + '%', {num: k.conv, pct: true, suf: '%', sub: 'перехід → заявка'});
+    kpi(kp, 'Відвідувачі', nf(k.visitors), {num: k.visitors, delta: delta(k.visitors, k.visitorsPrev), sub: nf(k.views) + LN(' переглядів', ' views')});
+    kpi(kp, 'Заявки', nf(k.leads), {hero: true, num: k.leads, delta: delta(k.leads, k.leadsPrev), sub: LN('попер. період: ', 'prev. period: ') + nf(k.leadsPrev)});
+    kpi(kp, 'Конверсія', (Math.round(k.conv * 10) / 10).toLocaleString(LOC) + '%', {num: k.conv, pct: true, suf: '%', sub: 'перехід → заявка'});
     kpi(kp, 'Нові переходи', nf(k.fresh), {num: k.fresh, delta: delta(k.fresh, k.freshPrev), sub: 'закріпились за вами'});
-    kpi(kp, 'Нараховано', money(k.earned), {num: k.earned, suf: '$', delta: delta(k.earned, k.earnedPrev), sub: nf(k.won) + ' угод закрито'});
+    kpi(kp, 'Нараховано', money(k.earned), {num: k.earned, suf: '$', delta: delta(k.earned, k.earnedPrev), sub: nf(k.won) + LN(' угод закрито', k.won === 1 ? ' deal closed' : ' deals closed')});
     wrap.appendChild(kp);
-    var c1 = card('Відвідувачі по днях', nf(k.visitors) + ' за ' + s.days + ' дн.');
+    var c1 = card('Відвідувачі по днях', nf(k.visitors) + LN(' за ' + s.days + ' дн.', ' in ' + s.days + ' days'));
     var lg = el('div', 'legend'); lg.innerHTML = '<span><i style="background:var(--accent)"></i>Відвідувачі</span><span><i style="background:var(--s2)"></i>Перегляди</span>'; c1.querySelector('.card-h').appendChild(lg);
     var ch1 = el('div', 'chart'); c1.appendChild(ch1);
-    var h2 = el('div', 'card-h'); h2.style.margin = '22px 0 8px'; h2.appendChild(el('h2', '', 'Заявки по днях')); h2.appendChild(el('small', '', nf(k.leads) + ' заявок')); c1.appendChild(h2);
+    var h2 = el('div', 'card-h'); h2.style.margin = '22px 0 8px'; h2.appendChild(el('h2', '', 'Заявки по днях')); h2.appendChild(el('small', '', nf(k.leads) + LN(' заявок', ' leads'))); c1.appendChild(h2);
     var ch2 = el('div', 'chart'); c1.appendChild(ch2);
     wrap.appendChild(c1);
     var g = el('div', 'gg');
@@ -2243,12 +2246,12 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var c7 = card('Сторінки', 'відвідувачі'), b7 = el('div', 'hbars'); c7.appendChild(b7); g3.appendChild(c7);
     var c8 = card('Пристрої', 'відвідувачі'), b8 = el('div', 'hbars'); c8.appendChild(b8); g3.appendChild(c8);
     var c9 = card('Що далі?'); c9.appendChild(el('p', 'sub', 'ШІ-помічник подивиться на ці цифри і скаже, що покращити в першу чергу.'));
-    var ab = el('button', 'btn primary small', '✦ Розібрати мою аналітику'); ab.type = 'button'; ab.addEventListener('click', function(){ setTab('ai'); askAi('Розбери мою аналітику за ' + s.days + ' днів: що працює, що ні, де втрачаю людей і 3 конкретні кроки на цей тиждень.', {fresh: true, title: 'Розбір аналітики за ' + s.days + ' днів'}); }); c9.appendChild(ab); g3.appendChild(c9);
+    var ab = el('button', 'btn primary small', '✦ Розібрати мою аналітику'); ab.type = 'button'; ab.addEventListener('click', function(){ setTab('ai'); askAi(EN ? 'Review my analytics for ' + s.days + ' days: what works, what doesn\'t, where I lose people, and 3 concrete steps for this week.' : 'Розбери мою аналітику за ' + s.days + ' днів: що працює, що ні, де втрачаю людей і 3 конкретні кроки на цей тиждень.', {fresh: true, title: EN ? 'Analytics review for ' + s.days + ' days' : 'Розбір аналітики за ' + s.days + ' днів'}); }); c9.appendChild(ab); g3.appendChild(c9);
     wrap.appendChild(g3);
     body.appendChild(wrap);
     lineChart(ch1, s.labels, [{name: 'Відвідувачі', values: s.series.visitors, color: 'var(--accent)'}, {name: 'Перегляди', values: s.series.views, color: 'var(--s2)'}], {h: 220, label: 'Відвідувачі по днях'});
-    barChart(ch2, s.labels, s.series.leads, {h: 130, name: 'Заявок: ', label: 'Заявки по днях'});
-    hbars(b2, s.sources.map(function(x){ return {name: x.name, n: x.n, leads: x.leads, sub: x.leads ? x.leads + ' заявок' : ''}; }), {empty: 'Ще немає переходів за цей період.'});
+    barChart(ch2, s.labels, s.series.leads, {h: 130, name: LN('Заявок: ', 'Leads: '), label: 'Заявки по днях'});
+    hbars(b2, s.sources.map(function(x){ return {name: x.name, n: x.n, leads: x.leads, sub: x.leads ? x.leads + LN(' заявок', ' leads') : ''}; }), {empty: 'Ще немає переходів за цей період.'});
     funnel(b3, s.funnel);
     hbars(b4, s.channels, {color: 'var(--violet)', empty: 'Заявок за період немає.'});
     hbars(b5, s.services, {color: 'var(--s2)', empty: 'Заявок за період немає.'});
@@ -2262,13 +2265,13 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   /* ================= ШІ-ПОМІЧНИК ================= */
   var aiInit = false, aiBusy = false, aiHist = [];
   var QUICK = [
-    ['📊 Проаналізуй мій кабінет', 'Проаналізуй мій кабінет: що працює, що ні, і що зробити цього тижня. Спирайся на мої цифри.', 'Що працює, що ні, і що зробити цього тижня'],
-    ['🗓 План на 30 днів', 'Склади мені персональний план на 30 днів по тижнях: з урахуванням моєї анкети, каналів і цифр кабінету. Додай цілі в цифрах і чек-лист.', 'По тижнях, з цілями і чек-листом — у PDF'],
-    ['✉️ Повідомлення знайомому', 'Напиши 2 варіанти особистого повідомлення знайомому підприємцю, щоб м\'яко порадити агентство і безкоштовний аудит.', '2 варіанти м\'якої рекомендації'],
-    ['📍 Де шукати клієнтів', 'Де саме мені шукати клієнтів під мою аудиторію і канали? Дай 7 конкретних місць і що там робити.', '7 конкретних місць під вашу аудиторію'],
-    ['📱 Пост і сторіс', 'Напиши пост і 3 сторіс для Instagram, щоб порадити агентство, з моїм посиланням.', 'Пост і 3 сторіс з вашим посиланням'],
-    ['💬 Відповідь на «дорого»', 'Клієнт каже «дорого». Що йому відповісти? Дай 3 варіанти.', '3 варіанти відповіді на заперечення'],
-    ['🎯 Які ніші найкращі', 'Які ніші і бізнеси в першу чергу варто шукати під послуги агентства і чому? Що кожному запропонувати?', 'Кого шукати першим і що запропонувати']
+    [LN('📊 Проаналізуй мій кабінет', '📊 Analyze my cabinet'), LN('Проаналізуй мій кабінет: що працює, що ні, і що зробити цього тижня. Спирайся на мої цифри.', 'Analyze my cabinet: what works, what doesn\'t, and what to do this week. Base it on my numbers.'), LN('Що працює, що ні, і що зробити цього тижня', 'What works, what doesn\'t, and what to do this week')],
+    [LN('🗓 План на 30 днів', '🗓 30-day plan'), LN('Склади мені персональний план на 30 днів по тижнях: з урахуванням моєї анкети, каналів і цифр кабінету. Додай цілі в цифрах і чек-лист.', 'Make me a personal 30-day plan by week, based on my profile, channels and cabinet numbers. Add goals in numbers and a checklist.'), LN('По тижнях, з цілями і чек-листом — у PDF', 'By week, with goals and a checklist, as a PDF')],
+    [LN('✉️ Повідомлення знайомому', '✉️ Message to someone I know'), LN('Напиши 2 варіанти особистого повідомлення знайомому підприємцю, щоб м\'яко порадити агентство і безкоштовний аудит.', 'Write 2 versions of a personal message to a business owner I know, gently recommending the agency and the free audit.'), LN('2 варіанти м\'якої рекомендації', '2 versions of a gentle recommendation')],
+    [LN('📍 Де шукати клієнтів', '📍 Where to find clients'), LN('Де саме мені шукати клієнтів під мою аудиторію і канали? Дай 7 конкретних місць і що там робити.', 'Where exactly should I look for clients for my audience and channels? Give me 7 concrete places and what to do there.'), LN('7 конкретних місць під вашу аудиторію', '7 concrete places for your audience')],
+    [LN('📱 Пост і сторіс', '📱 Post and stories'), LN('Напиши пост і 3 сторіс для Instagram, щоб порадити агентство, з моїм посиланням.', 'Write a post and 3 Instagram stories recommending the agency, with my link.'), LN('Пост і 3 сторіс з вашим посиланням', 'A post and 3 stories with your link')],
+    [LN('💬 Відповідь на «дорого»', '💬 Reply to "too expensive"'), LN('Клієнт каже «дорого». Що йому відповісти? Дай 3 варіанти.', 'A client says it\'s "too expensive". What should I answer? Give 3 options.'), LN('3 варіанти відповіді на заперечення', '3 ways to answer the objection')],
+    [LN('🎯 Які ніші найкращі', '🎯 Best niches'), LN('Які ніші і бізнеси в першу чергу варто шукати під послуги агентства і чому? Що кожному запропонувати?', 'Which niches and businesses should I look for first for the agency\'s services, and why? What should I offer each one?'), LN('Кого шукати першим і що запропонувати', 'Who to look for first and what to offer')]
   ];
   function aiKey(){ return 'ca_pai_' + (data ? data.partner.code : ''); }
   /* ---------- Markdown → HTML: безпечно (спершу екрануємо), з таблицями, кодом, чек-листами і вкладеними списками ---------- */
@@ -2397,13 +2400,13 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   var DOCS = [], curDoc = null;
   function docCard(doc){
     var i = DOCS.push(doc) - 1, secs = (doc.s.match(/^\s*#{2,3}\s/mg) || []).length;
-    return '<div class="doc-card" data-doc="' + i + '" role="button" tabindex="0"><span class="di">📄</span><span><b>' + esc(doc.title) + '</b><small>Документ' + (secs ? ' · ' + secs + ' ' + (secs === 1 ? 'розділ' : secs < 5 ? 'розділи' : 'розділів') : '') + ' · натисніть, щоб відкрити</small></span><span class="dgo"><button class="btn tiny" type="button" data-docpdf="' + i + '">PDF</button></span></div>';
+    return '<div class="doc-card" data-doc="' + i + '" role="button" tabindex="0"><span class="di">📄</span><span><b>' + esc(doc.title) + '</b><small>' + LN('Документ', 'Document') + (secs ? ' · ' + secs + ' ' + (EN ? (secs === 1 ? 'section' : 'sections') : secs === 1 ? 'розділ' : secs < 5 ? 'розділи' : 'розділів') : '') + LN(' · натисніть, щоб відкрити', ' · tap to open') + '</small></span><span class="dgo"><button class="btn tiny" type="button" data-docpdf="' + i + '">PDF</button></span></div>';
   }
   function renderReply(text){ return splitDocs(text).map(function(p){ return p.t === 'doc' ? docCard(p) : md(p.s); }).join(''); }
   function openDoc(doc){
     curDoc = doc;
     $('docT').textContent = doc.title; $('docH').textContent = doc.title;
-    $('docM').textContent = 'Підготовлено для: ' + (data ? data.partner.name : 'партнера') + ' · ' + new Date().toLocaleDateString('uk-UA', {day: 'numeric', month: 'long', year: 'numeric'});
+    $('docM').textContent = LN('Підготовлено для: ', 'Prepared for: ') + (data ? data.partner.name : LN('партнера', 'partner')) + ' · ' + new Date().toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'});
     $('docB').innerHTML = md(doc.s);
     $('docP').hidden = false; $('docScroll').scrollTop = 0;
     $('aiBox').classList.add('with-doc');
@@ -2417,7 +2420,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 
   /* PDF: наш шаблон (шапка, логотип, дата), а браузер зберігає у файл через «Друк → Зберегти як PDF» */
   function printDoc(doc){
-    var name = data ? data.partner.name : '', date = new Date().toLocaleDateString('uk-UA', {day: 'numeric', month: 'long', year: 'numeric'});
+    var name = data ? data.partner.name : '', date = new Date().toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'});
     var base = location.origin + location.pathname.replace(/[^/]*$/, '');
     var css = '@page{size:A4;margin:16mm 15mm 18mm}*{box-sizing:border-box}body{font-family:"Golos Text",system-ui,sans-serif;color:#141C18;font-size:11pt;line-height:1.55;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       'header{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid #2340C8;margin-bottom:20px}header img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#2340C8}' +
@@ -2429,10 +2432,10 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       'blockquote,.copyq{margin:10px 0;padding:8px 12px;border-left:3px solid #2340C8;background:#F3F4F1;border-radius:0 8px 8px 0;white-space:pre-wrap}.copyq button,.mdcode-h{display:none}' +
       'pre{background:#F3F4F1;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:9pt;margin:8px 0}code{font-family:Menlo,Consolas,monospace;font-size:.9em}hr{border:0;border-top:1px dashed #D9DED9;margin:14px 0}a{color:#2340C8;text-decoration:none}' +
       'footer{margin-top:28px;padding-top:8px;border-top:1px solid #D9DED9;font-size:8pt;color:#8A938E;text-align:center}';
-    var html = '<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>' + esc(doc.title) + '</title>' +
+    var html = '<!doctype html><html lang="' + (EN ? 'en' : 'uk') + '"><head><meta charset="utf-8"><title>' + esc(doc.title) + '</title>' +
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;600;700&display=swap"><style>' + css + '</style></head><body>' +
-      '<header><img src="' + base + 'img/face.png" alt=""><div><b>Chernov Agency</b><span>Партнерська програма</span></div><time>' + date + '</time></header>' +
-      '<h1>' + esc(doc.title) + '</h1><p class="meta">Підготовлено для: ' + esc(name) + '</p><main>' + md(doc.s) + '</main>' +
+      '<header><img src="' + base + 'img/face.png" alt=""><div><b>Chernov Agency</b><span>' + LN('Партнерська програма', 'Partner program') + '</span></div><time>' + date + '</time></header>' +
+      '<h1>' + esc(doc.title) + '</h1><p class="meta">' + LN('Підготовлено для: ', 'Prepared for: ') + esc(name) + '</p><main>' + md(doc.s) + '</main>' +
       '<footer>Chernov Agency · ' + esc(location.host) + ' · ' + date + '</footer></body></html>';
     toast('У вікні друку оберіть «Зберегти як PDF»');
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)){
@@ -2478,25 +2481,25 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     del: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>'
   };
   var FOLLOW = [
-    ['✂️ Коротше', 'Скороти відповідь до головного, без води.'],
-    ['🔁 Інші варіанти', 'Дай ще 2–3 зовсім інших варіанти.'],
-    ['👣 Що зробити сьогодні', 'Який один перший крок мені зробити сьогодні за 15 хвилин? Конкретно.'],
-    ['📄 Оформи документом', 'Оформи це як документ, щоб я міг зберегти його в PDF.']
+    [LN('✂️ Коротше', '✂️ Shorter'), LN('Скороти відповідь до головного, без води.', 'Shorten the answer to the essentials, no filler.')],
+    [LN('🔁 Інші варіанти', '🔁 Other options'), LN('Дай ще 2–3 зовсім інших варіанти.', 'Give me 2–3 completely different options.')],
+    [LN('👣 Що зробити сьогодні', '👣 What to do today'), LN('Який один перший крок мені зробити сьогодні за 15 хвилин? Конкретно.', 'What is one first step I can take today in 15 minutes? Be specific.')],
+    [LN('📄 Оформи документом', '📄 Make it a document'), LN('Оформи це як документ, щоб я міг зберегти його в PDF.', 'Format this as a document so I can save it as a PDF.')]
   ];
   function actBtn(icon, label, fn, cls){ var b = el('button', cls || ''); b.type = 'button'; b.innerHTML = icon + label; b.addEventListener('click', fn); return b; }
   function chipLabel(x){ return x[0].replace(/^\S+\s/, ''); }
   function bubble(role, text, opt){
     opt = opt || {};
-    var b = el('div', 'bub ' + (role === 'me' ? 'me' : 'ai md'));
+    var b = el('div', 'bub ' + (role === 'me' ? 'me' : 'ai md')); b.setAttribute('data-i18n-skip', '');
     if (role === 'me') b.textContent = text; else b.innerHTML = renderReply(text);
     if (role === 'ai' && opt.acts !== false){
       var a = el('div', 'bub-acts'), docs = splitDocs(text).filter(function(p){ return p.t === 'doc'; });
-      a.appendChild(actBtn(AIC.copy, 'Копіювати', function(){ copy(stripDocs(text), 'Відповідь скопійовано'); }));
-      a.appendChild(actBtn(AIC.save, 'Зберегти як план', function(){ savePlan(docs.length ? '## ' + docs[0].title + '\n\n' + docs[0].s : text); }));
-      if (!docs.length && text.length > 700) a.appendChild(actBtn(AIC.doc, 'Відкрити як документ', function(){ var h = text.match(/^\s*#{1,4}\s+(.+)$/m); openDoc({title: h ? h[1].replace(/[*#]/g, '').trim() : 'Відповідь ШІ-помічника', s: text}); }));
+      a.appendChild(actBtn(AIC.copy, LN('Копіювати', 'Copy'), function(){ copy(stripDocs(text), LN('Відповідь скопійовано', 'Answer copied')); }));
+      a.appendChild(actBtn(AIC.save, LN('Зберегти як план', 'Save as plan'), function(){ savePlan(docs.length ? '## ' + docs[0].title + '\n\n' + docs[0].s : text); }));
+      if (!docs.length && text.length > 700) a.appendChild(actBtn(AIC.doc, LN('Відкрити як документ', 'Open as document'), function(){ var h = text.match(/^\s*#{1,4}\s+(.+)$/m); openDoc({title: h ? h[1].replace(/[*#]/g, '').trim() : LN('Відповідь ШІ-помічника', 'AI assistant answer'), s: text}); }));
       b.appendChild(a);
     }
-    if (opt.retry){ var r = el('div', 'bub-acts'); r.appendChild(actBtn(AIC.again, 'Спробувати ще раз', function(){ b.remove(); askAi(opt.retry, {again: true}); }, 'retry')); b.appendChild(r); }
+    if (opt.retry){ var r = el('div', 'bub-acts'); r.appendChild(actBtn(AIC.again, LN('Спробувати ще раз', 'Try again'), function(){ b.remove(); askAi(opt.retry, {again: true}); }, 'retry')); b.appendChild(r); }
     aiLogEl.appendChild(b);
     return b;
   }
@@ -2561,9 +2564,9 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       var tt = el('span', 'ah-t'); tt.textContent = (hasDoc ? '📄 ' : '') + chatTitle(c); it.appendChild(tt);
       var a = el('span', 'ah-a');
       var rn = el('button', ''); rn.type = 'button'; rn.title = 'Перейменувати'; rn.setAttribute('aria-label', 'Перейменувати'); rn.innerHTML = AIC.pen;
-      rn.addEventListener('click', function(e){ e.stopPropagation(); var v = prompt('Назва чату', chatTitle(c)); if (v && v.trim()){ c.title = v.trim().slice(0, 60); saveChats(); renderHist(); } });
+      rn.addEventListener('click', function(e){ e.stopPropagation(); var v = prompt(LN('Назва чату', 'Chat name'), chatTitle(c)); if (v && v.trim()){ c.title = v.trim().slice(0, 60); saveChats(); renderHist(); } });
       var dl = el('button', ''); dl.type = 'button'; dl.title = 'Видалити'; dl.setAttribute('aria-label', 'Видалити'); dl.innerHTML = AIC.del;
-      dl.addEventListener('click', function(e){ e.stopPropagation(); if (!confirm('Видалити чат «' + chatTitle(c) + '»?')) return; CHATS = CHATS.filter(function(x){ return x !== c; }); if (c.id === curId){ curId = ''; } saveChats(); openChat(curId); toast('Чат видалено'); });
+      dl.addEventListener('click', function(e){ e.stopPropagation(); if (!confirm(LN('Видалити чат «', 'Delete the chat «') + chatTitle(c) + '»?')) return; CHATS = CHATS.filter(function(x){ return x !== c; }); if (c.id === curId){ curId = ''; } saveChats(); openChat(curId); toast('Чат видалено'); });
       a.appendChild(rn); a.appendChild(dl); it.appendChild(a);
       it.addEventListener('click', function(){ openChat(c.id); });
       it.addEventListener('keydown', function(e){ if (e.key === 'Enter') openChat(c.id); });
@@ -2594,8 +2597,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var p = data.partner, T = data.totals, n = p.name.split(' ')[0];
     var h = el('div', 'ai-hero');
     h.innerHTML = '<span class="ai-ava big"><svg class="ic" viewBox="0 0 24 24"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/></svg></span>' +
-      '<h3>Чим допомогти, ' + esc(n) + '?</h3>' +
-      '<p class="ah-stats"><span>Ставка <b>' + pctTxt(RATE) + '</b></span><span><b>' + T.clients + '</b> ' + (T.clients === 1 ? 'клієнт' : 'клієнтів') + '</span><span><b>' + nf(p.clicks) + '</b> переходів</span><span>до виплати <b>' + money(T.due) + '</b></span></p>';
+      '<h3>' + LN('Чим допомогти, ', 'How can I help, ') + esc(n) + '?</h3>' +
+      '<p class="ah-stats"><span>' + LN('Ставка', 'Rate') + ' <b>' + pctTxt(RATE) + '</b></span><span><b>' + T.clients + '</b> ' + (EN ? (T.clients === 1 ? 'client' : 'clients') : (T.clients === 1 ? 'клієнт' : 'клієнтів')) + '</span><span><b>' + nf(p.clicks) + '</b> ' + LN('переходів', 'visits') + '</span><span>' + LN('до виплати', 'due') + ' <b>' + money(T.due) + '</b></span></p>';
     var g = el('div', 'ai-cards');
     QUICK.slice(0, 6).forEach(function(x){
       var b = el('button', 'ai-card'); b.type = 'button';
@@ -2611,7 +2614,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var old = aiLogEl.querySelector('.ai-sugg'); if (old) old.remove();
     var c = curChat(); if (!c || !c.msgs.length || c.msgs[c.msgs.length - 1].r !== 'ai' || aiBusy) return;
     var last = c.msgs[c.msgs.length - 1].t, used = c.msgs.map(function(m){ return m.t; });
-    var list = FOLLOW.filter(function(x){ return !(x[0].indexOf('документом') > -1 && /^:::doc/m.test(last)); })
+    var list = FOLLOW.filter(function(x){ return !(/документом|document/.test(x[0]) && /^:::doc/m.test(last)); })
       .concat(QUICK.filter(function(x){ return used.indexOf(x[1]) < 0; }));
     var s = el('div', 'ai-sugg'), row = el('div', 'as-row'), SHOW = 5;
     list.forEach(function(x, i){
@@ -2620,8 +2623,8 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       row.appendChild(b);
     });
     if (list.length > SHOW){
-      var m = el('button', 'as-tog', 'Ще ' + (list.length - SHOW) + ' ▾'); m.type = 'button';
-      m.addEventListener('click', function(){ var o = s.classList.toggle('open'); m.textContent = o ? 'Згорнути ▴' : 'Ще ' + (list.length - SHOW) + ' ▾'; });
+      var m = el('button', 'as-tog', LN('Ще ', 'More ') + (list.length - SHOW) + ' ▾'); m.type = 'button';
+      m.addEventListener('click', function(){ var o = s.classList.toggle('open'); m.textContent = o ? LN('Згорнути ▴', 'Less ▴') : LN('Ще ', 'More ') + (list.length - SHOW) + ' ▾'; });
       row.appendChild(m);
     }
     s.appendChild(row); aiLogEl.appendChild(s);
@@ -2631,7 +2634,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   function initAi(){
     if (aiInit || !data){ setTimeout(function(){ if (!aiLogEl.querySelector('.ai-hero')) toBottom(); syncJump(); }, 30); return; }
     aiInit = true;
-    if (!data.ai){ aiLogEl.textContent = ''; bubble('ai', 'ШІ-помічник ще підключається. Тим часом відкрийте вкладку «Навчання» — там готові тексти і план. Питання можна написати Євгену: @me_evgen_chernov', {acts: false}); $('aiInput').disabled = true; $('aiSend').disabled = true; return; }
+    if (!data.ai){ aiLogEl.textContent = ''; bubble('ai', LN('ШІ-помічник ще підключається. Тим часом відкрийте вкладку «Навчання» — там готові тексти і план. Питання можна написати Євгену: @me_evgen_chernov', 'The AI assistant is still being connected. Meanwhile, open the Learning tab for ready-made texts and a plan. You can send questions to Evgen: @me_evgen_chernov'), {acts: false}); $('aiInput').disabled = true; $('aiSend').disabled = true; return; }
     loadChats(); openChat(curId);
     var dr = ls(draftKey()); if (dr){ $('aiInput').value = dr; autosize(); }
   }
@@ -2654,12 +2657,12 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     }
     var chatId = c.id;
     var typing = el('div', 'bub ai'); typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; aiLogEl.appendChild(typing); toBottom(true);
-    var req = {type: 'partner_ai', key: key, text: text, chat: chatId}; if (ctx) req.ctx = ctx;
+    var req = {type: 'partner_ai', key: key, text: text, chat: chatId, lang: EN ? 'en' : 'uk'}; if (ctx) req.ctx = ctx;
     apiCall(req, function(j, code){
       typing.remove(); aiBusy = false; $('aiSend').disabled = false;
-      var ok = !!(j && j.ok), reply = j && j.reply ? j.reply : 'Не вдалося отримати відповідь. Перевірте інтернет і спробуйте ще раз.' + (code ? ' (код: ' + code + ')' : '');
+      var ok = !!(j && j.ok), reply = j && j.reply ? j.reply : LN('Не вдалося отримати відповідь. Перевірте інтернет і спробуйте ще раз.', 'Couldn\'t get an answer. Check your connection and try again.') + (code ? LN(' (код: ', ' (code: ') + code + ')' : '');
       if (ok){ ctxSent[chatId] = 1; c.msgs.push({r: 'ai', t: reply}); c.t = Date.now(); saveChats(); renderHist(); }
-      if (curId !== chatId){ if (ok) toast('Відповідь у чаті «' + chatTitle(c) + '»'); return; }   // поки чекали, відкрили інший чат
+      if (curId !== chatId){ if (ok) toast(LN('Відповідь у чаті «', 'Answer in the chat «') + chatTitle(c) + '»'); return; }   // поки чекали, відкрили інший чат
       var b = bubble('ai', reply, {acts: ok, retry: ok ? '' : text});
       if (ok){
         renderFollow();
@@ -2724,30 +2727,31 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     var m = $('ghMath'); m.textContent = '';
     [['Лендінг', 150], ['CRM для салону', 420], ['Магазин', 449], ['Застосунок', 999]].forEach(function(x){ var d = el('div'); d.appendChild(el('span', '', x[0] + ' · ' + nf(x[1]) + '$')); d.appendChild(el('b', '', '+' + money(x[1] * RATE))); m.appendChild(d); });
     var done = les.filter(lessonDone).length;
-    $('leProgT').textContent = done + ' з ' + les.length + ' пройдено'; $('leProg').style.width = (les.length ? done / les.length * 100 : 0) + '%';
+    $('leProgT').textContent = EN ? done + ' of ' + les.length + ' completed' : done + ' з ' + les.length + ' пройдено'; $('leProg').style.width = (les.length ? done / les.length * 100 : 0) + '%';
     $('leNb').hidden = !les.length || done >= les.length; $('leNb').textContent = les.length - done;
     if (!les.length){ box.appendChild(el('p', 'empty', 'Уроки скоро з’являться.')); return; }
+    if (EN) box.appendChild(el('p', 'sub', 'Lesson texts are in Ukrainian for now. Tap “✦ Adapt for me” in any lesson, and the AI assistant will explain it in English for your situation.'));
     var mods = [], byM = {};
     les.forEach(function(x){ var k = x.m || 'Уроки'; if (!byM[k]){ byM[k] = []; mods.push(k); } byM[k].push(x); });
     mods.forEach(function(mn, mi){
       var list = byM[mn], md0 = list.filter(lessonDone).length;
       var mod = el('div', 'mod'), h = el('div', 'mod-h');
       h.appendChild(el('span', 'mi', String(mi + 1)));
-      var ht = el('span'); ht.appendChild(el('b', '', mn)); ht.appendChild(el('small', '', list.length + ' ' + (list.length === 1 ? 'урок' : list.length < 5 ? 'уроки' : 'уроків'))); h.appendChild(ht);
+      var ht = el('span'); ht.appendChild(el('b', '', mn)); ht.appendChild(el('small', '', list.length + ' ' + (EN ? (list.length === 1 ? 'lesson' : 'lessons') : list.length === 1 ? 'урок' : list.length < 5 ? 'уроки' : 'уроків'))); h.appendChild(ht);
       h.appendChild(el('span', 'mp', md0 + '/' + list.length)); mod.appendChild(h);
       list.forEach(function(x, i){
         var title = x.t.replace(/^Урок\s*\d+\.\s*/i, ''), mins = Math.max(2, Math.round(x.a.split(/\s+/).length / 160)), dn = lessonDone(x);
         var d = el('div', 'les' + (dn ? ' done' : '')), b = el('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
         b.appendChild(el('span', 'no', dn ? '✓' : (mi + 1) + '.' + (i + 1)));
-        var tt = el('span', 'tt', title); tt.appendChild(el('small', '', mins + ' хв читання' + (dn ? ' · пройдено' : ''))); b.appendChild(tt);
+        var tt = el('span', 'tt', title); tt.appendChild(el('small', '', mins + LN(' хв читання', ' min read') + (dn ? LN(' · пройдено', ' · completed') : ''))); b.appendChild(tt);
         var ch = el('span', 'chev'); ch.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'; b.appendChild(ch);
         d.appendChild(b);
         var ans = el('div', 'ans'), inner = el('div'), body = el('div', 'body'), acts = el('div', 'acts');
-        body.innerHTML = md(x.a);
+        var bt = el('div'); bt.setAttribute('data-i18n-skip', ''); bt.innerHTML = md(x.a); body.appendChild(bt);
         var ok = el('button', 'btn small' + (dn ? '' : ' primary'), dn ? 'Пройдено ✓' : 'Позначити пройденим'); ok.type = 'button';
         ok.addEventListener('click', function(){ setLessonDone(x); renderLessons(); toast('Урок пройдено'); });
         var ask = el('button', 'btn small', '✦ Адаптувати під мене'); ask.type = 'button';
-        ask.addEventListener('click', function(){ setTab('ai'); askAi('Поясни, як застосувати урок «' + title + '» саме в моїй ситуації (моя анкета і цифри кабінету). Дай конкретні кроки і готові тексти.', {fresh: true, title: 'Урок: ' + title}); });
+        ask.addEventListener('click', function(){ setTab('ai'); askAi(EN ? 'Explain how to apply the lesson «' + title + '» to my situation (my profile and cabinet numbers). Give concrete steps and ready-made texts in English.' : 'Поясни, як застосувати урок «' + title + '» саме в моїй ситуації (моя анкета і цифри кабінету). Дай конкретні кроки і готові тексти.', {fresh: true, title: LN('Урок: ', 'Lesson: ') + title}); });
         acts.appendChild(ok); acts.appendChild(ask); body.appendChild(acts);
         inner.appendChild(body); ans.appendChild(inner); d.appendChild(ans);
         b.addEventListener('click', function(){ var open = !d.classList.contains('open'); d.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
@@ -2763,7 +2767,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
 
   /* ================= СПОВІЩЕННЯ ================= */
   var NI = {ref: '🤝', welcome: '👋', status: '✅', rate: '💎', client: '🆕', stage: '📈', money: '🎉', paid: '💸', message: '✉️', blog: '📰'};
-  function ago(iso){ var d = new Date(iso), m = (Date.now() - d) / 6e4; if (isNaN(d)) return ''; if (m < 1) return 'щойно'; if (m < 60) return Math.round(m) + ' хв тому'; if (m < 1440) return Math.round(m / 60) + ' год тому'; if (m < 2880) return 'вчора'; return d.toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'}); }
+  function ago(iso){ var d = new Date(iso), m = (Date.now() - d) / 6e4; if (isNaN(d)) return ''; if (m < 1) return LN('щойно', 'just now'); if (m < 60) return Math.round(m) + LN(' хв тому', ' min ago'); if (m < 1440) return Math.round(m / 60) + LN(' год тому', ' h ago'); if (m < 2880) return LN('вчора', 'yesterday'); return d.toLocaleDateString(LOC, {day: 'numeric', month: 'short'}); }
   function renderNotes(){
     var N = data.notes || [], un = N.filter(function(n){ return !n.read; });
     $('bellN').hidden = !un.length; $('bellN').textContent = un.length > 9 ? '9+' : un.length;
@@ -2772,7 +2776,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
     if (un.length){
       var n = un[0]; nw.hidden = false; nw.innerHTML = '';
       nw.appendChild(el('i', '', NI[n.type] || '🔔'));
-      var t = el('span'); t.appendChild(el('b', '', n.title)); t.appendChild(el('small', '', un.length > 1 ? 'і ще ' + (un.length - 1) + ' нових' : ago(n.t))); nw.appendChild(t);
+      var t = el('span'); t.appendChild(el('b', '', n.title)); t.appendChild(el('small', '', un.length > 1 ? (EN ? 'and ' + (un.length - 1) + ' more' : 'і ще ' + (un.length - 1) + ' нових') : ago(n.t))); nw.appendChild(t);
       nw.appendChild(el('span', '', 'Усі сповіщення →'));
     } else nw.hidden = true;
   }
@@ -2847,7 +2851,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         if (Date.now() - new Date(p.date).getTime() < 7 * 864e5) cv.appendChild(el('span', 'new', 'Нове'));
         a.appendChild(cv);
         var bd = el('div', 'bd'), m = el('div', 'bmeta');
-        m.innerHTML = '<span>' + bsvg('cal') + new Date(p.date).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'uk-UA', {day: 'numeric', month: 'long'}) + '</span><span>' + bsvg('clock') + (p.mins || 2) + ' хв читання</span>';
+        m.innerHTML = '<span>' + bsvg('cal') + new Date(p.date).toLocaleDateString(LOC, {day: 'numeric', month: 'long'}) + '</span><span>' + bsvg('clock') + (p.mins || 2) + ' хв читання</span>';
         bd.appendChild(m); bd.appendChild(el('b', '', p.title)); if (p.desc) bd.appendChild(el('p', '', p.desc));
         var mr = el('span', 'more', 'Читати'); mr.insertAdjacentHTML('beforeend', bsvg('arr')); bd.appendChild(mr);
         a.appendChild(bd);
@@ -2868,10 +2872,10 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   function ago(iso){
     if (!iso) return '';
     var d = new Date(iso), m = Math.round((Date.now() - d) / 60000);
-    if (m < 15) return 'активний зараз';
-    if (m < 60) return m + ' хв тому';
-    if (m < 1440) return Math.round(m / 60) + ' год тому';
-    return d.toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'});
+    if (m < 15) return LN('активний зараз', 'active now');
+    if (m < 60) return m + LN(' хв тому', ' min ago');
+    if (m < 1440) return Math.round(m / 60) + LN(' год тому', ' h ago');
+    return d.toLocaleDateString(LOC, {day: 'numeric', month: 'short'});
   }
   function devIcon(n){ return /iPhone|Android/.test(n) ? '📱' : /iPad/.test(n) ? '📲' : '💻'; }
   function secCall(act, extra, cb){ var p = {type: 'partner_auth', act: act, key: key}; for (var k in extra) p[k] = extra[k]; apiCall(p, function(j, code){ if (j && !j.ok && j.error === 'not_found' && act !== 'approve' && act !== 'deny' && act !== 'revoke'){ ls(KEY_LS, null); authFail('gone'); return; } cb(j, code); }); }
@@ -2881,19 +2885,19 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       var box = $('scDevs'); box.textContent = '';
       if (!j || !j.ok){ box.appendChild(el('p', 'empty', 'Не вдалося завантажити список. Спробуйте ще раз.')); return; }
       var on = j.devices.filter(function(d){ return d.status === 'активний'; }).length;
-      $('scDevN').textContent = on + ' ' + (on === 1 ? 'пристрій' : on < 5 ? 'пристрої' : 'пристроїв');
+      $('scDevN').textContent = on + ' ' + (EN ? (on === 1 ? 'device' : 'devices') : on === 1 ? 'пристрій' : on < 5 ? 'пристрої' : 'пристроїв');
       $('scOthers').hidden = j.devices.length < 2;
       j.devices.forEach(function(d){
         var w = d.status === 'очікує', r = el('div', 'dev' + (d.me ? ' me' : '') + (w ? ' wait' : ''));
         r.appendChild(el('i', '', devIcon(d.name)));
-        r.appendChild(el('b', '', d.name + (d.me ? ' · цей пристрій' : '')));
-        r.appendChild(el('small', '', w ? 'Чекає підтвердження · вхід через ' + (d.how || '—') : (d.me ? 'Ви зараз тут' : ago(d.seen)) + ' · вхід ' + new Date(d.created).toLocaleDateString('uk-UA', {day: 'numeric', month: 'short'}) + (d.how ? ' через ' + d.how : '')));
+        r.appendChild(el('b', '', tx(d.name) + (d.me ? LN(' · цей пристрій', ' · this device') : '')));
+        r.appendChild(el('small', '', w ? LN('Чекає підтвердження · вхід через ', 'Waiting for approval · sign-in via ') + (tx(d.how) || '—') : (d.me ? LN('Ви зараз тут', 'You are here now') : ago(d.seen)) + LN(' · вхід ', ' · signed in ') + new Date(d.created).toLocaleDateString(LOC, {day: 'numeric', month: 'short'}) + (d.how ? LN(' через ', ' via ') + tx(d.how) : '')));
         var a = el('div', 'acts');
         if (w){
           var ok = el('button', 'btn tiny primary', 'Дозволити'); ok.type = 'button'; ok.addEventListener('click', function(){ devAct('approve', d.id, 'Вхід дозволено ✅'); }); a.appendChild(ok);
           var no = el('button', 'btn tiny', 'Відхилити'); no.type = 'button'; no.addEventListener('click', function(){ devAct('deny', d.id, 'Вхід відхилено'); }); a.appendChild(no);
         } else if (!d.me){
-          var x = el('button', 'btn tiny', 'Вийти'); x.type = 'button'; x.addEventListener('click', function(){ if (confirm('Вийти з кабінету на пристрої «' + d.name + '»?')) devAct('revoke', d.id, 'Пристрій відключено'); }); a.appendChild(x);
+          var x = el('button', 'btn tiny', 'Вийти'); x.type = 'button'; x.addEventListener('click', function(){ if (confirm(LN('Вийти з кабінету на пристрої «', 'Sign out of the cabinet on «') + d.name + '»?')) devAct('revoke', d.id, 'Пристрій відключено'); }); a.appendChild(x);
         }
         r.appendChild(a); box.appendChild(r);
       });
@@ -2963,7 +2967,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         var end = Date.now() + (j.ttl || 180) * 1000, st = qrState = {q: j.q, used: false};
         st.tick = setInterval(function(){
           var s = Math.max(0, Math.round((end - Date.now()) / 1000));
-          tt.textContent = st.used ? 'QR-код використано' : 'Діє ще ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+          tt.textContent = st.used ? LN('QR-код використано', 'QR code used') : LN('Діє ще ', 'Valid for ') + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
           if (!s && !st.used){ hideQr(); toast('QR-код застарів. Покажіть новий, якщо потрібно.'); }
         }, 1000);
         st.poll = setInterval(function(){
@@ -3014,7 +3018,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
   $('abX').addEventListener('click', function(){ ls('ca_ab', '1'); $('appBan').hidden = true; });
   $('scBook').addEventListener('click', function(){
     var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-    copy(location.origin + location.pathname + '?app=1', 'Натисніть ' + (mac ? '⌘ + D' : 'Ctrl + D') + ', щоб додати в закладки');
+    copy(location.origin + location.pathname + '?app=1', LN('Натисніть ', 'Press ') + (mac ? '⌘ + D' : 'Ctrl + D') + LN(', щоб додати в закладки', ' to add a bookmark'));
     $('scInstallNote').textContent = 'Натисніть ' + (mac ? '⌘ + D' : 'Ctrl + D') + ' — сторінка збережеться в закладках. Адресу закладки скопійовано: на цьому пристрої вона відкриє кабінет одразу. Секретного ключа в ній немає.';
   });
   if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
@@ -3057,9 +3061,10 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
       if (/застосун|додаток|ios|android|app/.test(t)){ picks.push('Мобільний застосунок (500–999$)'); minS += 500; maxS += 999; }
       if (/реклам|таргет|facebook|instagram|meta/.test(t)){ picks.push('Реклама (229$ або 379$/міс)'); minS += 229; maxS += 379; monthly = true; }
       if (/ші|іі|ai|бот|помічник|консультант/.test(t)){ picks.push('ШІ-помічник (149–699$)'); minS += 149; maxS += 699; }
-      if (!picks.length) return 'Рекомендована ціна: орієнтовно від 149$ до 449$ (або 79–199$ за простий лендінг).\nЧому так: у запиті мало деталей щодо обсягу і функцій, тому варто почати з нижньої-середньої вилки прайсу та уточнити задачі на безкоштовному аудиті.';
+      if (!picks.length) return EN ? 'Recommended price: roughly from $149 to $449 (or $79–199 for a simple landing page).\nWhy: the request has few details about scope and features, so start from the lower-middle part of the price list and clarify the tasks at the free audit.' : 'Рекомендована ціна: орієнтовно від 149$ до 449$ (або 79–199$ за простий лендінг).\nЧому так: у запиті мало деталей щодо обсягу і функцій, тому варто почати з нижньої-середньої вилки прайсу та уточнити задачі на безкоштовному аудиті.';
       var mid = Math.round((minS + maxS) / 2);
       var rangeTxt = minS === maxS ? minS + '$' : minS + '–' + maxS + '$';
+      if (EN) return 'Recommended price: ' + rangeTxt + (monthly ? ' / mo' : '') + ' (target ~' + mid + '$).\nWhy: based on the services (' + picks.map(tx).join(', ') + ') in the agency price list; the exact amount depends on the scope of features, integrations and the knowledge base.';
       return 'Рекомендована ціна: ' + rangeTxt + (monthly ? ' / міс' : '') + ' (орієнтир ~' + mid + '$).\nЧому так: враховано напрямки (' + picks.join(', ') + ') за прайсом агентства; точна сума залежить від обсягу функцій, інтеграцій та бази знань.';
     }
 
@@ -3077,9 +3082,9 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         'Запит / ТЗ від клієнта або менеджера:',
         text,
         '',
-        'Відповідай коротко й по суті українською мовою у такому форматі:',
-        'Рекомендована ціна: [конкретна сума або вузька вилка в $]',
-        'Чому така ціна: [1–3 короткі речення з прив\'язкою до прайсу, складності, інтеграцій або обсягу робіт]'
+        EN ? 'Answer briefly and to the point in English, in this format:' : 'Відповідай коротко й по суті українською мовою у такому форматі:',
+        EN ? 'Recommended price: [a specific amount or a narrow range in $]' : 'Рекомендована ціна: [конкретна сума або вузька вилка в $]',
+        EN ? 'Why this price: [1–3 short sentences tied to the price list, complexity, integrations or scope of work]' : 'Чому така ціна: [1–3 короткі речення з прив\'язкою до прайсу, складності, інтеграцій або обсягу робіт]'
       ].join('\n');
 
       var curKey = key || ls(KEY_LS) || '';
@@ -3089,7 +3094,7 @@ html.ai-lock,html.ai-lock body{overflow:hidden}
         return;
       }
 
-      apiCall({type: 'partner_ai', key: curKey, text: prompt, chat: 'price_calc'}, function(j){
+      apiCall({type: 'partner_ai', key: curKey, text: prompt, chat: 'price_calc', lang: EN ? 'en' : 'uk'}, function(j){
         runBtn.disabled = false; runBtn.textContent = 'Підрахувати';
         if (j && j.ok && j.reply){
           outEl.textContent = j.reply.replace(/^:::doc[^\n]*\n?/gm, '').replace(/^:::$/gm, '').trim();
