@@ -929,7 +929,8 @@ $('add').onclick = function(){
   state.slides.push(s); after(state.slides.length - 1);
   var rows = $('slides').children, last = rows[rows.length-1];
   last.scrollIntoView({behavior:'smooth', block:'nearest'});
-  var first = last.querySelector('[data-k]'); if (first) first.focus({preventScroll:true});
+  if (state.mode === 'multi'){ var pick = last.querySelector('.sl-ph input'); if (pick) pick.click(); }
+  else { var first = last.querySelector('[data-k]'); if (first) first.focus({preventScroll:true}); }
 };
 $('newTab').checked = !!state.newTab;
 $('newTab').onchange = function(){ state.newTab = this.checked; refresh(); };
