@@ -653,7 +653,7 @@ function ChernovHanger(host, cfg){
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     var cap = Math.sqrt(2.4e6/(r.width*r.height)); if (DPR > cap) DPR = Math.max(1, cap);
     Wc = r.width; Hc = r.height; u = Wc/432; Hd = Hc/u;
-    cv.width = Math.round(Wc*DPR); cv.height = Math.round(Hc*DPR);
+    var nw = Math.round(Wc*DPR), nh = Math.round(Hc*DPR); if (cv.width !== nw || cv.height !== nh){ cv.width = nw; cv.height = nh; }
     beamC = null;
     if (hasFilter){
       beamC = off(432*DPR*u, 640*DPR*u); var x = beamC.getContext('2d'); x.scale(DPR*u, DPR*u); x.filter = 'blur(26px)';
@@ -664,6 +664,7 @@ function ChernovHanger(host, cfg){
       rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(.35, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
       dx.fillStyle = rg; dx.fillRect(0, 0, 64, 64); }
     fontFam = (getComputedStyle(host).fontFamily || 'sans-serif');
+    if (dustC && slides.length) draw();
   }
 
   // ---------- drawing (design units: 432 wide) ----------
@@ -815,6 +816,11 @@ function ChernovHanger(host, cfg){
     var dt = Math.min(.05, (t - prevT)/1000 || .016); prevT = t; clock += dt; born += dt;
     for (var s = 0; s < dt; s += 1/240) step(Math.min(1/240, dt - s));
     if (!touched && !calm && n > 1){ idle += dt; if (idle > 3.6){ idle = 0; target += 1; } }
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function draw(){
+    if (!n || !Wc) return;
     var base = Math.floor(pos + 1e-4), F = clamp(pos - base, 0, 1), bI = mod(base), iI = mod(base + 1);
     if (lastBase !== null && base !== lastBase) dip.push(clock + .55);
     lastBase = base; if (dip.length > 6) dip.shift();
@@ -843,7 +849,6 @@ function ChernovHanger(host, cfg){
     dust(clock);
     var vg = g.createRadialGradient(216, Hd*.45, Hd*.35, 216, Hd*.45, Hd*.85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.22)');
     g.fillStyle = vg; g.fillRect(0, 0, 432, Hd);
-    raf = requestAnimationFrame(frame);
   }
   function wake(){ if (visible && !raf && !document.hidden) raf = requestAnimationFrame(function(t){ prevT = t; frame(t); }); }
 
